@@ -98,6 +98,23 @@ test.describe("setting up the push receiver", () => {
   });
 
 
+  test("each start backs up the address and the phones, and restores nothing over a store that has them", async ({ page }) => {
+    await page.evaluate(() => {
+      window.fake.local.store_backup = { push_endpoint: "https://push.test/older", connected_devices: {} };
+    });
+    await setStorage(page, { push_endpoint: "https://push.test/receiver", connected_devices: { pixel: PIXEL }, needs_repair: false });
+
+    await start(page);
+
+    expect((await stored(page)).push_endpoint).toBe("https://push.test/receiver");
+    expect((await fake(page, "local")).store_backup).toEqual({
+      push_endpoint: "https://push.test/receiver",
+      connected_devices: { pixel: PIXEL },
+      needs_repair: false
+    });
+  });
+
+
   test("old messages are removed at install and at startup", async ({ page }) => {
     for (const reason of ["update", undefined]) {
       await setStorage(page, {
@@ -156,6 +173,28 @@ test.describe("when the browser refuses the receiver", () => {
     await page.evaluate(() => window.fake.click("sms_pixel-8_sms-1"));
 
     expect(await fake(page, "copiedTexts")).toEqual(["482913"]);
+  });
+
+
+  test("a store the browser cleared gets its backup back, so the phones are asked to pair again", async ({ page }) => {
+    // The browser cleared the store and the subscription, but not chrome.storage.local.
+    await page.evaluate((phone) => {
+      window.fake.local.store_backup = {
+        push_endpoint: "https://push.test/cleared",
+        connected_devices: { pixel: phone },
+        needs_repair: false
+      };
+    }, PIXEL);
+
+    await start(page);
+
+    expect(await stored(page)).toMatchObject({ push_endpoint: MAIN_ENDPOINT, needs_repair: true, connected_devices: {} });
+    expect((await fake(page, "notifications")).filter(({ tag }) => tag === "pairing_changed")).toHaveLength(1);
+    expect((await fake(page, "local")).store_backup).toEqual({
+      push_endpoint: MAIN_ENDPOINT,
+      connected_devices: {},
+      needs_repair: true
+    });
   });
 
 
@@ -264,7 +303,8 @@ test.describe("updating from a version before the receiver", () => {
 
     await start(page, "update");
 
-    expect(await fake(page, "local")).toEqual({});
+    // Only the backup is left in chrome.storage.local.
+    expect(Object.keys(await fake(page, "local"))).toEqual(["store_backup"]);
     expect(await fake(page, "session")).toEqual({});
     expect(await stored(page)).toMatchObject({
       recent_sms_feed: OLD_STORAGE.recent_sms_feed,

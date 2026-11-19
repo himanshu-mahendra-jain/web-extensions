@@ -8,6 +8,7 @@ import { formatDateTime, formatTimeAgo } from "./time.js";
 import { MAX_MESSAGE_AGE_MS, attachmentSummary, groupNames, messageText } from "./message-format.js";
 import { andList, listOf, localizePage, plural, t } from "./i18n.js";
 import { askReceiver, registerReceiver } from "./push-receiver-registration.js";
+import { BACKED_UP_KEYS, backUpStore } from "./store-backup.js";
 import * as store from "./sms-store.js";
 
 const QR_CODE_SIZE = 260;
@@ -243,6 +244,10 @@ store.onChanged((changes) => {
   }
   if (changes.connected_devices || changes.recent_sms_feed || changes.needs_repair) {
     queueRender();
+  }
+  // The receiver cannot keep the backup, so the popup does while it is open.
+  if (BACKED_UP_KEYS.some((key) => changes[key])) {
+    backUpStore().catch((err) => console.warn("Could not back up the store:", err));
   }
 });
 

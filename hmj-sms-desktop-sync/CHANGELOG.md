@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * A QR code shown while the browser was still setting up its push subscription, such as in the first seconds after installing, could hold an address that never received anything: the phone paired, but no message arrived. The extension now sets up one subscription at a time.
 * When the browser ends the push subscription on its own, a notification says to pair again, as well as the popup.
 * Copy OTP and Copy Message copy straight from the notification click, with no hidden page.
+* A click on the notice about an unlinked phone opens the popup in a tab.
 * Linked phones are listed in the order they were linked.
 * Chrome or Edge 157 or later is needed. Older browsers keep the previous version.
 

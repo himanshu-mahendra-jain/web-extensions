@@ -80,7 +80,7 @@ hmj-sms-desktop-sync/
 ├── src/
 │   ├── background.js, push-receiver.js, push-worker.js
 │   ├── push-receiver-registration.js, receiver-setup.html, receiver-setup.js
-│   ├── sms-core.js, sms-store.js, i18n.js, message-format.js, time.js
+│   ├── sms-core.js, sms-store.js, store-backup.js, i18n.js, message-format.js, time.js
 │   ├── popup.css, popup.html, popup.js
 │   └── qrcode.js
 ├── store-assets/
@@ -94,7 +94,7 @@ hmj-sms-desktop-sync/
 
 * `manifest.json`: the Chrome and Edge manifest. Runs `src/background.js` as the main service worker.
 * `src/sms-core.js`: the code that receives messages, with no extension API, so either service worker and the tests can run it: incoming messages, linked and unlinked phones, the VAPID key, push subscription and pairing code, Unlink All, the message feed and its pruning, notifications and what their clicks and buttons do, and the popup's requests.
-* `src/sms-store.js`: the state, in an IndexedDB database the popup and both service workers share, with a `BroadcastChannel` that announces each change and Web Locks that run read-then-write changes one at a time.
+* `src/sms-store.js`: the state, in an IndexedDB database the popup and both service workers share, with a `BroadcastChannel` that announces each change and Web Locks that run read-then-write changes one at a time. `src/store-backup.js` copies the push address and the linked phones to `chrome.storage.local`.
 * `src/message-format.js`: how a message reads in a notification and in the popup: its title, its text with the MMS subject, and its attachment line.
 * `src/i18n.js`: the text in the browser's language, read from `_locales/` itself in the push receiver, which has no i18n API: `t()` for a message, `plural()` for one that counts (`name_one`, `name_other`, and the language's other plural forms), lists, and `localizePage()`, which fills the popup's `data-i18n` elements. To add a language, add `_locales/<language>/messages.json` with the English file's names; `locales.spec.js` keeps the code, the English messages and the popup's English HTML in step.
 * `src/push-receiver.js`: the push receiver, the service worker that holds the push subscription and answers the popup. `src/push-worker.js` holds its push, click and subscription listeners, which `background.js` runs too when it holds the subscription itself.
@@ -109,14 +109,14 @@ hmj-sms-desktop-sync/
 
 * `notifications`: shows each incoming message, and the notice about an unlinked phone, as a desktop notification.
 * `clipboardWrite`: copies an OTP or a message when a notification or one of its buttons is clicked.
-* `storage`: reads what earlier versions kept in `chrome.storage`, once, to move it into the extension's IndexedDB database.
+* `storage`: moves what earlier versions kept in `chrome.storage` into the extension's IndexedDB database, once, and keeps a backup there of the push address and the linked phones.
 * `offscreen`: opens the page that registers the push receiver, for a moment, since a service worker cannot register another.
 
 ## Privacy
 
 The extension makes no network requests of its own, uses no analytics or tracking, and loads no remote code. Messages reach it from your phone through the browser's push service, encrypted for this browser alone, so the push service cannot read them.
 
-Messages, the names of linked and unlinked phones, when each was last active, the VAPID key pair, and the push address the phones were given are stored only in the extension's IndexedDB database in the browser profile. The private key is not encrypted there; it only lets a holder push to this browser, it reads nothing, and **Unlink All Phones** replaces it. What a notification copies is held in the notification itself until it is clicked or closed. Messages older than 24 hours are removed, and at most 100 messages, 10 linked phones and 20 unlinked phones are kept. **Clear Messages** in the popup's menu removes all stored messages at once, and so does **Unlink All Phones**.
+Messages, the names of linked and unlinked phones, when each was last active, the VAPID key pair, and the push address the phones were given are stored only in the extension's IndexedDB database in the browser profile. The push address and the linked phones are also copied to `chrome.storage.local`, which the browser does not clear when the disk runs low, so that a cleared database is noticed and the phones are asked to pair again. The private key is not encrypted there; it only lets a holder push to this browser, it reads nothing, and **Unlink All Phones** replaces it. What a notification copies is held in the notification itself until it is clicked or closed. Messages older than 24 hours are removed, and at most 100 messages, 10 linked phones and 20 unlinked phones are kept. **Clear Messages** in the popup's menu removes all stored messages at once, and so does **Unlink All Phones**.
 
 ## Build
 

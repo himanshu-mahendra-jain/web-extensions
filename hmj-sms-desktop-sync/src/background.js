@@ -9,6 +9,7 @@
 
 import { startPushWorker } from "./push-worker.js";
 import { extensionUrl } from "./sms-core.js";
+import { backUpStore, restoreLostStore } from "./store-backup.js";
 import * as store from "./sms-store.js";
 
 // Which worker holds the push subscription: "receiver", or "main" for this one.
@@ -156,12 +157,20 @@ export function setUpPushes(reason) {
 
 /*
  * What runs when the extension is installed or updated and when the browser starts: the
- * stored state is moved once, old messages go, and the push subscription is set up. When
- * that cuts the phones off, the worker holding the subscription notes it, whenever its
- * subscribe() settles, and a notice says each phone must pair again; see sms-core.js.
+ * stored state is moved once, a store the browser cleared gets its backup back, old
+ * messages go, and the push subscription is set up. When that cuts the phones off, the
+ * worker holding the subscription notes it, whenever its subscribe() settles, and a notice
+ * says each phone must pair again; see sms-core.js.
  */
 async function start(reason) {
   await storageMoved();
+  try {
+    if (await restoreLostStore()) {
+      console.warn("[Storage] The store was cleared; restored its backup.");
+    }
+  } catch (err) {
+    console.warn("[Storage] Could not check the store's backup:", err);
+  }
   await store.set({ ui_language: browser.i18n.getUILanguage() });
   background.pruneOldSmsLater();
   try {
@@ -169,6 +178,7 @@ async function start(reason) {
   } catch (err) {
     console.warn("[WebPush] Could not set up the push subscription:", err);
   }
+  await backUpStore().catch((err) => console.warn("[Storage] Could not back up the store:", err));
 }
 
 function startLater(reason) {

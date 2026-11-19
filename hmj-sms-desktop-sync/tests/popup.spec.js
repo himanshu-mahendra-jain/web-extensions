@@ -205,6 +205,16 @@ test.describe("without a linked phone", () => {
 });
 
 
+test("the popup backs up the address and the phones when they change", async ({ popup, extensionPage }) => {
+  await expect(popup.locator("#qrPanel")).toBeVisible();
+
+  await setStorage(extensionPage, { push_endpoint: ENDPOINT, connected_devices: { pixel: PIXEL }, needs_repair: false });
+
+  await expect.poll(() => popup.evaluate(async () => (await chrome.storage.local.get("store_backup")).store_backup))
+    .toEqual({ push_endpoint: ENDPOINT, connected_devices: { pixel: PIXEL }, needs_repair: false });
+});
+
+
 test.describe("when the phones lost this browser", () => {
   // The phones were given an address that the browser has no subscription for any more.
   test.use({ stored: { push_endpoint: `${ENDPOINT}-old`, connected_devices: { pixel: PIXEL } } });
