@@ -59,7 +59,7 @@ PERMISSÕES
 • Notificações: apresenta cada mensagem recebida como notificação no ambiente de trabalho
 • Área de transferência: copia o código OTP ou mensagem ao clicar numa notificação ou botão de cópia
 • Armazenamento: guarda localmente no seu navegador os telemóveis vinculados e o histórico de mensagens
-• Documento offscreen: escreve na área de transferência, algo que o service worker em segundo plano não consegue realizar diretamente
+• Documento offscreen: regista o service worker que recebe as mensagens do telemóvel, algo que o service worker em segundo plano não consegue fazer sozinho
 
 LIMITAÇÕES
 

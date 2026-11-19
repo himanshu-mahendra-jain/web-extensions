@@ -59,7 +59,7 @@ PERMISSIONS
 • Notifications: shows each incoming message as a desktop notification
 • Clipboard: copies an OTP or a message when you click a notification or a copy button
 • Storage: keeps the linked phones and recent messages locally in your browser
-• Offscreen document: writes to the clipboard, which the background service worker cannot do itself
+• Offscreen document: registers the service worker that receives the phone's messages, which the background service worker cannot do itself
 
 LIMITATIONS
 

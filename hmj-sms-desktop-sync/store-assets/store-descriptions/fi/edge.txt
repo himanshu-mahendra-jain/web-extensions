@@ -59,7 +59,7 @@ LUVAT
 • Ilmoitukset: Saapuvien viestien näyttämiseen työpöytäilmoituksina
 • Leikepöytä: OTP-koodin tai viestin kopioimiseen napsautettaessa ilmoitusta tai kopiointipainiketta
 • Tallennustila: Liitettyjen laitteiden ja viimeisimpien viestien säilyttämiseen paikallisesti selaimessa
-• Tausta-asiakirja (Offscreen): Järjestelmän leikepöydälle kirjoittamiseen turvallisesti taustalta käsin
+• Tausta-asiakirja (Offscreen): Rekisteröi service workerin, joka vastaanottaa puhelimen viestit, mitä taustalla toimiva service worker ei voi tehdä itse
 
 RAJOITUKSET
 

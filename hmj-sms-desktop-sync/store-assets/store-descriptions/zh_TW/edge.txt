@@ -59,7 +59,7 @@ https://play.google.com/store/apps/details?id=com.hmj.sms
 • 通知 (Notifications)：用於在收到簡訊時於桌面彈出系統通知
 • 剪貼簿 (Clipboard)：用於在點擊通知或複製按鈕時快速將驗證碼寫入剪貼簿
 • 儲存空間 (Storage)：用於在瀏覽器本地安全保存已連結的手機資訊與近期簡訊
-• 離屏文件 (Offscreen)：用於輔助後台服務程式安全地執行剪貼簿複製操作
+• 離屏文件 (Offscreen)：用於註冊接收手機訊息的服務程式，後台服務程式無法自行完成此操作
 
 使用限制
 

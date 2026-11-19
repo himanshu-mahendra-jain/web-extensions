@@ -59,7 +59,7 @@ PERMISOS
 • Notificaciones: muestra cada mensaje entrante como una notificación de escritorio
 • Portapapeles: copia el código OTP o el mensaje al hacer clic en una notificación o botón de copia
 • Almacenamiento: conserva los teléfonos vinculados y los mensajes recientes localmente en tu navegador
-• Documento offscreen: escribe en el portapapeles, algo que un service worker en segundo plano no puede hacer por sí solo
+• Documento offscreen: registra el service worker que recibe los mensajes del teléfono, algo que un service worker en segundo plano no puede hacer por sí solo
 
 LIMITACIONES
 

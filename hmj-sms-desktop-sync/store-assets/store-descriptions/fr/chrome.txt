@@ -59,7 +59,7 @@ AUTORISATIONS
 • Notifications : affiche chaque message entrant sous forme de notification sur le bureau
 • Presse-papiers : copie un OTP ou un message lorsque vous cliquez sur une notification ou sur un bouton de copie
 • Stockage : conserve localement dans votre navigateur les téléphones associés et les messages récents
-• Document hors écran (Offscreen) : écrit dans le presse-papiers, ce que le service worker en arrière-plan ne peut faire directement
+• Document hors écran (Offscreen) : enregistre le service worker qui reçoit les messages du téléphone, ce que le service worker en arrière-plan ne peut faire lui-même
 
 LIMITES
 

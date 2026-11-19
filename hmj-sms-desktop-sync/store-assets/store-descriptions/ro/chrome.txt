@@ -59,7 +59,7 @@ PERMISIUNI
 • Notificări: afișează fiecare mesaj primit sub formă de notificare pe desktop
 • Clipboard: copiază un cod OTP sau un mesaj la clic pe o notificare sau pe butonul de copiere
 • Stocare: păstrează telefoanele asociate și mesajele recente local în browser
-• Document offscreen: scrie în clipboard-ul sistemului, operațiune pe care service worker-ul de fundal nu o poate realiza direct
+• Document offscreen: înregistrează service worker-ul care primește mesajele telefonului, operațiune pe care service worker-ul de fundal nu o poate realiza singur
 
 LIMITĂRI
 

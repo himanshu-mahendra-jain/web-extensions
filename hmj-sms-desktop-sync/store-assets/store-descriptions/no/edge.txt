@@ -59,7 +59,7 @@ TILLATELSER
 • Varsler: Viser hver innkommende melding som et skrivebordsvarsel
 • Utklippstavle: Kopierer engangskoder eller meldinger når du klikker på et varsel eller en kopieringsknapp
 • Lagring: Oppbevarer tilkoblede telefoner og nylige meldinger lokalt i nettleseren
-• Offscreen-dokument: Skriver til utklippstavlen, noe en bakgrunns-service worker ikke kan gjøre direkte
+• Offscreen-dokument: Registrerer service workeren som tar imot meldingene fra telefonen, noe en bakgrunns-service worker ikke kan gjøre selv
 
 BEGRENSNINGER
 

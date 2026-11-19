@@ -59,7 +59,7 @@ BERECHTIGUNGEN
 • Benachrichtigungen: Zeigt jede eingehende Nachricht als Desktop-Benachrichtigung an
 • Zwischenablage: Kopiert den OTP-Code oder die Nachricht beim Klick auf eine Benachrichtigung oder Kopierschaltfläche
 • Speicher: Speichert gekoppelte Smartphones und aktuelle Nachrichten lokal in Ihrem Browser
-• Offscreen-Dokument: Schreibt in die Zwischenablage (eine Funktion, die der Hintergrund-Service-Worker nicht direkt ausführen kann)
+• Offscreen-Dokument: Registriert den Service Worker, der die Nachrichten vom Handy empfängt (eine Funktion, die der Hintergrund-Service-Worker nicht selbst ausführen kann)
 
 EINSCHRÄNKUNGEN
 

@@ -59,7 +59,7 @@ UPRAWNIENIA
 • Powiadomienia: wyświetla każdą przychodzącą wiadomość jako powiadomienie systemowe na pulpicie
 • Schowek: kopiuje kod OTP lub wiadomość po kliknięciu powiadomienia bądź przycisku kopiowania
 • Pamięć: zachowuje lokalnie w przeglądarce sparowane telefony i historię wiadomości
-• Dokument offscreen: zapisuje dane do schowka systemowego (czego skrypt service worker działający w tle nie może zrobić bezpośrednio)
+• Dokument offscreen: rejestruje service worker odbierający wiadomości z telefonu (czego skrypt service worker działający w tle nie może zrobić sam)
 
 OGRANICZENIA
 

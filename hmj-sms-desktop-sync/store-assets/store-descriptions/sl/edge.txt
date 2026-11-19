@@ -59,7 +59,7 @@ DOVOLJENJA
 • Obvestila: Prikazuje vsako dohodno sporočilo kot namizno obvestilo
 • Odložišče: Kopira kodo OTP ali sporočilo ob kliku na obvestilo ali gumb za kopiranje
 • Shramba: Ohranja povezane telefone in nedavna sporočila lokalno v brskalniku
-• Dokument zunaj zaslona (offscreen): Zapisuje v sistemsko odložišče, česar servisni delavec v ozadju ne more izvesti neposredno
+• Dokument zunaj zaslona (offscreen): Registrira servisnega delavca, ki prejema sporočila s telefona, česar servisni delavec v ozadju ne more storiti sam
 
 OMEJITVE
 

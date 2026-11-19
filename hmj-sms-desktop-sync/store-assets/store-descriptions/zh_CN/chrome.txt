@@ -59,7 +59,7 @@ https://play.google.com/store/apps/details?id=com.hmj.sms
 • 通知 (Notifications)：用于在收到短信时在桌面弹出系统通知
 • 剪贴板 (Clipboard)：用于在点击通知或复制按钮时将验证码快速写入剪贴板
 • 存储 (Storage)：用于在浏览器本地安全保存已连接的手机信息和最近短信
-• 离屏文档 (Offscreen)：用于辅助后台 Service Worker 安全地执行剪贴板写入操作
+• 离屏文档 (Offscreen)：用于注册接收手机消息的 Service Worker，后台 Service Worker 无法自行完成此操作
 
 使用限制
 

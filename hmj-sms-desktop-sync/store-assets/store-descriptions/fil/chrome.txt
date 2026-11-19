@@ -59,7 +59,7 @@ MGA PAHINTULOT
 • Mga Notification: Nagpapakita ng bawat papasok na mensahe bilang desktop notification
 • Clipboard: Kumukopya ng OTP o mensahe kapag nag-click ka sa notification o copy button
 • Storage: Ligtas na nagtatago ng mga nakakonektang telepono at mensahe nang lokal sa iyong browser
-• Offscreen document: Nagsusulat sa clipboard ng system mula sa background nang ligtas
+• Offscreen document: Nagre-register ng service worker na tumatanggap ng mga mensahe ng telepono, na hindi kayang gawin mismo ng background service worker
 
 MGA LIMITASYON
 
