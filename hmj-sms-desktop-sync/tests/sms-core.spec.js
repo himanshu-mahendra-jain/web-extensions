@@ -1,14 +1,13 @@
 import { expect } from "@playwright/test";
 
-import { test, openHarness, restartBackground } from "./fake-chrome.js";
+import { test, openHarness, restartBackground } from "./fake-push-worker.js";
 
 
 /*
- * sms-core.js through the Chrome and Edge entry script, against the
- * fake APIs in fake-chrome.js. Messages are handed to handleIncoming()
- * directly, as the worker's push listener does. Without a service
- * worker the entry shows chrome.notifications notifications, with
- * buttons.
+ * sms-core.js through the push receiver's script, against the fake
+ * service worker in fake-push-worker.js. Messages are handed to
+ * handleIncoming() directly, as the worker's push listener does, and
+ * requests to handleRequest(), as its message listener does.
  */
 
 const OTP_SMS = {
@@ -22,6 +21,8 @@ const OTP_SMS = {
   simName: "Jio"
 };
 
+const ICON = "http://extension.test/icons/icon128.png";
+
 
 function push(page, data) {
   return page.evaluate((value) => window.background.handleIncoming(value), data);
@@ -29,7 +30,7 @@ function push(page, data) {
 
 
 function message(page, request) {
-  return page.evaluate((value) => window.fake.message(value), request);
+  return page.evaluate((value) => window.background.handleRequest(value), request);
 }
 
 
@@ -48,18 +49,35 @@ async function feedIds(page) {
 }
 
 
+// The notifications shown, as showNotification() got them.
 function created(page) {
   return page.evaluate(() => window.fake.notifications);
 }
 
 
-function session(page) {
-  return page.evaluate(() => window.fake.session);
+// The tags of the notifications still on screen.
+function open(page) {
+  return page.evaluate(() => [...window.fake.open.keys()]);
+}
+
+
+function closed(page) {
+  return page.evaluate(() => window.fake.closed);
+}
+
+
+function copied(page) {
+  return page.evaluate(() => window.fake.copiedTexts);
+}
+
+
+function click(page, tag, action) {
+  return page.evaluate(([notification, button]) => window.fake.click(notification, button), [tag, action]);
 }
 
 
 function setStorage(page, items) {
-  return page.evaluate((values) => chrome.storage.local.set(values), items);
+  return page.evaluate(async (values) => (await import("/src/sms-store.js")).set(values), items);
 }
 
 
@@ -68,10 +86,10 @@ function minutesAgo(minutes) {
 }
 
 
-// Chrome offers each copy action as a button; only one with an OTP to copy stays on screen.
-const buttons = (...titles) => {
+// Each copy action is a button; only a notification with an OTP to copy stays on screen.
+const actions = (...titles) => {
   return {
-    buttons: titles.map((title) => ({ title })),
+    actions: titles.map((title) => ({ action: title.startsWith("Copy OTP") ? "copy_otp" : "copy_body", title })),
     requireInteraction: titles[0].startsWith("Copy OTP")
   };
 };
@@ -106,17 +124,17 @@ test.describe("incoming messages", () => {
     });
 
     expect(await created(page)).toEqual([{
-      id: "sms_pixel-8_sms-1",
-      type: "basic",
-      iconUrl: "chrome-extension://test-id/icons/icon128.png",
+      tag: "sms_pixel-8_sms-1",
+      icon: ICON,
+      badge: ICON,
       title: "[Pixel 8] [SIM 2] New SMS from BANK",
-      message: "Your code is 482913",
-      ...buttons("Copy OTP (482913)", "Copy Message")
+      body: "Your code is 482913",
+      data: expect.objectContaining({ key: "pixel-8:sms-1", otp: "482913", timestamp }),
+      ...actions("Copy OTP (482913)", "Copy Message")
     }]);
 
-    // Pages render from the storage change; the phone and the SMS are stored in one write.
-    expect(await page.evaluate(() => window.fake.sentMessages)).toEqual([]);
-    expect(await page.evaluate(() => window.fake.writes)).toEqual([["connected_devices", "recent_sms_feed"]]);
+    // Pages render from the store's change; the phone and the SMS are stored in one write.
+    await expect.poll(() => page.evaluate(() => window.fake.writes)).toEqual([["connected_devices", "recent_sms_feed"]]);
   });
 
 
@@ -137,8 +155,8 @@ test.describe("incoming messages", () => {
 
     expect(await created(page)).toEqual([expect.objectContaining({
       title: "[My Pixel 8] New SMS from SMS Desktop Sync",
-      message: "Link verified with My Pixel 8! Instant SMS alerts are active.",
-      ...buttons("Copy Message")
+      body: "Link verified with My Pixel 8! Instant SMS alerts are active.",
+      ...actions("Copy Message")
     })]);
   });
 
@@ -148,8 +166,8 @@ test.describe("incoming messages", () => {
 
     expect(await created(page)).toEqual([expect.objectContaining({
       title: "[EXPIRED OTP] [Pixel 8] New SMS from BANK",
-      message: "(Delivered after disconnect) Your code is 482913",
-      ...buttons("Copy Message")
+      body: "(Delivered after disconnect) Your code is 482913",
+      ...actions("Copy Message")
     })]);
   });
 
@@ -183,7 +201,7 @@ test.describe("incoming messages", () => {
 
     expect(await created(page)).toEqual([expect.objectContaining({
       title: "[Phone] New SMS from SMS Desktop Sync",
-      message: "New message received from phone"
+      body: "New message received from phone"
     })]);
   });
 
@@ -210,8 +228,8 @@ test.describe("incoming messages", () => {
       ["sms-1", "galaxy:sms-1"],
       ["sms-1", "pixel-8:sms-1"]
     ]);
-    expect((await created(page)).map(({ id }) => id)).toEqual(["sms_pixel-8_sms-1", "sms_galaxy_sms-1"]);
-    expect(Object.keys((await session(page)).notifications)).toEqual(["sms_pixel-8_sms-1", "sms_galaxy_sms-1"]);
+    expect((await created(page)).map(({ tag }) => tag)).toEqual(["sms_pixel-8_sms-1", "sms_galaxy_sms-1"]);
+    expect(await open(page)).toEqual(["sms_pixel-8_sms-1", "sms_galaxy_sms-1"]);
 
     // The same message from either phone again is still stored once.
     await push(page, { ...OTP_SMS, deviceId: "galaxy", deviceName: "Galaxy S24", timestamp });
@@ -277,7 +295,7 @@ test.describe("incoming messages", () => {
       await push(page, data);
     }
 
-    expect((await created(page)).map(({ title, message }) => [title, message])).toEqual(
+    expect((await created(page)).map(({ title, body }) => [title, body])).toEqual(
       Array(3).fill(["[Phone] New SMS from SMS Desktop Sync", "New message received from phone"])
     );
   });
@@ -346,7 +364,7 @@ test.describe("incoming messages", () => {
     }
 
     const devices = await page.evaluate(async () => {
-      const { connected_devices: stored } = await chrome.storage.local.get("connected_devices");
+      const { connected_devices: stored } = await (await import("/src/sms-store.js")).get("connected_devices");
       return { keys: Object.keys(stored), plain: Object.getPrototypeOf(stored) === Object.prototype };
     });
 
@@ -385,53 +403,27 @@ test.describe("notification clicks", () => {
     await push(page, { ...OTP_SMS, timestamp: Date.now() });
     await push(page, { id: "sms-2", sender: "MOM", body: "Call me", timestamp: Date.now() });
 
-    await page.evaluate(async () => {
-      for (const id of ["sms_pixel-8_sms-1", "sms_default_device_sms-2"]) {
-        for (const listener of window.fake.onClicked.list) {
-          await listener(id);
-        }
-      }
-    });
+    await click(page, "sms_pixel-8_sms-1");
+    await click(page, "sms_default_device_sms-2");
 
-    expect(await page.evaluate(() => window.fake.copiedTexts)).toEqual(["482913", "Call me"]);
-    expect(await page.evaluate(() => window.fake.cleared)).toEqual(["sms_pixel-8_sms-1", "sms_default_device_sms-2"]);
+    expect(await copied(page)).toEqual(["482913", "Call me"]);
+    expect(await closed(page)).toEqual(["sms_pixel-8_sms-1", "sms_default_device_sms-2"]);
   });
 
 
-  test("a notification's clicks still copy after the background was stopped", async ({ page }) => {
+  test("a notification's clicks still copy after the worker was stopped", async ({ page }) => {
     await push(page, { ...OTP_SMS, timestamp: Date.now() });
     await push(page, { id: "sms-2", sender: "MOM", body: "Call me", timestamp: Date.now() });
 
-    // Kept in memory-backed session storage, never with the stored messages.
-    expect(Object.keys((await session(page)).notifications)).toEqual(["sms_pixel-8_sms-1", "sms_default_device_sms-2"]);
+    // What a click copies is in the notification, never stored with the messages.
     expect(Object.keys(await stored(page)).sort()).toEqual(["connected_devices", "recent_sms_feed"]);
 
     await restartBackground(page);
 
-    await page.evaluate(async () => {
-      for (const listener of window.fake.onClicked.list) {
-        await listener("sms_pixel-8_sms-1");
-      }
+    await click(page, "sms_pixel-8_sms-1");
+    await click(page, "sms_default_device_sms-2", "copy_body");
 
-      for (const listener of window.fake.onButtonClicked.list) {
-        await listener("sms_default_device_sms-2", 0);
-      }
-    });
-
-    await expect.poll(() => page.evaluate(() => window.fake.copiedTexts)).toEqual(["482913", "Call me"]);
-    expect((await session(page)).notifications).toEqual({});
-  });
-
-
-  test("at most 50 notifications are remembered, dropping the oldest", async ({ page }) => {
-    for (let index = 0; index <= 50; index++) {
-      await push(page, { id: `m${index}`, sender: "SHOP", body: `Message ${index}`, timestamp: Date.now() });
-    }
-
-    const ids = Object.keys((await session(page)).notifications);
-
-    expect(ids).toHaveLength(50);
-    expect([ids[0], ids.at(-1)]).toEqual(["sms_default_device_m1", "sms_default_device_m50"]);
+    expect(await copied(page)).toEqual(["482913", "Call me"]);
   });
 
 
@@ -443,38 +435,50 @@ test.describe("notification clicks", () => {
 
     await push(page, { id: "text-1", sender: "MOM", body: "Call me", timestamp: Date.now() });
 
-    // [notification, button index, copied text]
+    // [notification, button, copied text]
     const clicks = [
-      ["sms_pixel-8_otp-1", 0, "482913"],
-      ["sms_pixel-8_otp-2", 1, "Your code is 482913"],
-      ["sms_default_device_text-1", 0, "Call me"]
+      ["sms_pixel-8_otp-1", "copy_otp", "482913"],
+      ["sms_pixel-8_otp-2", "copy_body", "Your code is 482913"],
+      ["sms_default_device_text-1", "copy_body", "Call me"]
     ];
 
-    for (const [id, index] of clicks) {
-      await page.evaluate(([notificationId, buttonIndex]) => {
-        for (const listener of window.fake.onButtonClicked.list) {
-          listener(notificationId, buttonIndex);
-        }
-      }, [id, index]);
+    for (const [tag, action] of clicks) {
+      await click(page, tag, action);
     }
 
-    await expect.poll(() => page.evaluate(() => window.fake.copiedTexts))
-      .toEqual(clicks.map(([, , text]) => text));
-    expect(await page.evaluate(() => window.fake.cleared)).toEqual(["sms_pixel-8_otp-1", "sms_pixel-8_otp-2", "sms_default_device_text-1"]);
+    expect(await copied(page)).toEqual(clicks.map(([, , text]) => text));
+    expect(await closed(page)).toEqual(clicks.map(([tag]) => tag));
+  });
+
+
+  test("a copy the clipboard refuses is reported, and the next copy still works", async ({ page }) => {
+    await push(page, { ...OTP_SMS, timestamp: Date.now() });
+    await push(page, { id: "sms-2", sender: "MOM", body: "Call me", timestamp: Date.now() });
+
+    await page.evaluate(() => {
+      const { writeText } = navigator.clipboard;
+
+      navigator.clipboard.writeText = async () => {
+        navigator.clipboard.writeText = writeText;
+        throw new DOMException("Write permission denied.", "NotAllowedError");
+      };
+    });
+
+    await click(page, "sms_pixel-8_sms-1");
+    await click(page, "sms_default_device_sms-2");
+
+    expect(await copied(page)).toEqual(["Call me"]);
   });
 
 
   test("a new OTP closes the earlier notifications, and nothing else does", async ({ page }) => {
-    const opened = async () => Object.keys((await session(page)).notifications);
-    const cleared = () => page.evaluate(() => window.fake.cleared);
-
     await push(page, { ...OTP_SMS, id: "otp-1", timestamp: minutesAgo(3) });
     await push(page, { id: "text-1", sender: "MOM", body: "Call me", timestamp: minutesAgo(2) });
     await push(page, { ...OTP_SMS, id: "otp-2", timestamp: minutesAgo(1) });
 
-    // Both earlier ones go, so the code is alone, and what they copied is forgotten.
-    expect(await cleared()).toEqual(["sms_pixel-8_otp-1", "sms_default_device_text-1"]);
-    expect(await opened()).toEqual(["sms_pixel-8_otp-2"]);
+    // Both earlier ones go, so the code is alone.
+    expect(await closed(page)).toEqual(["sms_pixel-8_otp-1", "sms_default_device_text-1"]);
+    expect(await open(page)).toEqual(["sms_pixel-8_otp-2"]);
 
     // Neither an OTP that arrives late nor an expired one closes a newer code.
     await push(page, { ...OTP_SMS, id: "otp-3", timestamp: minutesAgo(5) });
@@ -482,8 +486,8 @@ test.describe("notification clicks", () => {
     // Nor does a message without one.
     await push(page, { id: "text-2", sender: "MOM", body: "Now", timestamp: Date.now() });
 
-    expect(await cleared()).toEqual(["sms_pixel-8_otp-1", "sms_default_device_text-1"]);
-    expect(await opened()).toEqual([
+    expect(await closed(page)).toEqual(["sms_pixel-8_otp-1", "sms_default_device_text-1"]);
+    expect(await open(page)).toEqual([
       "sms_pixel-8_otp-2",
       "sms_pixel-8_otp-3",
       "sms_pixel-8_otp-4",
@@ -491,7 +495,7 @@ test.describe("notification clicks", () => {
     ]);
 
     // Only the OTPs still to be copied stay on screen.
-    expect((await created(page)).map(({ id, requireInteraction }) => [id, requireInteraction])).toEqual([
+    expect((await created(page)).map(({ tag, requireInteraction }) => [tag, requireInteraction])).toEqual([
       ["sms_pixel-8_otp-1", true],
       ["sms_default_device_text-1", false],
       ["sms_pixel-8_otp-2", true],
@@ -507,89 +511,55 @@ test.describe("notification clicks", () => {
       await push(page, { ...OTP_SMS, id, timestamp: minutesAgo(11) });
     }
 
-    expect((await created(page))[0].buttons).toEqual([{ title: "Copy Message" }]);
+    expect((await created(page))[0].actions).toEqual([{ action: "copy_body", title: "Copy Message" }]);
 
-    await page.evaluate(async () => {
-      for (const listener of window.fake.onButtonClicked.list) {
-        await listener("sms_pixel-8_late-1", 0);
-      }
+    await click(page, "sms_pixel-8_late-1", "copy_body");
+    await click(page, "sms_pixel-8_late-2");
 
-      for (const listener of window.fake.onClicked.list) {
-        await listener("sms_pixel-8_late-2");
-      }
-    });
-
-    await expect.poll(() => page.evaluate(() => window.fake.copiedTexts))
-      .toEqual(["Your code is 482913", "482913"]);
+    expect(await copied(page)).toEqual(["Your code is 482913", "482913"]);
   });
-});
-
-
-test.describe("installing and starting the browser", () => {
-  for (const event of ["onInstalled", "onStartup"]) {
-    test(`${event} removes messages older than 24 hours`, async ({ page }) => {
-      await setStorage(page, {
-        recent_sms_feed: [
-          { id: "new", sender: "BANK", body: "Today", timestamp: minutesAgo(5) },
-          { id: "old", sender: "BANK", body: "Yesterday", timestamp: minutesAgo(25 * 60) }
-        ]
-      });
-
-      await page.evaluate((name) => {
-        for (const listener of window.fake[name].list) {
-          listener({ reason: "update" });
-        }
-      }, event);
-
-      await expect.poll(() => feedIds(page)).toEqual(["new"]);
-      expect(await page.evaluate(() => window.fake.sentMessages)).toEqual([]);
-    });
-  }
 });
 
 
 test.describe("messages from the extension's pages", () => {
   test("a message without a known type gets no answer", async ({ page }) => {
     const answers = await page.evaluate(() => {
-      const sender = { id: chrome.runtime.id, url: chrome.runtime.getURL("src/popup.html") };
-
-      return [null, undefined, "CLEAR_FEED", {}, { type: "toString" }].map((request) => {
-        return window.fake.onMessage.list.map((listener) => listener(request, sender, () => {}));
-      });
+      return Promise.all([null, undefined, "CLEAR_FEED", {}, { type: "toString" }].map((request) => {
+        return window.background.handleRequest(request);
+      }));
     });
 
-    expect(answers).toEqual(Array(5).fill([undefined]));
+    expect(answers).toEqual(Array(5).fill(null));
   });
 
 
-  test("a message from another extension gets no answer", async ({ page }) => {
+  test("a page's request is answered on the port it sent, and one from another origin is not", async ({ page }) => {
     await setStorage(page, {
       recent_sms_feed: [{ id: 1, sender: "BANK", body: "Hi", timestamp: Date.now() }]
     });
 
-    const answers = await page.evaluate(() => {
-      return [
-        { id: "other-extension", url: "chrome-extension://other-extension/page.html" },
-        // This extension's ID with a page that is not its own, as a content script would have.
-        { id: chrome.runtime.id, url: "https://example.test/" },
-        { id: chrome.runtime.id },
-        {}
-      ].map((sender) => {
-        return window.fake.onMessage.list.map((listener) => listener({ type: "CLEAR_FEED" }, sender, () => {}));
+    const answer = (origin) => page.evaluate((from) => {
+      const channel = new MessageChannel();
+      const reply = new Promise((resolve) => {
+        channel.port1.onmessage = (event) => resolve(event.data);
+        setTimeout(() => resolve("no answer"), 500);
       });
-    });
 
-    expect(answers).toEqual(Array(4).fill([undefined]));
+      window.fake.dispatch("message", { origin: from, data: { type: "CLEAR_FEED" }, ports: [channel.port2] });
+      return reply;
+    }, origin);
+
+    expect(await answer("https://example.test")).toBe("no answer");
     expect(await feedIds(page)).toEqual([1]);
 
-    // The extension's own pages are still answered.
-    expect(await message(page, { type: "CLEAR_FEED" })).toEqual({ ok: true });
+    expect(await answer("http://extension.test")).toEqual({ ok: true });
+    expect(await feedIds(page)).toEqual([]);
   });
 
 
   test("a request that fails answers not ok with the reason", async ({ page }) => {
     await page.evaluate(() => {
-      chrome.storage.local.set = async () => {
+      IDBObjectStore.prototype.put = () => {
         throw new Error("Storage is full.");
       };
     });
@@ -673,12 +643,13 @@ test.describe("an unlinked phone", () => {
     await push(page, { ...OTP_SMS, id: "sms-2", timestamp: Date.now() });
 
     const notice = (count) => ({
-      id: "unlinked_pixel-8",
-      type: "basic",
-      iconUrl: "chrome-extension://test-id/icons/icon128.png",
+      tag: "unlinked_pixel-8",
+      icon: ICON,
+      badge: ICON,
       title: "Pixel 8 is unlinked",
-      message: `${count} ignored. Unlink this computer in the SMS app on that phone to stop them, or click here to unlink all phones.`,
-      buttons: [],
+      body: `${count} ignored. Unlink this computer in the SMS app on that phone to stop them, or click here to unlink all phones.`,
+      data: { notice: "unlinked_phone" },
+      actions: [],
       requireInteraction: false,
       silent: true
     });
@@ -691,49 +662,18 @@ test.describe("an unlinked phone", () => {
     expect(after.recent_sms_feed).toBeUndefined();
     expect(after.connected_devices).toBeUndefined();
     expect(after.unlinked_devices["pixel-8"].ignored).toBe(2);
-    expect(Object.keys((await session(page)).notifications)).toEqual(["unlinked_pixel-8"]);
+    expect(await open(page)).toEqual(["unlinked_pixel-8"]);
   });
 
 
-  test("a click on its notice opens the toolbar popup", async ({ page }) => {
+  test("a click on its notice opens the popup page in a tab, as the receiver has no toolbar popup", async ({ page }) => {
     await push(page, { ...OTP_SMS, timestamp: Date.now() });
 
-    await page.evaluate(async () => {
-      for (const listener of window.fake.onClicked.list) {
-        await listener("unlinked_pixel-8");
-      }
+    await click(page, "unlinked_pixel-8");
 
-      // As the worker's notificationclick hands it over.
-      await window.background.notificationClicked({ notice: "unlinked_phone" }, "");
-    });
-
-    expect(await page.evaluate(() => window.fake.popupsOpened)).toBe(2);
-    expect(await page.evaluate(() => window.fake.windows)).toEqual([]);
-    expect(await page.evaluate(() => window.fake.copiedTexts)).toEqual([]);
-    expect(await page.evaluate(() => window.fake.cleared)).toEqual(["unlinked_pixel-8"]);
-  });
-
-
-  test("a click on its notice opens the popup in a window when the browser has none to open it in", async ({ page }) => {
-    await push(page, { ...OTP_SMS, timestamp: Date.now() });
-
-    await page.evaluate(async () => {
-      window.fake.openPopupFails = true;
-
-      for (const listener of window.fake.onClicked.list) {
-        await listener("unlinked_pixel-8");
-      }
-
-      await window.background.notificationClicked({ notice: "unlinked_phone" }, "");
-    });
-
-    expect(await page.evaluate(() => window.fake.popupsOpened)).toBe(0);
-    expect(await page.evaluate(() => window.fake.windows)).toEqual(Array(2).fill({
-      url: "chrome-extension://test-id/src/popup.html",
-      type: "popup",
-      width: 420,
-      height: 600
-    }));
+    expect(await page.evaluate(() => window.fake.windows)).toEqual(["http://extension.test/src/popup.html"]);
+    expect(await copied(page)).toEqual([]);
+    expect(await closed(page)).toEqual(["unlinked_pixel-8"]);
   });
 
 
@@ -794,10 +734,10 @@ test.describe("MMS", () => {
     }]);
 
     expect(await created(page)).toEqual([expect.objectContaining({
-      id: "sms_pixel-8_-42",
+      tag: "sms_pixel-8_-42",
       title: "[Pixel 8] New MMS from Alice",
-      message: "Trip photos — Look at this view!\n📷 2 photos · 🎬 Video",
-      ...buttons("Copy Message")
+      body: "Trip photos — Look at this view!\n📷 2 photos · 🎬 Video",
+      ...actions("Copy Message")
     })]);
   });
 
@@ -806,7 +746,7 @@ test.describe("MMS", () => {
     await push(page, { ...PHOTOS, id: -43, subject: "", body: "Dinner at 8?", attachments: ["image"], group: ["Bob", "Carol"], timestamp: Date.now() });
     await push(page, { ...PHOTOS, id: -44, subject: "", body: "Who's in?", attachments: [], group: ["Bob", "Carol", "Dave", "Erin", "Frank"], timestamp: Date.now() });
 
-    expect((await created(page)).map(({ title, message }) => [title, message])).toEqual([
+    expect((await created(page)).map(({ title, body }) => [title, body])).toEqual([
       ["[Pixel 8] Alice in group with Bob, Carol", "Dinner at 8?\n📷 Photo"],
       ["[Pixel 8] Alice in group with Bob, Carol, Dave +2", "Who's in?"]
     ]);
@@ -817,16 +757,11 @@ test.describe("MMS", () => {
     await push(page, { ...PHOTOS, id: -45, subject: "", body: "", attachments: ["contact", "file", "audio"], timestamp: Date.now() });
     await push(page, { ...PHOTOS, timestamp: Date.now() });
 
-    expect((await created(page))[0].message).toBe("🎵 Audio · 👤 Contact · 📎 File");
+    expect((await created(page))[0].body).toBe("🎵 Audio · 👤 Contact · 📎 File");
 
-    await page.evaluate(async () => {
-      for (const listener of window.fake.onButtonClicked.list) {
-        await listener("sms_pixel-8_-42", 0);
-      }
-    });
+    await click(page, "sms_pixel-8_-42", "copy_body");
 
-    await expect.poll(() => page.evaluate(() => window.fake.copiedTexts))
-      .toEqual(["Trip photos\nLook at this view!"]);
+    expect(await copied(page)).toEqual(["Trip photos\nLook at this view!"]);
   });
 
 
@@ -870,7 +805,7 @@ test.describe("the browser's and the system's names in the pairing code", () => 
         Object.defineProperty(navigator, "userAgentData", { value: { brands: brandList }, configurable: true });
         Object.defineProperty(navigator, "userAgent", { value: agent, configurable: true });
 
-        return (await import("/src/background.js")).browserName();
+        return (await import("/src/push-worker.js")).browserName();
       }, [brands, userAgent])).toBe(name);
     });
   }
@@ -893,7 +828,7 @@ test.describe("the browser's and the system's names in the pairing code", () => 
         Object.defineProperty(navigator, "userAgentData", { value: data, configurable: true });
         Object.defineProperty(navigator, "userAgent", { value: agent, configurable: true });
 
-        return (await import("/src/background.js")).osName();
+        return (await import("/src/push-worker.js")).osName();
       }, [platform, userAgent])).toBe(name);
     });
   }
@@ -904,23 +839,22 @@ test.describe("the push subscription", () => {
   const PIXEL = { id: "pixel", name: "Pixel 8", lastSeen: 1 };
 
 
-  // Gives the background a PushManager whose subscription has endpoint, or none for null.
+  // Gives the worker a PushManager whose subscription has endpoint, or none for null.
   function subscribed(page, endpoint) {
     return page.evaluate((address) => {
-      window.registration = {
-        pushManager: { getSubscription: async () => (address ? { endpoint: address } : null) }
-      };
+      window.fake.pushManager = { getSubscription: async () => (address ? { endpoint: address } : null) };
     }, endpoint);
   }
 
 
-  function startBrowser(page) {
-    return page.evaluate(() => Promise.all(window.fake.onStartup.list.map((listener) => listener())));
+  // The browser says the subscription changed, as it may when it ends one.
+  function subscriptionChanged(page) {
+    return page.evaluate(() => window.fake.dispatch("pushsubscriptionchange", {}));
   }
 
 
   for (const [how, endpoint] of [["changed", "https://push.test/new"], ["ended", null]]) {
-    test(`at startup, an address that ${how} under linked phones asks to pair again`, async ({ page }) => {
+    test(`an address that ${how} under linked phones asks to pair again`, async ({ page }) => {
       await setStorage(page, {
         push_endpoint: "https://push.test/old",
         connected_devices: { pixel: PIXEL },
@@ -928,7 +862,7 @@ test.describe("the push subscription", () => {
       });
       await subscribed(page, endpoint);
 
-      await startBrowser(page);
+      await subscriptionChanged(page);
 
       expect(await stored(page)).toEqual({
         push_endpoint: endpoint,
@@ -943,15 +877,15 @@ test.describe("the push subscription", () => {
   test("nothing asks to pair again without linked phones, or when the address is first noted", async ({ page }) => {
     await setStorage(page, { push_endpoint: "https://push.test/old" });
     await subscribed(page, "https://push.test/new");
-    await startBrowser(page);
+    await message(page, { type: "GET_STATUS" });
 
     expect(await stored(page)).toEqual({ push_endpoint: "https://push.test/new" });
 
     // As after an update from a version that noted no address.
-    await page.evaluate(() => chrome.storage.local.remove("push_endpoint"));
+    await page.evaluate(async () => (await import("/src/sms-store.js")).remove("push_endpoint"));
     await setStorage(page, { connected_devices: { pixel: PIXEL } });
     await subscribed(page, "https://push.test/first");
-    await startBrowser(page);
+    await message(page, { type: "GET_STATUS" });
 
     expect(await stored(page)).toEqual({
       push_endpoint: "https://push.test/first",
@@ -974,22 +908,11 @@ test.describe("the push subscription", () => {
       expect(Object.keys((await stored(page)).connected_devices)).toEqual(["pixel-8"]);
     });
   }
-
-
-  test("GET_STATUS says notifications are on", async ({ page }) => {
-    expect(await message(page, { type: "GET_STATUS" })).toEqual({ ok: true, notificationsOff: false });
-  });
 });
 
 
 test.describe("with notifications turned off", () => {
   test.use({ permissionLevel: "denied" });
-
-
-  test("GET_STATUS says so", async ({ page }) => {
-    expect(await message(page, { type: "GET_STATUS" })).toEqual({ ok: true, notificationsOff: true });
-  });
-
 
 
   test("no notification is shown, but the SMS is stored", async ({ page }) => {

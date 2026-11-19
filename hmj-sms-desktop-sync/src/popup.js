@@ -7,6 +7,8 @@ import { renderQrCode } from "./qrcode.js";
 import { formatDateTime, formatTimeAgo } from "./time.js";
 import { MAX_MESSAGE_AGE_MS, attachmentSummary, groupNames, messageText } from "./message-format.js";
 import { andList, listOf, localizePage, plural, t } from "./i18n.js";
+import { askReceiver, registerReceiver } from "./push-receiver-registration.js";
+import * as store from "./sms-store.js";
 
 const QR_CODE_SIZE = 260;
 const STATUS_MS = 6000;
@@ -162,9 +164,34 @@ function confirmDanger({ title, text, action, returnFocus }) {
   return promise;
 }
 
-// Sends a request to the background; rejects when it fails or answers not ok.
+let receiverRegistration = null;
+
+/*
+ * The push receiver, registered or refreshed once per popup: one that the browser
+ * removed is registered again, and sms-core.js notices that its push address changed.
+ */
+function receiver() {
+  receiverRegistration ??= registerReceiver(browser.runtime.getManifest().version).catch((err) => {
+    receiverRegistration = null;
+    throw err;
+  });
+  return receiverRegistration;
+}
+
+/*
+ * Sends a request to the worker that holds the push subscription: the receiver, or the
+ * main worker when the browser refused the receiver. Rejects when it fails or answers not ok.
+ */
 async function request(message) {
-  const resp = await chrome.runtime.sendMessage(message);
+  const { push_mode: mode } = await store.get("push_mode");
+  let resp;
+  try {
+    resp = mode === "main"
+      ? await browser.runtime.sendMessage(message)
+      : await askReceiver(await receiver(), message);
+  } catch (err) {
+    console.warn("The background did not answer:", err);
+  }
   if (!resp?.ok) {
     throw new Error(resp?.error || t("noAnswer"));
   }
@@ -205,9 +232,8 @@ btnClearFeed.addEventListener("click", async () => {
   }
 });
 
-// The background stores every change, so storage is the one thing to watch.
-chrome.storage.onChanged.addListener((changes, area) => {
-  if (area !== "local") return;
+// The background stores every change, so the store is the one thing to watch.
+store.onChanged((changes) => {
   // A new key makes a new pairing code; the first key changes no code already shown.
   if (changes.vapid_key?.oldValue) {
     keyGeneration++;
@@ -290,13 +316,17 @@ async function renderPairingCode() {
 }
 
 /*
- * Asks the background to check the push subscription, which stores a request to pair
- * again when the phones lost this browser, and whether notifications are off.
+ * Asks the browser whether notifications are off, and the background to check the push
+ * subscription, which stores a request to pair again when the phones lost this browser.
  */
 async function loadStatus() {
   try {
-    const { notificationsOff } = await request({ type: "GET_STATUS" });
-    showBanner(notificationsOffBanner, notificationsOff);
+    showBanner(notificationsOffBanner, await browser.notifications.getPermissionLevel() !== "granted");
+  } catch (err) {
+    console.warn("Could not check the notifications:", err);
+  }
+  try {
+    await request({ type: "GET_STATUS" });
   } catch (err) {
     console.warn("Could not check the status:", err);
   }
@@ -304,7 +334,7 @@ async function loadStatus() {
 
 async function loadMessages() {
   try {
-    const stored = await chrome.storage.local.get(["recent_sms_feed", "connected_devices", "needs_repair"]);
+    const stored = await store.get(["recent_sms_feed", "connected_devices", "needs_repair"]);
     let feed = stored.recent_sms_feed || [];
     const now = Date.now();
     feed = feed.filter(m => m.timestamp && (now - m.timestamp) <= MAX_MESSAGE_AGE_MS);

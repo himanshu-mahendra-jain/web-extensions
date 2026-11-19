@@ -23,69 +23,62 @@ function recordClipboard() {
 
 
 /*
- * Counts the page's renders, each of which reads key from storage, the
- * storage changes it sees and the requests it sends the background.
+ * Counts the page's renders, each of which reads key from the store, the
+ * store changes it sees and the requests it sends the push receiver.
  */
 function recordActivity(key) {
   window.renders = 0;
   window.storageChanges = 0;
   window.requests = [];
 
-  if (!globalThis.chrome?.storage) {
-    return;
-  }
-
-  const get = chrome.storage.local.get.bind(chrome.storage.local);
-  chrome.storage.local.get = (keys) => {
-    if ([].concat(keys).includes(key)) {
+  const get = IDBObjectStore.prototype.get;
+  IDBObjectStore.prototype.get = function (query) {
+    if (query === key) {
       window.renders++;
     }
-    return get(keys);
+    return get.call(this, query);
   };
 
-  chrome.storage.onChanged.addListener(() => {
+  // The store announces each change on this channel.
+  window.storeChanges = new BroadcastChannel("sms-store");
+  window.storeChanges.onmessage = () => {
     window.storageChanges++;
-  });
+  };
 
-  const sendMessage = chrome.runtime.sendMessage.bind(chrome.runtime);
-  chrome.runtime.sendMessage = (message) => {
+  const postMessage = ServiceWorker.prototype.postMessage;
+  ServiceWorker.prototype.postMessage = function (message, ...rest) {
     window.requests.push(message?.type);
-    return sendMessage(message);
+    return postMessage.call(this, message, ...rest);
   };
 }
 
 
 /*
- * Renders since before, once every storage change the background made
- * has reached the page: the page sees a later change after them.
+ * Renders since before, once every store change the receiver made has
+ * reached the page: the page sees a later change after them.
  */
-async function rendersSince(page, serviceWorker, before) {
+async function rendersSince(page, extensionPage, before) {
   const changes = await page.evaluate(() => window.storageChanges);
 
-  await setStorage(serviceWorker, { barrier: Date.now() });
+  await setStorage(extensionPage, { barrier: Date.now() });
   await expect.poll(() => page.evaluate(() => window.storageChanges)).toBe(changes + 1);
 
   return (await page.evaluate(() => window.renders)) - before;
 }
 
 
-// Replaces the page's messages to the background script, before it loads.
+// Answers the page's requests to the push receiver with answer.reply, from when it loads again.
 async function answerMessages(page, answer) {
   await page.addInitScript((answer) => {
-    if (!globalThis.chrome?.runtime) {
-      return;
-    }
+    const postMessage = ServiceWorker.prototype.postMessage;
 
-    const sendMessage = chrome.runtime.sendMessage.bind(chrome.runtime);
-
-    chrome.runtime.sendMessage = (message) => {
+    ServiceWorker.prototype.postMessage = function (message, transfer) {
       if (answer.only && message?.type !== answer.only) {
-        return sendMessage(message);
+        return postMessage.call(this, message, transfer);
       }
 
-      return answer.error
-        ? Promise.reject(new Error(answer.error))
-        : Promise.resolve(answer.reply);
+      // askReceiver() waits for the answer on the port it sends.
+      transfer?.[0]?.postMessage(answer.reply);
     };
   }, answer);
 
@@ -97,9 +90,11 @@ const test = base.extend({
   // Storage to seed before the popup opens.
   stored: [{}, { option: true }],
 
-  popup: async ({ context, extensionId, serviceWorker, fakeSubscription, stored }, use) => {
+  popup: async ({ context, extensionId, extensionPage, fakeSubscription, stored }, use) => {
     await fakeSubscription();
-    await setStorage(serviceWorker, stored);
+    // Waits for what the setup page asked at install, which could otherwise change the store later.
+    await extensionPage.evaluate(() => window.ask({ type: "PREPARE" }));
+    await setStorage(extensionPage, stored);
 
     const page = await context.newPage();
 
@@ -201,10 +196,10 @@ test.describe("without a linked phone", () => {
   });
 
 
-  test("a phone that links while the popup is open replaces the QR code", async ({ popup, serviceWorker }) => {
+  test("a phone that links while the popup is open replaces the QR code", async ({ popup, extensionPage }) => {
     await expect(popup.locator("#qrPanel")).toBeVisible();
 
-    await setStorage(serviceWorker, { connected_devices: { pixel: PIXEL } });
+    await setStorage(extensionPage, { connected_devices: { pixel: PIXEL } });
 
     await expect(popup.locator("#qrPanel")).toBeHidden();
     await expect(popup.locator("#syncStatusBadge")).toHaveText("Linked");
@@ -217,26 +212,26 @@ test.describe("when the phones lost this browser", () => {
   test.use({ stored: { push_endpoint: `${ENDPOINT}-old`, connected_devices: { pixel: PIXEL } } });
 
 
-  test("opening the popup finds the subscription ended, and asks to pair again", async ({ popup, serviceWorker }) => {
+  test("opening the popup finds the subscription ended, and asks to pair again", async ({ popup, extensionPage }) => {
     await expect(popup.locator("#repairBanner")).toHaveText(
       /^Your pairing changed\. Scan the QR code\s+again on each phone\.$/
     );
     await expect(popup.locator("#syncStatusBadge")).toHaveText("Not Linked");
     await expect(popup.locator("#deviceBanner")).toBeHidden();
     await expect(popup.locator("#qrContainer canvas")).toBeVisible();
-    expect(await getStorage(serviceWorker, "connected_devices")).toEqual({});
+    expect(await getStorage(extensionPage, "connected_devices")).toEqual({});
     // The QR code holds a new subscription, which the phones are now given.
-    await expect.poll(() => getStorage(serviceWorker, "push_endpoint")).toBe(ENDPOINT);
+    await expect.poll(() => getStorage(extensionPage, "push_endpoint")).toBe(ENDPOINT);
   });
 });
 
 
-test("a pairing lost while the popup is open shows the banner and the QR code", async ({ popup, serviceWorker }) => {
-  await setStorage(serviceWorker, { connected_devices: { pixel: PIXEL } });
+test("a pairing lost while the popup is open shows the banner and the QR code", async ({ popup, extensionPage }) => {
+  await setStorage(extensionPage, { connected_devices: { pixel: PIXEL } });
   await expect(popup.locator("#syncStatusBadge")).toHaveText("Linked");
   await expect(popup.locator("#repairBanner")).toBeHidden();
 
-  await setStorage(serviceWorker, { needs_repair: true, connected_devices: {} });
+  await setStorage(extensionPage, { needs_repair: true, connected_devices: {} });
 
   await expect(popup.locator("#repairBanner")).toBeVisible();
   await expect(popup.locator("#qrPanel")).toBeVisible();
@@ -244,15 +239,17 @@ test("a pairing lost while the popup is open shows the banner and the QR code", 
   await expect(popup.locator("#announcer")).toHaveText("Your pairing changed. Scan the QR code again on each phone.");
 
   // A phone that pairs again reaches the new address.
-  await setStorage(serviceWorker, { needs_repair: false, connected_devices: { pixel: PIXEL } });
+  await setStorage(extensionPage, { needs_repair: false, connected_devices: { pixel: PIXEL } });
 
   await expect(popup.locator("#repairBanner")).toBeHidden();
 });
 
 
-test("notifications turned off in the browser show a banner", async ({ popup, serviceWorker }) => {
-  await serviceWorker.evaluate(() => {
-    chrome.notifications.getPermissionLevel = async () => "denied";
+test("notifications turned off in the browser show a banner", async ({ popup }) => {
+  await popup.addInitScript(() => {
+    for (const api of [globalThis.browser, globalThis.chrome]) {
+      api.notifications.getPermissionLevel = async () => "denied";
+    }
   });
   await popup.reload();
 
@@ -291,15 +288,15 @@ test.describe("with one linked phone", () => {
   });
 
 
-  test("an SMS that arrives while the popup is open renders it once", async ({ popup, push, serviceWorker }) => {
+  test("an SMS that arrives while the popup is open renders it once", async ({ popup, push, receiver, extensionPage }) => {
     await expect(popup.locator("#emptyView")).toBeVisible();
     const before = await popup.evaluate(() => window.renders);
 
     await push({ id: "sms-1", sender: "BANK", body: "Hi", deviceId: "pixel", deviceName: "Pixel 8", timestamp: Date.now() });
 
     await expect(popup.locator(".card")).toHaveCount(1);
-    await expect.poll(async () => (await shownNotifications(serviceWorker)).length).toBe(1);
-    expect(await rendersSince(popup, serviceWorker, before)).toBe(1);
+    await expect.poll(async () => (await shownNotifications(receiver)).length).toBe(1);
+    expect(await rendersSince(popup, extensionPage, before)).toBe(1);
   });
 
 
@@ -320,14 +317,15 @@ test.describe("with two linked phones", () => {
   test.use({ stored: { connected_devices: { pixel: PIXEL, galaxy: GALAXY } } });
 
 
+  // In the order they linked, which the store keeps.
   test("names both phones", async ({ popup }) => {
     await expect(popup.locator("#syncStatusBadge")).toHaveText("2 Linked");
     await expect(popup.locator("#deviceBanner")).toHaveText(
-      /Galaxy S24, Pixel 8\s*\(2 Phones Linked\)\s*Active/
+      /Pixel 8, Galaxy S24\s*\(2 Phones Linked\)\s*Active/
     );
     await expect(popup.locator("#emptyTitle")).toHaveText("Connected to 2 Phones");
     await expect(popup.locator("#emptySub")).toHaveText(
-      "Waiting for incoming SMS & OTP alerts from Galaxy S24 and Pixel 8."
+      "Waiting for incoming SMS & OTP alerts from Pixel 8 and Galaxy S24."
     );
   });
 
@@ -343,8 +341,8 @@ test.describe("with two linked phones", () => {
 
     await expect(banner).toHaveAttribute("aria-expanded", "true");
     await expect(list.getByRole("listitem")).toHaveText([
-      /Galaxy S24\s*Last active 1m ago\s*Unlink/,
-      /Pixel 8\s*Last active 5m ago\s*Unlink/
+      /Pixel 8\s*Last active 5m ago\s*Unlink/,
+      /Galaxy S24\s*Last active 1m ago\s*Unlink/
     ]);
 
     await banner.click();
@@ -352,7 +350,7 @@ test.describe("with two linked phones", () => {
   });
 
 
-  test("Unlink asks in a dialog, then ignores the phone", async ({ popup, serviceWorker }) => {
+  test("Unlink asks in a dialog, then ignores the phone", async ({ popup, extensionPage }) => {
     await popup.locator("#deviceBanner").click();
     await popup.getByRole("button", { name: "Unlink Pixel 8" }).click();
 
@@ -370,8 +368,8 @@ test.describe("with two linked phones", () => {
     await expect(popup.getByRole("listitem")).toHaveCount(1);
     await expect(popup.locator("#actionStatus")).toHaveText("Pixel 8 unlinked.");
     await expect(popup.locator("#deviceBanner")).toBeFocused();
-    expect(Object.keys(await getStorage(serviceWorker, "connected_devices"))).toEqual(["galaxy"]);
-    expect(Object.keys(await getStorage(serviceWorker, "unlinked_devices"))).toEqual(["pixel"]);
+    expect(Object.keys(await getStorage(extensionPage, "connected_devices"))).toEqual(["galaxy"]);
+    expect(Object.keys(await getStorage(extensionPage, "unlinked_devices"))).toEqual(["pixel"]);
   });
 
 
@@ -379,7 +377,7 @@ test.describe("with two linked phones", () => {
     ["Cancel", (dialog) => dialog.getByRole("button", { name: "Cancel" }).click()],
     ["Escape", (dialog) => dialog.press("Escape")]
   ]) {
-    test(`${how} in the unlink dialog keeps the phone`, async ({ popup, serviceWorker }) => {
+    test(`${how} in the unlink dialog keeps the phone`, async ({ popup, extensionPage }) => {
       await popup.locator("#deviceBanner").click();
       await popup.getByRole("button", { name: "Unlink Pixel 8" }).click();
 
@@ -390,14 +388,14 @@ test.describe("with two linked phones", () => {
 
       await expect(dialog).toBeHidden();
       await expect(popup.getByRole("listitem")).toHaveCount(2);
-      expect(Object.keys(await getStorage(serviceWorker, "connected_devices")).sort())
+      expect(Object.keys(await getStorage(extensionPage, "connected_devices")).sort())
         .toEqual(["galaxy", "pixel"]);
-      expect(await getStorage(serviceWorker, "unlinked_devices")).toBeUndefined();
+      expect(await getStorage(extensionPage, "unlinked_devices")).toBeUndefined();
     });
   }
 
 
-  test("Unlink All Phones asks, then shows a new QR code for a new key", async ({ popup, serviceWorker }) => {
+  test("Unlink All Phones asks, then shows a new QR code for a new key", async ({ popup, extensionPage }) => {
     await popup.getByRole("button", { name: "Pair Another" }).click();
     await expect(popup.locator("#qrContainer canvas")).toBeVisible();
     await popup.locator("#btnCopyPairingCode").click();
@@ -426,7 +424,7 @@ test.describe("with two linked phones", () => {
     expect(after).toMatch(PAIRING_CODE_PATTERN);
     expect(after.split("|")[1]).toBe(`${ENDPOINT}-2`);
     expect(after.split("|")[4]).not.toBe(before.split("|")[4]);
-    expect(await getStorage(serviceWorker, "connected_devices")).toEqual({});
+    expect(await getStorage(extensionPage, "connected_devices")).toEqual({});
   });
 
 
@@ -525,13 +523,13 @@ test.describe("with stored messages", () => {
   });
 
 
-  test("a message that arrives while the popup is open is added on top", async ({ popup, serviceWorker }) => {
+  test("a message that arrives while the popup is open is added on top", async ({ popup, extensionPage }) => {
     await expect(popup.locator(".card")).toHaveCount(2);
 
-    await serviceWorker.evaluate(async () => {
-      const { recent_sms_feed: feed } = await chrome.storage.local.get("recent_sms_feed");
+    await extensionPage.evaluate(async () => {
+      const { recent_sms_feed: feed } = await window.store.get("recent_sms_feed");
 
-      await chrome.storage.local.set({
+      await window.store.set({
         recent_sms_feed: [
           { id: 4, sender: "SHOP", body: "Order shipped", timestamp: Date.now() },
           ...feed
@@ -545,7 +543,7 @@ test.describe("with stored messages", () => {
   });
 
 
-  test("Clear Messages asks in a dialog, then empties the feed", async ({ popup, serviceWorker }) => {
+  test("Clear Messages asks in a dialog, then empties the feed", async ({ popup, extensionPage }) => {
     await popup.getByRole("button", { name: "More options" }).click();
     await popup.getByRole("button", { name: "Clear Messages" }).click();
 
@@ -556,11 +554,11 @@ test.describe("with stored messages", () => {
 
     await expect(popup.locator("#actionStatus")).toHaveText("All stored messages cleared.");
     await expect(popup.locator(".card")).toHaveCount(0);
-    expect(await getStorage(serviceWorker, "recent_sms_feed")).toEqual([]);
+    expect(await getStorage(extensionPage, "recent_sms_feed")).toEqual([]);
   });
 
 
-  test("Unlink All Phones also empties the feed", async ({ popup, serviceWorker }) => {
+  test("Unlink All Phones also empties the feed", async ({ popup, extensionPage }) => {
     await expect(popup.locator(".card")).toHaveCount(2);
 
     await popup.getByRole("button", { name: "More options" }).click();
@@ -570,22 +568,22 @@ test.describe("with stored messages", () => {
     await expect(popup.locator("#actionStatus"))
       .toHaveText("All phones unlinked and messages cleared. Scan the new QR code to pair again.");
     await expect(popup.locator(".card")).toHaveCount(0);
-    expect(await getStorage(serviceWorker, "recent_sms_feed")).toEqual([]);
+    expect(await getStorage(extensionPage, "recent_sms_feed")).toEqual([]);
   });
 
 
-  test("cancelling the clear dialog keeps the messages", async ({ popup, serviceWorker }) => {
+  test("cancelling the clear dialog keeps the messages", async ({ popup, extensionPage }) => {
     await popup.getByRole("button", { name: "More options" }).click();
     await popup.getByRole("button", { name: "Clear Messages" }).click();
     await popup.getByRole("dialog").getByRole("button", { name: "Cancel" }).click();
 
     await expect(popup.getByRole("button", { name: "More options" })).toBeFocused();
     await expect(popup.locator("#actionStatus")).toBeEmpty();
-    expect(await getStorage(serviceWorker, "recent_sms_feed")).toHaveLength(3);
+    expect(await getStorage(extensionPage, "recent_sms_feed")).toHaveLength(3);
   });
 
 
-  test("a dialog shown again before the last one's close event still asks", async ({ popup, serviceWorker }) => {
+  test("a dialog shown again before the last one's close event still asks", async ({ popup, extensionPage }) => {
     const dialog = popup.getByRole("dialog");
 
     await popup.getByRole("button", { name: "More options" }).click();
@@ -602,7 +600,7 @@ test.describe("with stored messages", () => {
     await dialog.getByRole("button", { name: "Clear Messages" }).click();
 
     await expect(popup.locator("#actionStatus")).toHaveText("All stored messages cleared.");
-    expect(await getStorage(serviceWorker, "recent_sms_feed")).toEqual([]);
+    expect(await getStorage(extensionPage, "recent_sms_feed")).toEqual([]);
   });
 });
 

@@ -1,10 +1,8 @@
 import path from "node:path";
 
-import {
-  test,
-  expect,
-  openExtensionPage
-} from "../../test-support/visual.js";
+import { test, expect } from "../../test-support/visual.js";
+
+import { openPopupPage } from "./open-popup-page.js";
 
 
 /*
@@ -66,11 +64,11 @@ async function open(page, storage = {}, direction = "ltr") {
   await page.setViewportSize({ width: 400, height: 540 });
   await page.clock.setFixedTime(NOW);
 
-  await openExtensionPage(page, EXTENSION_PATH, "src/popup.html", {
+  await openPopupPage(page, EXTENSION_PATH, {
     storage,
     direction,
     responses: {
-      GET_STATUS: { ok: true, notificationsOff: false },
+      GET_STATUS: { ok: true },
       GET_PAIRING_CODE: { ok: true, code: PAIRING_CODE }
     }
   });

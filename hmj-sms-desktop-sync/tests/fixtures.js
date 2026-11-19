@@ -56,14 +56,62 @@ export function keysMatch(serviceWorker, publicKey, privateKey) {
 }
 
 
+// The push receiver's script, which the extension registers when it is installed.
+const RECEIVER_SCRIPT = "/src/push-receiver.js";
+
+
+// The service worker of context whose script is script, once it runs.
+async function workerOf(context, script) {
+  const runs = (worker) => new URL(worker.url()).pathname === script;
+
+  return context.serviceWorkers().find(runs) ??
+    await context.waitForEvent("serviceworker", { predicate: runs, timeout: 15000 });
+}
+
+
 export const test = base.extend({
   extensionPath: [path.resolve(__dirname, ".."), { option: true }],
 
 
+  // The main worker, background.js.
+  serviceWorker: async ({ context }, use) => {
+    await use(await workerOf(context, "/src/background.js"));
+  },
+
+
+  // The push receiver, which background.js registers through its offscreen page.
+  receiver: async ({ context, serviceWorker }, use) => {
+    void serviceWorker;
+    await use(await workerOf(context, RECEIVER_SCRIPT));
+  },
+
+
   /*
-   * Delivers a real Web Push message to the extension's service worker.
-   * Chromium drops pushes sent before the worker is activated, which
-   * happens just after install, so this waits for activation first.
+   * An extension page with the store as window.store and window.ask(),
+   * which sends a request to the receiver as the popup does.
+   */
+  extensionPage: async ({ context, extensionId, receiver }, use) => {
+    void receiver;
+    const page = await context.newPage();
+
+    await page.goto(`chrome-extension://${extensionId}/manifest.json`);
+    await page.evaluate(async () => {
+      const { askReceiver, registerReceiver } = await import("/src/push-receiver-registration.js");
+
+      window.store = await import("/src/sms-store.js");
+      window.ask = async (request) => {
+        return askReceiver(await registerReceiver(chrome.runtime.getManifest().version), request);
+      };
+    });
+
+    await use(page);
+  },
+
+
+  /*
+   * Delivers a real Web Push message to the push receiver. Chromium
+   * drops pushes sent before the worker is activated, which happens
+   * just after install, so this waits for activation first.
    */
   push: async ({ context, page, extensionId }, use) => {
     const origin = `chrome-extension://${extensionId}/`;
@@ -73,7 +121,7 @@ export const test = base.extend({
       session.on("ServiceWorker.workerVersionUpdated", ({ versions }) => {
         const activated = versions.find((version) => {
           return version.status === "activated" &&
-            version.scriptURL.startsWith(origin);
+            version.scriptURL.startsWith(`${origin}${RECEIVER_SCRIPT.slice(1)}`);
         });
 
         if (activated) resolve(activated.registrationId);
@@ -102,9 +150,9 @@ export const test = base.extend({
    * ended. The first subscription's endpoint is ENDPOINT, the next ones
    * ENDPOINT-2 and on. self.pushSubscriptions counts those made and ended.
    */
-  fakeSubscription: async ({ serviceWorker }, use) => {
-    await use(() => {
-      return serviceWorker.evaluate((endpoint) => {
+  fakeSubscription: async ({ receiver }, use) => {
+    await use((worker = receiver) => {
+      return worker.evaluate((endpoint) => {
         const toBase64Url = (bytes) => {
           return btoa(String.fromCharCode(...new Uint8Array(bytes)))
             .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
@@ -160,20 +208,22 @@ export const test = base.extend({
 });
 
 
-export function getStorage(serviceWorker, key) {
-  return serviceWorker.evaluate(async (name) => {
-    return (await chrome.storage.local.get(name))[name];
+// What the store holds under key, read in extensionPage.
+export function getStorage(extensionPage, key) {
+  return extensionPage.evaluate(async (name) => {
+    return (await window.store.get(name))[name];
   }, key);
 }
 
 
-export function setStorage(serviceWorker, items) {
-  return serviceWorker.evaluate((values) => chrome.storage.local.set(values), items);
+export function setStorage(extensionPage, items) {
+  return extensionPage.evaluate((values) => window.store.set(values), items);
 }
 
 
-export function shownNotifications(serviceWorker) {
-  return serviceWorker.evaluate(async () => {
+// The notifications the push receiver shows.
+export function shownNotifications(receiver) {
+  return receiver.evaluate(async () => {
     return (await self.registration.getNotifications()).map((notification) => ({
       title: notification.title,
       body: notification.body,

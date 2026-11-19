@@ -1,12 +1,10 @@
 import path from "node:path";
 
-import {
-  test,
-  expect,
-  openExtensionPage
-} from "../../test-support/visual.js";
+import { test, expect } from "../../test-support/visual.js";
 
 import { tabThrough } from "../../test-support/keyboard.js";
+
+import { openPopupPage } from "./open-popup-page.js";
 
 
 /*
@@ -52,13 +50,14 @@ const FEED = [
 ];
 
 
-async function open(page, storage = {}, responses = {}) {
+async function open(page, storage = {}, responses = {}, permissionLevel = "granted") {
   await page.clock.setFixedTime(NOW);
 
-  await openExtensionPage(page, EXTENSION_PATH, "src/popup.html", {
+  await openPopupPage(page, EXTENSION_PATH, {
     storage,
+    permissionLevel,
     responses: {
-      GET_STATUS: { ok: true, notificationsOff: false },
+      GET_STATUS: { ok: true },
       GET_PAIRING_CODE: { ok: true, code: PAIRING_CODE },
       CLEAR_FEED: { ok: true },
       UNLINK_ALL: { ok: true },
@@ -108,7 +107,7 @@ test("without a linked phone", async ({ page }) => {
 
 
 test("asking to pair again, with notifications turned off", async ({ page }) => {
-  await open(page, { needs_repair: true }, { GET_STATUS: { ok: true, notificationsOff: true } });
+  await open(page, { needs_repair: true }, {}, "denied");
 
   await expect(page.locator("#qrContainer canvas")).toBeVisible();
   await expect(page.locator("#notificationsOffBanner")).toBeVisible();

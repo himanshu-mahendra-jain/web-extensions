@@ -1,8 +1,10 @@
 /**
- * Background code of the Chrome and Edge service worker: incoming messages, linked phones,
- * the push key and pairing code, the message feed, desktop notifications and the pages'
- * runtime messages. background.js passes what needs the worker or the browser to
- * createBackground(), so the tests can run this in a page.
+ * What the service worker that holds the push subscription does: incoming messages, linked
+ * phones, the push key and pairing code, the message feed, desktop notifications and the
+ * pages' requests. That is the push receiver (push-receiver.js), or background.js when the
+ * browser refuses the receiver. Neither calls the browser's extension APIs from here: the
+ * receiver has none, so state is in sms-store.js and the worker passes what needs it to
+ * createBackground(), which also lets the tests run this in a page.
  */
 
 import {
@@ -13,11 +15,11 @@ import {
   notificationText
 } from "./message-format.js";
 import { plural, t } from "./i18n.js";
+import * as store from "./sms-store.js";
 
 const MAX_FEED_ITEMS = 100;
 const MAX_CONNECTED_DEVICES = 10;
 const MAX_UNLINKED_DEVICES = 20;
-const MAX_ACTIVE_NOTIFICATIONS = 50;
 const FEED_KEY = "recent_sms_feed";
 const NOTIFICATION_ICON = "icons/icon128.png";
 const DEVICES_KEY = "connected_devices";
@@ -29,9 +31,10 @@ const VAPID_KEY = "vapid_key";
 const PUSH_ENDPOINT_KEY = "push_endpoint";
 // True once that endpoint changed under linked phones, until a phone pairs again.
 const NEEDS_REPAIR_KEY = "needs_repair";
-// What the notice about an unlinked phone carries, so a click on it opens the popup.
+// What the notices carry, so a click on one opens the popup: an unlinked phone's, and the
+// one that says every phone must pair again.
 const UNLINKED_NOTICE = "unlinked_phone";
-const POPUP_PAGE = "src/popup.html";
+const PAIRING_CHANGED_NOTICE = "pairing_changed";
 // Sender of the extension's own messages, such as the test message when a phone pairs.
 // A name, so it is not translated.
 const SYNC_SENDER = "SMS Desktop Sync";
@@ -58,18 +61,9 @@ function text(value, maxLength) {
   return typeof value === "string" ? value.slice(0, maxLength) : "";
 }
 
-/*
- * A queue for changes that read and then write: each runs after the last one ended, so two
- * cannot cross and drop each other's write.
- */
-function oneAtATime() {
-  let last = Promise.resolve();
-  return (change) => {
-    // A change that failed was reported to its caller; the next one runs anyway.
-    const run = last.catch(() => { }).then(change);
-    last = run;
-    return run;
-  };
+// The address of one of the extension's files, from the page or worker it runs in.
+export function extensionUrl(file) {
+  return new URL(`/${file}`, self.location.origin).href;
 }
 
 /**
@@ -183,61 +177,34 @@ export function pushAddress(sub) {
  * - os: the system's name in the pairing code, such as "Windows" or "ChromeOS"
  * - pushManager(): the worker's PushManager, or null without one
  * - canNotify(): resolves false when notifications are turned off
- * - showNotification(title, options): resolves true once shown, or false to
- *   fall back to chrome.notifications
+ * - showNotification(title, options): shows a notification
  * - closeNotifications(pick): closes the notifications it showed for which
  *   pick(tag, data) is true
  * - copyText(text): writes text to the clipboard
+ * - openPopup(): opens the popup, or the popup page where it cannot
  *
- * Registers the listeners right away, so call it when the background script starts.
+ * The worker calls what this returns from its event listeners.
  */
 export function createBackground(platform) {
-  /*
-   * What each chrome.notifications notification copies, by notification ID, oldest first.
-   * Session storage outlives a stopped worker or background page, so its buttons and
-   * clicks still work, and it is held in memory, so OTPs never reach the disk.
-   */
-  const NOTIFICATIONS_KEY = "notifications";
-  const notificationsQueue = oneAtATime();
-
-  function changeNotifications(change) {
-    return notificationsQueue(async () => {
-      const stored = await chrome.storage.session.get([NOTIFICATIONS_KEY]);
-      const notifications = stored[NOTIFICATIONS_KEY] || {};
-      const result = change(notifications);
-      await chrome.storage.session.set({ [NOTIFICATIONS_KEY]: notifications });
-      return result;
-    });
-  }
-
-  // Removes a notification's entry and returns it.
-  function takeNotification(notifId) {
-    return changeNotifications((notifications) => {
-      const notifData = notifications[notifId];
-      delete notifications[notifId];
-      return notifData;
-    });
-  }
-
   /*
    * Changes to the VAPID key run one at a time, so two pages asking for the first pairing
    * code at once get the same key, and Unlink All cannot cross a code being made.
    */
-  const changeKey = oneAtATime();
+  const changeKey = (change) => store.exclusive("vapid_key", change);
 
   /*
    * Changes to the phones and the feed run one at a time, so two pushes at once, such as
    * from two phones, cannot drop each other's message.
    */
-  const changeStored = oneAtATime();
+  const changeStored = (change) => store.exclusive("phones_and_feed", change);
 
   // The VAPID key, made the first time a phone is to pair.
   function currentKey() {
     return changeKey(async () => {
-      const key = (await chrome.storage.local.get([VAPID_KEY]))[VAPID_KEY];
+      const key = (await store.get([VAPID_KEY]))[VAPID_KEY];
       if (key?.publicKey && key?.privateKey) return key;
       const fresh = await createVapidKey();
-      await chrome.storage.local.set({ [VAPID_KEY]: fresh });
+      await store.set({ [VAPID_KEY]: fresh });
       return fresh;
     });
   }
@@ -293,14 +260,14 @@ export function createBackground(platform) {
 
       // The unlinked phone's entry when its message is ignored, else null.
       const ignoredBy = await changeStored(async () => {
-        const stored = await chrome.storage.local.get([DEVICES_KEY, FEED_KEY, UNLINKED_KEY, NEEDS_REPAIR_KEY]);
+        const stored = await store.get([DEVICES_KEY, FEED_KEY, UNLINKED_KEY, NEEDS_REPAIR_KEY]);
         const unlinked = { ...stored[UNLINKED_KEY] };
         const wasUnlinked = Object.hasOwn(unlinked, deviceKey);
 
         if (wasUnlinked && incoming.type !== "TEST_PING") {
           const entry = { ...unlinked[deviceKey], ignored: (unlinked[deviceKey].ignored || 0) + 1 };
           unlinked[deviceKey] = entry;
-          await chrome.storage.local.set({ [UNLINKED_KEY]: unlinked });
+          await store.set({ [UNLINKED_KEY]: unlinked });
           return entry;
         }
 
@@ -318,7 +285,7 @@ export function createBackground(platform) {
         if (feed) {
           changes[FEED_KEY] = feed;
         }
-        await chrome.storage.local.set(changes);
+        await store.set(changes);
         return null;
       });
 
@@ -402,12 +369,12 @@ export function createBackground(platform) {
    */
   function pruneOldSms() {
     return changeStored(async () => {
-      const stored = await chrome.storage.local.get([FEED_KEY]);
+      const stored = await store.get([FEED_KEY]);
       if (!Array.isArray(stored[FEED_KEY])) return;
       const now = Date.now();
       const valid = stored[FEED_KEY].filter(m => m.timestamp && (now - m.timestamp) <= MAX_MESSAGE_AGE_MS);
       if (valid.length !== stored[FEED_KEY].length) {
-        await chrome.storage.local.set({ [FEED_KEY]: valid });
+        await store.set({ [FEED_KEY]: valid });
       }
     });
   }
@@ -416,46 +383,19 @@ export function createBackground(platform) {
     pruneOldSms().catch((err) => console.warn("[Storage] Could not remove old messages:", err));
   }
 
-  /*
-   * Shows a notification with the worker, else with chrome.notifications, remembering in
-   * session storage what a click on that one does (remembered, plus its actions).
-   */
-  async function notify({ id, title, message, actions = [], data, remembered, requireInteraction = false, silent = false }) {
-    const iconUrl = chrome.runtime.getURL(NOTIFICATION_ICON);
-
-    const shown = await platform.showNotification(title, {
-      body: message,
-      icon: iconUrl,
-      badge: iconUrl,
-      tag: id,
-      requireInteraction,
-      ...(silent && { silent: true }),
-      data,
-      actions
-    });
-    if (shown) return;
-
+  // Shows a notification; data is what a click on it acts on, as notificationClicked() gets it.
+  async function notify({ id, title, message, actions = [], data, requireInteraction = false, silent = false }) {
+    const iconUrl = extensionUrl(NOTIFICATION_ICON);
     try {
-      await changeNotifications((notifications) => {
-        const ids = Object.keys(notifications).filter((key) => key !== id);
-        if (ids.length >= MAX_ACTIVE_NOTIFICATIONS) {
-          delete notifications[ids[0]];
-        }
-        notifications[id] = { ...remembered, actions: actions.map(a => a.action) };
-      });
-    } catch (err) {
-      console.warn("[SMS Notification] Could not remember what the notification copies", err);
-    }
-
-    try {
-      await chrome.notifications.create(id, {
-        type: "basic",
-        iconUrl: iconUrl,
-        title: title,
-        message: message,
-        buttons: actions.map(a => ({ title: a.title })),
+      await platform.showNotification(title, {
+        body: message,
+        icon: iconUrl,
+        badge: iconUrl,
+        tag: id,
         requireInteraction,
-        ...(silent && { silent: true })
+        ...(silent && { silent: true }),
+        data,
+        actions
       });
     } catch (err) {
       console.error("[SMS Notification] Failed to display notification", err);
@@ -498,13 +438,6 @@ export function createBackground(platform) {
       message: isStaleOtp ? t("deliveredLate", text) : text,
       actions,
       data: sms,
-      remembered: {
-        sender: sms.sender,
-        body: messageText(sms),
-        otp: sms.otp,
-        timestamp: sms.timestamp,
-        deviceId: sms.deviceId || ""
-      },
       requireInteraction: freshOtp
     });
   }
@@ -522,19 +455,6 @@ export function createBackground(platform) {
     } catch (err) {
       console.warn("[SMS Notification] Could not close the earlier notifications:", err);
     }
-    try {
-      const ids = await changeNotifications((notifications) => {
-        const closing = Object.keys(notifications)
-          .filter((key) => earlier(key, notifications[key].timestamp));
-        for (const key of closing) {
-          delete notifications[key];
-        }
-        return closing;
-      });
-      await Promise.all(ids.map((key) => chrome.notifications.clear(key)));
-    } catch (err) {
-      console.warn("[SMS Notification] Could not close the earlier notifications:", err);
-    }
   }
 
   /*
@@ -549,32 +469,8 @@ export function createBackground(platform) {
       title: t("phoneUnlinkedTitle", entry.name || t("aPhone")),
       message: plural("ignoredMessages", entry.ignored),
       data: { notice: UNLINKED_NOTICE },
-      remembered: { notice: UNLINKED_NOTICE },
       silent: true
     });
-  }
-
-  /*
-   * Opens the toolbar popup, where Unlink All is, or the popup page in a window of its own
-   * when the browser has no window to open it in.
-   */
-  async function openPopup() {
-    try {
-      await chrome.action.openPopup();
-      return;
-    } catch (err) {
-      console.warn("[SMS Notification] Could not open the toolbar popup, opening a window:", err);
-    }
-    try {
-      await chrome.windows.create({
-        url: chrome.runtime.getURL(POPUP_PAGE),
-        type: "popup",
-        width: 420,
-        height: 600
-      });
-    } catch (err) {
-      console.warn("[SMS Notification] Could not open the popup:", err);
-    }
   }
 
   /**
@@ -593,17 +489,41 @@ export function createBackground(platform) {
     }
   }
 
-  // What a click on a notification does: a notice opens the popup, a message copies.
-  function notificationClicked(data, action) {
-    if (data?.notice === UNLINKED_NOTICE) {
-      return openPopup();
+  /*
+   * Says once, when the extension's own change of push address cut the phones off, that
+   * each must pair again; the popup also says so until one does.
+   */
+  async function showPairingChangedNotice() {
+    if (!(await platform.canNotify())) return;
+    await notify({
+      id: PAIRING_CHANGED_NOTICE,
+      title: SYNC_SENDER,
+      message: t("pairingChanged"),
+      data: { notice: PAIRING_CHANGED_NOTICE },
+      requireInteraction: true
+    });
+  }
+
+  // What a click on a notification does: a notice opens the popup, where Unlink All and the QR code are; a message copies.
+  async function notificationClicked(data, action) {
+    if (data?.notice) {
+      try {
+        await platform.openPopup();
+      } catch (err) {
+        console.warn("[SMS Notification] Could not open the popup:", err);
+      }
+      return;
     }
-    return copyForAction(data, action);
+    await copyForAction(data, action);
   }
 
   async function copyText(text) {
     if (!text) return;
-    await platform.copyText(text);
+    try {
+      await platform.copyText(text);
+    } catch (err) {
+      console.warn("[Clipboard] Could not copy:", err);
+    }
   }
 
   /*
@@ -615,7 +535,7 @@ export function createBackground(platform) {
    */
   function noteEndpoint(endpoint) {
     return changeStored(async () => {
-      const stored = await chrome.storage.local.get([PUSH_ENDPOINT_KEY, DEVICES_KEY]);
+      const stored = await store.get([PUSH_ENDPOINT_KEY, DEVICES_KEY]);
       const noted = stored[PUSH_ENDPOINT_KEY];
       if (endpoint === noted || (noted === undefined && !endpoint)) return;
 
@@ -626,7 +546,7 @@ export function createBackground(platform) {
         changes[DEVICES_KEY] = {};
         changes[UNLINKED_KEY] = {};
       }
-      await chrome.storage.local.set(changes);
+      await store.set(changes);
     });
   }
 
@@ -672,40 +592,17 @@ export function createBackground(platform) {
     return code;
   }
 
-  // Makes the key and the subscription ahead of the first pairing code.
-  function preparePairingCode() {
-    getPairingCode().catch((err) => console.warn("[WebPush] Could not prepare the pairing code:", err));
+  /*
+   * Notes whether the phones lost this browser, then makes the key and the subscription
+   * ahead of the first pairing code. Resolves with the endpoint, and rejects when the
+   * browser refused the subscription.
+   */
+  async function preparePairingCode() {
+    const pushManager = platform.pushManager();
+    if (!pushManager) throw new Error(t("noPushService"));
+    await getPairingCode();
+    return (await pushManager.getSubscription())?.endpoint ?? null;
   }
-
-  // Buttons of chrome.notifications notifications, in the order of their actions
-  chrome.notifications.onButtonClicked.addListener(async (notifId, buttonIndex) => {
-    const notifData = await takeNotification(notifId);
-    if (!notifData) return;
-
-    const action = notifData.actions[buttonIndex];
-    if (action) {
-      copyForAction(notifData, action);
-      chrome.notifications.clear(notifId);
-    }
-  });
-
-  // Handle notification body click: 1-click copy OTP or SMS body, or open the popup from a notice
-  chrome.notifications.onClicked.addListener(async (notifId) => {
-    const notifData = await takeNotification(notifId);
-    if (!notifData) return;
-    await notificationClicked(notifData);
-    chrome.notifications.clear(notifId);
-  });
-
-  chrome.notifications.onClosed.addListener((notifId) => {
-    takeNotification(notifId);
-  });
-
-  // Drops the messages that aged past 24 hours while the browser was closed
-  chrome.runtime.onInstalled.addListener(pruneOldSmsLater);
-  chrome.runtime.onStartup.addListener(pruneOldSmsLater);
-  chrome.runtime.onInstalled.addListener(preparePairingCode);
-  chrome.runtime.onStartup.addListener(checkSubscriptionLater);
 
   /*
    * Takes a phone off the list and ignores its messages from then on. Every phone shares
@@ -714,11 +611,11 @@ export function createBackground(platform) {
   async function unlinkDevice(deviceId) {
     if (!deviceId) throw new Error(t("noPhoneToUnlink"));
     return changeStored(async () => {
-      const stored = await chrome.storage.local.get([DEVICES_KEY, UNLINKED_KEY]);
+      const stored = await store.get([DEVICES_KEY, UNLINKED_KEY]);
       const devices = { ...stored[DEVICES_KEY] };
       const name = devices[deviceId]?.name || "";
       delete devices[deviceId];
-      await chrome.storage.local.set({
+      await store.set({
         [DEVICES_KEY]: devices,
         [UNLINKED_KEY]: withUnlinked(stored[UNLINKED_KEY], deviceId, name, Date.now())
       });
@@ -740,7 +637,7 @@ export function createBackground(platform) {
         await subscription.unsubscribe();
       }
       const fresh = await createVapidKey();
-      await changeStored(() => chrome.storage.local.set({
+      await changeStored(() => store.set({
         [VAPID_KEY]: fresh,
         [PUSH_ENDPOINT_KEY]: null,
         [NEEDS_REPAIR_KEY]: false,
@@ -755,7 +652,7 @@ export function createBackground(platform) {
 
   /*
    * What each page request runs; each resolves with what the reply adds to { ok: true }.
-   * Pages render from storage.onChanged, so nothing here messages them.
+   * Pages render from the store's changes, so nothing here messages them.
    */
   const requests = {
     GET_PAIRING_CODE: async () => {
@@ -763,43 +660,39 @@ export function createBackground(platform) {
       if (!code) throw new Error(t("noPushService"));
       return { code };
     },
-    CLEAR_FEED: () => changeStored(() => chrome.storage.local.set({ [FEED_KEY]: [] })),
+    CLEAR_FEED: () => changeStored(() => store.set({ [FEED_KEY]: [] })),
     UNLINK_DEVICE: (request) => unlinkDevice(request.deviceId),
     UNLINK_ALL: unlinkAll,
     // What the popup checks when it opens: whether the phones lost this browser, which it
-    // reads from storage, and whether notifications are off.
-    GET_STATUS: async () => {
-      await checkSubscription();
-      return { notificationsOff: !(await platform.canNotify()) };
-    }
+    // reads from the store.
+    GET_STATUS: () => checkSubscription(),
+    // What the setup page asks of a receiver it just registered or refreshed.
+    PREPARE: async () => ({ endpoint: await preparePairingCode() })
   };
 
-  /*
-   * Whether a runtime message came from one of this extension's own pages. No other
-   * extension or web page can message it (there is no externally_connectable), so this only
-   * guards against that changing.
+  /**
+   * Answers a page's request, such as { type: "GET_PAIRING_CODE" }, with { ok: true, ... }
+   * or { ok: false, error }, or resolves null for a request of no known type.
    */
-  function fromOwnPage(sender) {
-    return sender?.id === chrome.runtime.id &&
-      typeof sender.url === "string" &&
-      sender.url.startsWith(chrome.runtime.getURL(""));
+  async function handleRequest(request) {
+    const run = Object.hasOwn(requests, request?.type) ? requests[request.type] : null;
+    if (!run) return null;
+    try {
+      return { ok: true, ...await run(request) };
+    } catch (err) {
+      return { ok: false, error: err.message };
+    }
   }
 
-  /*
-   * Returns true to answer through sendResponse later. A listener that returns a promise
-   * needs Chrome 148, rolling out gradually, and a rejection reaches the sender from 146.
-   */
-  chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
-    if (!fromOwnPage(sender)) return;
-    const run = Object.hasOwn(requests, request?.type) ? requests[request.type] : null;
-    if (!run) return;
-
-    Promise.resolve()
-      .then(() => run(request))
-      .then((reply) => sendResponse({ ok: true, ...reply }))
-      .catch((err) => sendResponse({ ok: false, error: err.message }));
-    return true;
-  });
-
-  return { handleIncoming, copyForAction, notificationClicked, checkSubscriptionLater };
+  return {
+    handleIncoming,
+    copyForAction,
+    notificationClicked,
+    checkSubscriptionLater,
+    pruneOldSmsLater,
+    preparePairingCode,
+    showPairingChangedNotice,
+    handlesRequest: (request) => Object.hasOwn(requests, request?.type),
+    handleRequest
+  };
 }
