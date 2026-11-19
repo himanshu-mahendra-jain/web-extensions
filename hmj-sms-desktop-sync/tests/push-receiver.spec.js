@@ -389,6 +389,12 @@ test.describe("requests from the extension's pages", () => {
     expect(await getStorage(extensionPage, "connected_devices")).toEqual({});
     expect(await getStorage(extensionPage, "unlinked_devices")).toEqual({});
     expect(await getStorage(extensionPage, "push_endpoint")).toBeNull();
+    // One notification says so, as the popup may not be opened for a while.
+    await expect.poll(() => shownNotifications(receiver)).toEqual([{
+      title: "SMS Desktop Sync",
+      body: "Your pairing changed. Scan the QR code again on each phone.",
+      actions: []
+    }]);
 
     // The next code holds a new subscription; the request stays until a phone pairs again.
     const code = (await ask({ type: "GET_PAIRING_CODE" })).code;
@@ -401,6 +407,7 @@ test.describe("requests from the extension's pages", () => {
 
     await expect.poll(() => getStorage(extensionPage, "needs_repair")).toBe(false);
     expect(Object.keys(await getStorage(extensionPage, "connected_devices"))).toEqual(["pixel-8"]);
+    expect((await shownNotifications(receiver)).filter(({ title }) => title === "SMS Desktop Sync")).toHaveLength(1);
   });
 
 

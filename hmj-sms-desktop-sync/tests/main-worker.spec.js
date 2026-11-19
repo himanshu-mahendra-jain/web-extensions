@@ -250,7 +250,8 @@ test.describe("updating from a version before the receiver", () => {
   };
 
 
-  test("moves the stored state into the store, and the new address asks the phones to pair again once", async ({ page }) => {
+  // The receiver that notes the new address shows the notice; see push-receiver.spec.js.
+  test("moves the stored state into the store once, where the receiver notes the new address", async ({ page }) => {
     await openHarness(page, { worker: "main", oldStorage: OLD_STORAGE });
 
     // What the receiver does when it subscribes: its address is new, so the phones lost this browser.
@@ -274,12 +275,9 @@ test.describe("updating from a version before the receiver", () => {
       connected_devices: {}
     });
 
-    // A second start finds nothing to move and says nothing again.
+    // A second start finds nothing to move.
     await start(page);
 
-    const notices = (await fake(page, "notifications")).filter(({ tag }) => tag === "pairing_changed");
-
-    expect(notices).toHaveLength(1);
     expect((await stored(page)).recent_sms_feed).toEqual(OLD_STORAGE.recent_sms_feed);
   });
 

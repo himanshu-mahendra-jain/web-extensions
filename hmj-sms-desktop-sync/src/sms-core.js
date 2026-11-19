@@ -531,13 +531,14 @@ export function createBackground(platform) {
    * a subscription on its own, such as after months without a push, when notifications are
    * blocked or when its profile is repaired, and the phones then lose this browser. Another
    * endpoint than the one noted, while phones are linked, takes them off the lists and asks
-   * to pair again. The first endpoint noted, as after an update, asks nothing.
+   * to pair again, with one notification. The first endpoint noted, as after an update,
+   * asks nothing.
    */
-  function noteEndpoint(endpoint) {
-    return changeStored(async () => {
-      const stored = await store.get([PUSH_ENDPOINT_KEY, DEVICES_KEY]);
+  async function noteEndpoint(endpoint) {
+    const cutOff = await changeStored(async () => {
+      const stored = await store.get([PUSH_ENDPOINT_KEY, DEVICES_KEY, NEEDS_REPAIR_KEY]);
       const noted = stored[PUSH_ENDPOINT_KEY];
-      if (endpoint === noted || (noted === undefined && !endpoint)) return;
+      if (endpoint === noted || (noted === undefined && !endpoint)) return false;
 
       const changes = { [PUSH_ENDPOINT_KEY]: endpoint };
       if (noted !== undefined && Object.keys(stored[DEVICES_KEY] || {}).length > 0) {
@@ -547,7 +548,9 @@ export function createBackground(platform) {
         changes[UNLINKED_KEY] = {};
       }
       await store.set(changes);
+      return Boolean(changes[NEEDS_REPAIR_KEY]) && !stored[NEEDS_REPAIR_KEY];
     });
+    if (cutOff) await showPairingChangedNotice();
   }
 
   // Checks whether the browser ended or replaced the push subscription; see noteEndpoint().

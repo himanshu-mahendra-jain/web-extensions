@@ -157,21 +157,17 @@ export function setUpPushes(reason) {
 /*
  * What runs when the extension is installed or updated and when the browser starts: the
  * stored state is moved once, old messages go, and the push subscription is set up. When
- * that cut the phones off, a notice says each must pair again.
+ * that cuts the phones off, the worker holding the subscription notes it, whenever its
+ * subscribe() settles, and a notice says each phone must pair again; see sms-core.js.
  */
 async function start(reason) {
   await storageMoved();
   await store.set({ ui_language: browser.i18n.getUILanguage() });
   background.pruneOldSmsLater();
-  const before = (await store.get("needs_repair")).needs_repair;
   try {
     await setUpPushes(reason);
   } catch (err) {
     console.warn("[WebPush] Could not set up the push subscription:", err);
-  }
-  const after = (await store.get("needs_repair")).needs_repair;
-  if (after && !before) {
-    await background.showPairingChangedNotice();
   }
 }
 
