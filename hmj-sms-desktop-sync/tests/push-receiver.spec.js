@@ -231,12 +231,6 @@ test.describe("requests from the extension's pages", () => {
     await fakeSubscription();
 
     ask = (request) => extensionPage.evaluate((value) => window.ask(value), request);
-
-    /*
-     * What the setup page asked at install may reach the receiver after the fake went in.
-     * Asking again waits for it, so it cannot change the subscription during the test.
-     */
-    await ask({ type: "PREPARE" });
   });
 
 
@@ -287,6 +281,37 @@ test.describe("requests from the extension's pages", () => {
     ]);
 
     expect(one.code).toBe(two.code);
+  });
+
+
+  test("two requests at once, while the browser is still subscribing, get the one address that works", async ({ receiver }) => {
+    /*
+     * As Chrome does while it first checks in with its push service: a subscribe() made while
+     * another is pending gets an endpoint of its own, and only the last one gets pushes.
+     */
+    await receiver.evaluate(() => {
+      let current = null;
+      let made = 0;
+
+      PushManager.prototype.getSubscription = async () => current;
+      PushManager.prototype.subscribe = async ({ applicationServerKey }) => {
+        const endpoint = `https://push.test/${++made}`;
+
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        current = {
+          endpoint,
+          options: { userVisibleOnly: true, applicationServerKey: new Uint8Array(applicationServerKey).buffer },
+          toJSON: () => ({ endpoint, keys: { p256dh: "test-p256dh", auth: "test-auth" } }),
+          unsubscribe: async () => true
+        };
+        return current;
+      };
+    });
+
+    const codes = await Promise.all([ask({ type: "GET_PAIRING_CODE" }), ask({ type: "GET_PAIRING_CODE" })]);
+    const live = await receiver.evaluate(async () => (await self.registration.pushManager.getSubscription()).endpoint);
+
+    expect(codes.map(({ code }) => code.split("|")[1])).toEqual([live, live]);
   });
 
 

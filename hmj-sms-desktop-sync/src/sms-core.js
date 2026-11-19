@@ -187,8 +187,10 @@ export function pushAddress(sub) {
  */
 export function createBackground(platform) {
   /*
-   * Changes to the VAPID key run one at a time, so two pages asking for the first pairing
-   * code at once get the same key, and Unlink All cannot cross a code being made.
+   * Changes to the VAPID key and the subscription made with it run one at a time, so two
+   * pages asking for the first pairing code at once get the same key, and Unlink All cannot
+   * cross a code being made. Two subscribe() calls at once, before the first has settled,
+   * can each get an endpoint of their own, of which only the last delivers pushes.
    */
   const changeKey = (change) => store.exclusive("vapid_key", change);
 
@@ -198,15 +200,13 @@ export function createBackground(platform) {
    */
   const changeStored = (change) => store.exclusive("phones_and_feed", change);
 
-  // The VAPID key, made the first time a phone is to pair.
-  function currentKey() {
-    return changeKey(async () => {
-      const key = (await store.get([VAPID_KEY]))[VAPID_KEY];
-      if (key?.publicKey && key?.privateKey) return key;
-      const fresh = await createVapidKey();
-      await store.set({ [VAPID_KEY]: fresh });
-      return fresh;
-    });
+  // The VAPID key, made the first time a phone is to pair. Call it in the key's queue.
+  async function storedOrNewKey() {
+    const key = (await store.get([VAPID_KEY]))[VAPID_KEY];
+    if (key?.publicKey && key?.privateKey) return key;
+    const fresh = await createVapidKey();
+    await store.set({ [VAPID_KEY]: fresh });
+    return fresh;
   }
 
   /**
@@ -574,8 +574,11 @@ export function createBackground(platform) {
     if (!pushManager) return null;
     // Before subscribing, which would hide that the phones lost the last subscription.
     await checkSubscription();
-    const key = await currentKey();
-    const address = pushAddress(await subscribe(pushManager, key.publicKey));
+    const { key, subscription } = await changeKey(async () => {
+      const current = await storedOrNewKey();
+      return { key: current, subscription: await subscribe(pushManager, current.publicKey) };
+    });
+    const address = pushAddress(subscription);
     const name = `${platform.name} (${platform.os})`.slice(0, MAX_PAIRING_NAME_LENGTH);
     const code = [
       PAIRING_PREFIX,
@@ -631,7 +634,7 @@ export function createBackground(platform) {
   async function unlinkAll() {
     const pushManager = platform.pushManager();
     if (!pushManager) throw new Error(t("noPushService"));
-    const key = await changeKey(async () => {
+    await changeKey(async () => {
       const subscription = await pushManager.getSubscription();
       if (subscription) {
         await subscription.unsubscribe();
@@ -645,9 +648,8 @@ export function createBackground(platform) {
         [UNLINKED_KEY]: {},
         [FEED_KEY]: []
       }));
-      return fresh;
+      await subscribe(pushManager, fresh.publicKey);
     });
-    await subscribe(pushManager, key.publicKey);
   }
 
   /*

@@ -79,10 +79,26 @@ export const test = base.extend({
   },
 
 
-  // The push receiver, which background.js registers through its offscreen page.
-  receiver: async ({ context, serviceWorker }, use) => {
+  /*
+   * The push receiver, which background.js registers through its offscreen page. The page
+   * then has it subscribe, which in headless Chromium, with no push service, never settles,
+   * and so would hold the key's lock for good. Once the key it subscribes with is stored,
+   * a page takes that lock from it, as a test needs the lock for every pairing code.
+   */
+  receiver: async ({ context, extensionId, serviceWorker }, use) => {
     void serviceWorker;
-    await use(await workerOf(context, RECEIVER_SCRIPT));
+    const receiver = await workerOf(context, RECEIVER_SCRIPT);
+
+    const page = await context.newPage();
+    await page.goto(`chrome-extension://${extensionId}/manifest.json`);
+    await expect.poll(() => page.evaluate(async () => {
+      const store = await import("/src/sms-store.js");
+      return Boolean((await store.get("vapid_key")).vapid_key);
+    }), { timeout: 30000 }).toBe(true);
+    await page.evaluate(() => navigator.locks.request("sms-store:vapid_key", { steal: true }, () => { }));
+    await page.close();
+
+    await use(receiver);
   },
 
 

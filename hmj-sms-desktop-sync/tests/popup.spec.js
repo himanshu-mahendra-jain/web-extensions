@@ -92,8 +92,6 @@ const test = base.extend({
 
   popup: async ({ context, extensionId, extensionPage, fakeSubscription, stored }, use) => {
     await fakeSubscription();
-    // Waits for what the setup page asked at install, which could otherwise change the store later.
-    await extensionPage.evaluate(() => window.ask({ type: "PREPARE" }));
     await setStorage(extensionPage, stored);
 
     const page = await context.newPage();
