@@ -21,9 +21,8 @@ import { FakePhone } from "./fake-phone.js";
  *     hmj-sms-desktop-sync/tests/real-push
  *
  * REAL_PUSH_CHANNEL picks an installed browser, such as chrome-beta or
- * msedge-beta, and REAL_PUSH_EXECUTABLE a browser by its path, such as
- * a Chrome for Testing build. One of them is needed: the push service
- * refuses the subscriptions of Playwright's own Chromium, with 410.
+ * msedge-beta, and REAL_PUSH_EXECUTABLE a browser by its path; without
+ * either, Playwright's Chromium runs.
  *
  * Each build gets the same generated key, so the browser takes each one
  * loaded after the first as an update of the same extension, as it does
@@ -31,10 +30,6 @@ import { FakePhone } from "./fake-phone.js";
  */
 
 test.skip(!process.env.REAL_PUSH, "Set REAL_PUSH=1 to send real pushes; see the comment at the top.");
-test.skip(
-  !process.env.REAL_PUSH_CHANNEL && !process.env.REAL_PUSH_EXECUTABLE,
-  "Set REAL_PUSH_CHANNEL or REAL_PUSH_EXECUTABLE; see the comment at the top."
-);
 
 const EXTENSION_PATH = path.resolve(__dirname, "../..");
 // The last version before the push receiver, whose updates cut the phones off.
@@ -199,6 +194,29 @@ async function sendAndExpectText(context, id, phone, message) {
 }
 
 
+/*
+ * The endpoint of the subscription at scope, "/" for the main worker's or "/src/push/" for
+ * the receiver's: a pairing code must hold it, or the phone is paired to an address that
+ * gets nothing.
+ */
+async function liveEndpoint(context, id, scope) {
+  const page = await context.newPage();
+
+  await page.goto(`chrome-extension://${id}/manifest.json`);
+
+  const endpoint = await page.evaluate(async (path) => {
+    const registrations = await navigator.serviceWorker.getRegistrations();
+    const registration = registrations.find(({ scope: url }) => new URL(url).pathname === path);
+
+    return (await registration?.pushManager.getSubscription())?.endpoint ?? null;
+  }, scope);
+
+  await page.close();
+
+  return endpoint;
+}
+
+
 // An extension page with the store, which versions with the push receiver keep their state in.
 async function storePage(context, id) {
   const page = await context.newPage();
@@ -227,16 +245,16 @@ function stored(page, keys) {
 }
 
 
-// The pairing_changed notices the main worker shows.
+// The pairing_changed notices the push receiver shows.
 async function pairingNotices(context, id) {
   const page = await context.newPage();
 
   await page.goto(`chrome-extension://${id}/manifest.json`);
 
   const count = await page.evaluate(async () => {
-    const registration = await navigator.serviceWorker.getRegistration("/");
+    const { findReceiver } = await import("/src/push-receiver-registration.js");
 
-    return (await registration.getNotifications({ tag: "pairing_changed" })).length;
+    return (await (await findReceiver()).getNotifications({ tag: "pairing_changed" })).length;
   });
 
   await page.close();
@@ -299,7 +317,9 @@ test("the phones stay linked through updates and restarts after one last pairing
       }), { timeout: PUSH_TIMEOUT_MS }).toBe(true);
       await page.close();
 
-      await phone.pair(await pairingCode(browser.context, id));
+      const code = await pairingCode(browser.context, id);
+      expect(code.split("|")[1]).toBe(await liveEndpoint(browser.context, id, "/"));
+      await phone.pair(code);
 
       const popup = await openPopup(browser.context, id);
       await expect(popup.locator("#syncStatusBadge")).toHaveText("Linked", { timeout: PUSH_TIMEOUT_MS });
@@ -327,7 +347,9 @@ test("the phones stay linked through updates and restarts after one last pairing
 
       expect(await pairingNotices(browser.context, id)).toBe(1);
 
-      await phone.pair(await pairingCode(browser.context, id));
+      const code = await pairingCode(browser.context, id);
+      expect(code.split("|")[1]).toBe(await liveEndpoint(browser.context, id, "/src/push/"));
+      await phone.pair(code);
       endpoint = phone.pairing.endpoint;
 
       expect(endpoint).not.toBe(oldEndpoint);
