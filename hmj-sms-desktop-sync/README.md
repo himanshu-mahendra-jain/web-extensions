@@ -130,7 +130,7 @@ This writes Chrome and Edge ZIP files to `dist/`. For requirements and details a
 
 ## Known Limitations
 
-* The push receiver relies on browser behavior that is not documented: an extension page may register a service worker of its own, which receives pushes and survives updates. If the browser refuses it, the main service worker takes over; if the browser kept it but stopped delivering pushes to it, nothing would notice, which is what the monthly Beta run of `tests/real-push/` watches for.
+* The push receiver works around Chrome deleting the main service worker's push subscription on every update, reported as [Chromium issue 587592984](https://issues.chromium.org/issues/587592984). It relies on browser behavior that is not documented: an extension page may register a service worker of its own, which receives pushes and survives updates. If the browser refuses it, the main service worker takes over; if the browser kept it but stopped delivering pushes to it, nothing would notice, which is what the monthly Beta run of `tests/real-push/` watches for.
 * **Unlink** for one phone only ignores its messages. Every phone sends to the same push subscription with the same key, so only the phone itself, or **Unlink All Phones**, can stop it sending. A phone could also send as another, which matters only if you pair phones you do not trust.
 
 ## License

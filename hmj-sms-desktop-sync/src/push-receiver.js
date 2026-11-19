@@ -4,6 +4,9 @@
  * worker's push subscription on every update of the extension but leaves this one's. Its
  * script URL carries the extension's version, so each update refreshes it to the new code
  * with the same subscription. It answers the popup's requests, which pages post to it.
+ *
+ * Chrome's deleting of the main worker's subscription is reported at
+ * https://issues.chromium.org/issues/587592984; once that is fixed, this worker may not be needed.
  */
 
 import { extensionUrl } from "./sms-core.js";
