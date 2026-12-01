@@ -59,7 +59,7 @@ DOZVOLE
 • Obavijesti: Prikazuje svaku dolaznu poruku kao obavijest na radnoj površini
 • Međuspremnik: Kopira OTP ili poruku klikom na obavijest ili gumb za kopiranje
 • Pohrana: Čuva povezane telefone i nedavne poruke lokalno u pregledniku
-• Pozadinski dokument (offscreen): Zapisuje u međuspremnik sustava, što pozadinski servisni proces ne može izravno izvršiti
+• Pozadinski dokument (offscreen): Registrira servisni proces koji prima poruke s telefona, što pozadinski servisni proces ne može sam izvršiti
 
 OGRANIČENJA
 

@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-01
+
+### Changes
+
+* Updates no longer cut your phones off. Until now, every update of the extension ended its push subscription, so each phone had to scan the QR code again. The extension now receives messages in a second service worker of its own, which updates leave in place.
+* This update asks you to pair one last time: the popup and one notification ask you to scan the new QR code on each phone. Later updates keep the link.
+* A QR code shown while the browser was still setting up its push subscription, such as in the first seconds after installing, could hold an address that never received anything: the phone paired, but no message arrived. The extension now sets up one subscription at a time.
+* When the browser ends the push subscription on its own, a notification says to pair again, as well as the popup.
+* Copy OTP and Copy Message copy straight from the notification click, with no hidden page.
+* A click on the notice about an unlinked phone opens the popup in a tab.
+* Linked phones are listed in the order they were linked.
+* Chrome or Edge 157 or later is needed. Older browsers keep the previous version.
+
 ## [1.0.2] - 2026-11-17
 
 ### Changes

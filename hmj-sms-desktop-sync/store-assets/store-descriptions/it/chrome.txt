@@ -59,7 +59,7 @@ AUTORIZZAZIONI
 • Notifiche: mostra ogni messaggio in arrivo come notifica desktop
 • Appunti: copia l'OTP o il messaggio quando fai clic su una notifica o sui pulsanti di copia
 • Archiviazione: conserva localmente nel browser i telefoni associati e i messaggi recenti
-• Documento offscreen: scrive negli appunti di sistema, operazione non consentita direttamente al service worker in background
+• Documento offscreen: registra il service worker che riceve i messaggi del telefono, operazione che il service worker in background non può svolgere da solo
 
 LIMITAZIONI
 

@@ -59,7 +59,7 @@ TILLADELSER
 • Notifikationer: Viser hver indgående besked som en skrivebordsnotifikation
 • Udklipsholder: Kopierer engangskoder eller beskeder, når du klikker på notifikationen eller kopieringsknappen
 • Lager: Opbevarer forbundne telefoner og seneste beskeder lokalt i browseren
-• Dokument uden for skærmen (offscreen): Skriver til udklipsholderen, hvilket baggrundstjenesten ikke kan gøre direkte
+• Dokument uden for skærmen (offscreen): Registrerer den service worker, der modtager telefonens beskeder, hvilket baggrundstjenesten ikke selv kan gøre
 
 BEGRÆNSNINGER
 

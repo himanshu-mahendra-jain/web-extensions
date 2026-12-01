@@ -59,7 +59,7 @@ MACHTIGINGEN
 • Meldingen: toont elk binnenkomend bericht als bureaubladnotificatie
 • Klembord: kopieert een OTP of bericht wanneer u op een melding of kopieerknop klikt
 • Opslag: bewaart gekoppelde telefoons en recente berichten lokaal in uw browser
-• Offscreen-document: schrijft naar het klembord, wat de background service worker niet rechtstreeks zelf kan doen
+• Offscreen-document: registreert de service worker die de berichten van de telefoon ontvangt, wat de background service worker niet zelf kan doen
 
 BEPERKINGEN
 

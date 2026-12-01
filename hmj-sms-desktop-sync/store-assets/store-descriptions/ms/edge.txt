@@ -59,7 +59,7 @@ KEBENARAN
 • Pemberitahuan: Memaparkan setiap mesej masuk sebagai pemberitahuan desktop
 • Papan Keratan (Clipboard): Menyalin kod OTP atau teks mesej apabila anda mengklik pemberitahuan atau butang salin
 • Storan: Menyimpan peranti yang dipadankan dan sejarah mesej secara setempat dalam penyemak imbas
-• Dokumen luar skrin (Offscreen): Menulis ke papan keratan sistem daripada proses latar belakang secara selamat
+• Dokumen luar skrin (Offscreen): Mendaftarkan service worker yang menerima mesej daripada telefon, sesuatu yang tidak dapat dilakukan sendiri oleh service worker latar belakang
 
 BATASAN
 

@@ -59,7 +59,7 @@ OPRÁVNĚNÍ
 • Oznámení: Zobrazuje příchozí zprávy jako systémová oznámení na ploše
 • Schránka: Kopíruje OTP kód nebo zprávu při kliknutí na oznámení či tlačítko pro kopírování
 • Úložiště: Uchovává spárované telefony a nedávné zprávy lokálně v prohlížeči
-• Dokument na pozadí (offscreen): Zapisuje do schránky operačního systému, což service worker na pozadí nemůže dělat přímo
+• Dokument na pozadí (offscreen): Registruje service worker, který přijímá zprávy z telefonu, což service worker na pozadí sám nedokáže
 
 OMEZENÍ
 

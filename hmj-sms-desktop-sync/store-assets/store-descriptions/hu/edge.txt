@@ -59,7 +59,7 @@ ENGEDÉLYEK
 • Értesítések: A bejövő üzenetek asztali értesítésként való megjelenítéséhez
 • Vágólap: Az OTP kód vagy üzenet vágólapra másolásához az értesítésre vagy gombra kattintva
 • Tárhely: A csatolt telefonok és az üzenetek biztonságos helyi tárolásához a böngészőben
-• Háttérdokumentum (Offscreen): A rendszer vágólapjára történő biztonságos íráshoz a háttérfolyamatból
+• Háttérdokumentum (Offscreen): Regisztrálja a telefon üzeneteit fogadó service workert, amit a háttérben futó service worker maga nem tud megtenni
 
 KORLÁTOZÁSOK
 

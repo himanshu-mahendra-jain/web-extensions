@@ -59,7 +59,7 @@ ATĻAUJAS
 • Paziņojumi: ienākošo ziņu rādīšanai kā darbvirsmas paziņojumiem
 • Starpliktuve: koda vai ziņas kopēšanai, noklikšķinot uz paziņojuma vai pogas
 • Krātuve: pievienoto tālruņu un ziņu drošai glabāšanai lokāli pārlūkā
-• Fona dokuments (Offscreen): drošai rakstīšanai sistēmas starpliktuvē no fona procesa
+• Fona dokuments (Offscreen): reģistrē service worker, kas saņem tālruņa ziņas; fona service worker to pats izdarīt nevar
 
 IEROBEŽOJUMI
 

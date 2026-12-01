@@ -59,7 +59,7 @@ GİZLİLİK
 • Bildirimler: Gelen mesajları masaüstü bildirimi olarak göstermek için
 • Pano (Clipboard): Bildirime veya kopyalama düğmesine tıklandığında OTP kodunu veya mesajı kopyalamak için
 • Depolama (Storage): Bağlı cihazları ve son mesajları tarayıcıda yerel olarak saklamak için
-• Ekran dışı belge (Offscreen): Sistem panosuna arka plandan güvenli şekilde yazmak için
+• Ekran dışı belge (Offscreen): Telefonun mesajlarını alan service worker'ı kaydetmek için; arka plandaki service worker bunu kendisi yapamaz
 
 SINIRLAMALAR
 

@@ -59,7 +59,7 @@ PERMISOS
 • Notificacions: mostra cada missatge rebut com a notificació d'escriptori
 • Porta-retalls: copia el codi OTP o el missatge en fer clic a una notificació o botó de còpia
 • Emmagatzematge: desa localment al navegador els telèfons enllaçats i l'historial de missatges
-• Document fora de pantalla (offscreen): escriu al porta-retalls, tasca que el service worker en segon pla no pot fer directament
+• Document fora de pantalla (offscreen): registra el service worker que rep els missatges del telèfon, tasca que el service worker en segon pla no pot fer per si mateix
 
 LIMITACIONS
 

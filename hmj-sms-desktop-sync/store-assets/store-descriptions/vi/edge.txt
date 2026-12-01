@@ -59,7 +59,7 @@ QUYỀN TRUY CẬP
 • Thông báo: Hiển thị tin nhắn gửi đến dưới dạng thông báo máy tính
 • Bộ nhớ tạm (Clipboard): Sao chép mã OTP hoặc tin nhắn khi bạn nhấp vào thông báo hay nút sao chép
 • Lưu trữ (Storage): Lưu thông tin thiết bị đã liên kết và tin nhắn gần đây cục bộ trong trình duyệt
-• Tài liệu ngoài màn hình (Offscreen): Thực hiện ghi vào bộ nhớ tạm hệ thống an toàn từ tiến trình nền
+• Tài liệu ngoài màn hình (Offscreen): Đăng ký service worker nhận tin nhắn từ điện thoại, việc mà service worker chạy nền không tự làm được
 
 GIỚI HẠN SỬ DỤNG
 

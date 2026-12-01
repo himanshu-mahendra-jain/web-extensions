@@ -59,7 +59,7 @@ IZIN YANG DIGUNAKAN
 • Notifikasi: Menampilkan pesan masuk sebagai notifikasi desktop
 • Papan Klip (Clipboard): Menyalin kode OTP atau teks pesan saat Anda mengeklik notifikasi atau tombol salin
 • Penyimpanan (Storage): Menyimpan informasi ponsel terhubung dan pesan terbaru secara lokal di peramban
-• Dokumen offscreen: Menulis ke papan klip sistem dari proses latar belakang secara aman
+• Dokumen offscreen: Mendaftarkan service worker yang menerima pesan dari ponsel, yang tidak dapat dilakukan sendiri oleh service worker latar belakang
 
 BATASAN
 

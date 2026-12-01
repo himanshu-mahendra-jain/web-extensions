@@ -59,7 +59,7 @@ LOAD
 • Teavitused: sissetulevate sõnumite kuvamiseks töölaual
 • Lõikelaud: koodi või sõnumi kopeerimiseks teavitusele või kopeerimisnupule klõpsamisel
 • Salvestusruum: seotud telefonide ja hiljutiste sõnumite kohalikuks säilitamiseks
-• Taustadokument (Offscreen): turvaliseks lõikelauale kirjutamiseks taustaprotsessist
+• Taustadokument (Offscreen): registreerib service workeri, mis võtab vastu telefoni sõnumid; taustal töötav service worker ei saa seda ise teha
 
 PIIRANGUD
 

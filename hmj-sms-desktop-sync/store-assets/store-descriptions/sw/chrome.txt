@@ -59,7 +59,7 @@ RUHUSA
 • Arifa: Kuonyesha ujumbe unaoingia kama arifa kwenye kompyuta
 • Ubao Klipu (Clipboard): Kunakili msimbo wa OTP au ujumbe unapobofya arifa au kitufe cha kunakili
 • Hifadhi (Storage): Kuhifadhi simu zilizounganishwa na ujumbe wa hivi karibuni kwenye kivinjari chako
-• Hati ya nje ya skrini (Offscreen): Kuandika kwa usalama kwenye ubao klipu kutoka kwa mchakato wa chinichini
+• Hati ya nje ya skrini (Offscreen): Kusajili service worker inayopokea ujumbe wa simu, jambo ambalo service worker ya chinichini haiwezi kufanya yenyewe
 
 VIKWAZO
 

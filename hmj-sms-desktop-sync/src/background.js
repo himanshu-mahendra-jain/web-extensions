@@ -1,15 +1,35 @@
 /**
- * The Chrome and Edge service worker: the browser's and the system's names, its PushManager,
- * the push, notificationclick and pushsubscriptionchange listeners, notifications shown and closed by
- * the worker, and clipboard copies through the offscreen document. What does not need the
- * worker is in sms-core.js.
+ * The extension's main service worker. Chrome deletes this worker's push subscription on
+ * every update of the extension, so the phones send to the push receiver instead
+ * (push-receiver.js). This worker sets the receiver up, through an offscreen page, when the
+ * extension is installed or updated and when the browser starts. Should the browser refuse
+ * the receiver, this worker holds the subscription itself, as before the receiver, and
+ * answers the popup's requests.
  */
 
-import { createBackground } from "./sms-core.js";
+import { startPushWorker } from "./push-worker.js";
+import { extensionUrl } from "./sms-core.js";
+import { backUpStore, restoreLostStore } from "./store-backup.js";
+import * as store from "./sms-store.js";
 
-async function hasNotificationPermission() {
+// Which worker holds the push subscription: "receiver", or "main" for this one.
+export const PUSH_MODE_KEY = "push_mode";
+const SETUP_PAGE = "src/receiver-setup.html";
+const SETUP_TIMEOUT_MS = 60000;
+const POPUP_PAGE = "src/popup.html";
+// What versions before the receiver kept in chrome.storage.local, and the store keeps now.
+const MOVED_KEYS = [
+  "recent_sms_feed",
+  "connected_devices",
+  "unlinked_devices",
+  "vapid_key",
+  "push_endpoint",
+  "needs_repair"
+];
+
+async function canNotify() {
   try {
-    return await chrome.notifications.getPermissionLevel() === "granted";
+    return await browser.notifications.getPermissionLevel() === "granted";
   } catch (err) {
     console.warn("[WebPush] Notification permission check error:", err);
   }
@@ -17,177 +37,178 @@ async function hasNotificationPermission() {
   return true;
 }
 
-// Edge names itself in its brands, and in its user agent as "Edg/".
-export function browserName() {
-  const brands = navigator.userAgentData?.brands ?? [];
-  const edge = brands.some(({ brand }) => brand === "Microsoft Edge") || /\bEdg\//.test(navigator.userAgent);
-  return edge ? "Edge" : "Chrome";
-}
-
-// The names userAgentData gives each system, as the pairing code names them.
-const OS_NAMES = {
-  "Chrome OS": "ChromeOS",
-  Android: "Android",
-  Linux: "Linux",
-  macOS: "Mac",
-  Windows: "Windows"
-};
-
 /*
- * The system's name in the pairing code. userAgentData names ChromeOS, which the user agent
- * calls CrOS, and Android in desktop mode, which the user agent calls Linux; the user agent
- * is the fallback, read in that order as Android's also says Linux.
+ * Opens the toolbar popup, where Unlink All is, or the popup page in a window of its own
+ * when the browser has no window to open it in.
  */
-export function osName() {
-  const platform = navigator.userAgentData?.platform;
-  if (platform && Object.hasOwn(OS_NAMES, platform)) return OS_NAMES[platform];
-  const agent = navigator.userAgent;
-  if (agent.includes("CrOS")) return "ChromeOS";
-  if (agent.includes("Android")) return "Android";
-  if (agent.includes("Linux")) return "Linux";
-  if (agent.includes("Mac")) return "Mac";
-  if (agent.includes("Win")) return "Windows";
-  return "Desktop";
-}
-
-/*
- * Primary: self.registration.showNotification satisfies Chromium's push contract and
- * prevents "This site has been updated in the background". Resolves false to fall back.
- */
-async function showWorkerNotification(title, options) {
-  if (self.registration && typeof self.registration.showNotification === "function") {
-    try {
-      await self.registration.showNotification(title, options);
-      return true;
-    } catch (err) {
-      console.warn("[SMS Notification] self.registration.showNotification failed, falling back to chrome.notifications:", err);
-    }
-  }
-  return false;
-}
-
-// Closes the worker's notifications for which pick(tag, data) is true.
-async function closeWorkerNotifications(pick) {
-  if (typeof self.registration?.getNotifications !== "function") return;
-  for (const notification of await self.registration.getNotifications()) {
-    if (pick(notification.tag, notification.data)) {
-      notification.close();
-    }
-  }
-}
-
-let offscreenCreating = null;
-// The close of the offscreen document under way, which a new one waits for.
-let offscreenClosing = null;
-// Copies that started and did not end; the last one to end closes the document.
-let copiesInFlight = 0;
-
-async function ensureOffscreenDocument() {
-  // Chrome allows one offscreen document at a time, so a closing one must be gone first.
-  await offscreenClosing;
-  if (await hasOffscreenDocument()) return;
-  if (offscreenCreating) {
-    await offscreenCreating;
+async function openPopup() {
+  try {
+    await browser.action.openPopup();
     return;
+  } catch (err) {
+    console.warn("[SMS Notification] Could not open the toolbar popup, opening a window:", err);
   }
-  offscreenCreating = chrome.offscreen.createDocument({
-    url: "src/offscreen.html",
-    reasons: ["CLIPBOARD"],
-    justification: "Copy OTP or SMS message to clipboard from desktop notification"
+  await browser.windows.create({
+    url: extensionUrl(POPUP_PAGE),
+    type: "popup",
+    width: 420,
+    height: 600
   });
-  try {
-    await offscreenCreating;
-  } finally {
-    // A failed attempt must not make every later copy wait on it.
-    offscreenCreating = null;
-  }
 }
 
-async function hasOffscreenDocument() {
-  if ("getContexts" in chrome.runtime) {
-    const contexts = await chrome.runtime.getContexts({
-      contextTypes: ["OFFSCREEN_DOCUMENT"],
-      documentUrls: [chrome.runtime.getURL("src/offscreen.html")]
-    });
-    return contexts.length > 0;
-  }
-  return false;
+export const { background } = startPushWorker({ canNotify, openPopup });
+
+/*
+ * Moves what an earlier version kept in chrome.storage.local into the store, which the
+ * receiver can read. The messages notifications showed were in session storage, which
+ * clicks no longer need.
+ */
+async function moveStorage() {
+  const old = await browser.storage.local.get(MOVED_KEYS);
+  if (Object.keys(old).length === 0) return;
+  await store.set(old);
+  await browser.storage.local.remove(MOVED_KEYS);
+  await browser.storage.session.remove("notifications");
+}
+
+// Moved once per start of this worker, before anything reads the store.
+let moved = null;
+function storageMoved() {
+  moved ??= moveStorage().catch((err) => {
+    moved = null;
+    console.error("[Storage] Could not move the stored state:", err);
+  });
+  return moved;
 }
 
 /*
- * Closes the offscreen document: its CLIPBOARD reason gives it no lifetime, so it would
- * otherwise keep the extension's renderer process alive after the worker stops, for the
- * rest of the browser session. A failed close only means the next copy reuses the document.
+ * Registers or refreshes the receiver and has it subscribe, through the offscreen page,
+ * as a service worker cannot register one. Resolves with the page's answer, see
+ * receiver-setup.js, or stage "setup" when the page could not run.
  */
-function closeOffscreenDocument() {
-  offscreenClosing = (async () => {
-    try {
-      if (await hasOffscreenDocument()) {
-        await chrome.offscreen.closeDocument();
-      }
-    } catch (err) {
-      console.warn("[Clipboard] Could not close the offscreen document:", err);
-    } finally {
-      offscreenClosing = null;
-    }
-  })();
-  return offscreenClosing;
-}
-
-async function copyTextToClipboard(text) {
-  copiesInFlight++;
+async function setUpReceiver() {
+  // A page left open by a worker that stopped halfway would refuse a second one.
+  await browser.offscreen.closeDocument().catch(() => { });
   try {
-    await ensureOffscreenDocument();
-    await chrome.runtime.sendMessage({
-      type: "COPY_TO_CLIPBOARD",
-      text: text
+    await browser.offscreen.createDocument({
+      url: SETUP_PAGE,
+      reasons: ["WORKERS"],
+      justification: "Registers the service worker that receives the phones' messages"
     });
   } catch (err) {
-    console.warn("Failed to copy to clipboard via offscreen document:", err);
+    return { ok: false, stage: "setup", error: err.message, name: err.name };
+  }
+  try {
+    const answer = browser.runtime.sendMessage({
+      type: "SET_UP_RECEIVER",
+      version: browser.runtime.getManifest().version
+    });
+    const timeout = new Promise((resolve) => {
+      setTimeout(() => resolve({ ok: false, stage: "prepare", error: "No answer", name: "TimeoutError" }), SETUP_TIMEOUT_MS);
+    });
+    return await Promise.race([answer, timeout]) ?? { ok: false, stage: "setup", error: "No answer" };
+  } catch (err) {
+    return { ok: false, stage: "setup", error: err.message, name: err.name };
   } finally {
-    copiesInFlight--;
-    // Two copies at once share the document, and the last one to end closes it.
-    if (copiesInFlight === 0) {
-      await closeOffscreenDocument();
-    }
+    await browser.offscreen.closeDocument().catch((err) => {
+      console.warn("[WebPush] Could not close the setup page:", err);
+    });
   }
 }
 
-export const background = createBackground({
-  name: browserName(),
-  os: osName(),
-  pushManager: () => self.registration?.pushManager ?? null,
-  canNotify: hasNotificationPermission,
-  showNotification: showWorkerNotification,
-  closeNotifications: closeWorkerNotifications,
-  copyText: copyTextToClipboard
-});
-
-// Listen for incoming VAPID Web Push notifications from Android phone
-self.addEventListener("push", (event) => {
-  let data = null;
-  if (event.data) {
-    try {
-      data = event.data.json();
-    } catch (_) {
-      data = { body: event.data.text() };
-    }
-  }
-  event.waitUntil(background.handleIncoming(data));
-});
-
-// Handle notification actions and clicks for self.registration.showNotification
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  const data = event.notification.data;
-  if (!data) return;
-  event.waitUntil(background.notificationClicked(data, event.action));
-});
+// Ends this worker's own subscription, which nothing sends to once the receiver holds one.
+async function endOwnSubscription() {
+  const subscription = await self.registration.pushManager.getSubscription();
+  await subscription?.unsubscribe();
+}
 
 /*
- * The browser ended or replaced the push subscription. Chrome may never say so; the check
- * also runs at browser startup, when the popup opens and before each pairing code.
+ * Has the receiver hold the push subscription, or this worker when the browser refuses to
+ * register the receiver and none is left from before. Anything else that goes wrong, such
+ * as no push service while offline, leaves the mode as it was: the receiver tries again at
+ * the next start and whenever the popup opens. Moving the subscription changes the address
+ * the phones send to, and sms-core.js then asks them to pair again; so a move back to the
+ * receiver waits until it costs nothing: an update, which ends this worker's subscription
+ * anyway, or no linked phone.
  */
-self.addEventListener("pushsubscriptionchange", (event) => {
-  event.waitUntil(background.checkSubscriptionLater());
+export function setUpPushes(reason) {
+  return store.exclusive("push_setup", async () => {
+    const { [PUSH_MODE_KEY]: mode, connected_devices: devices } = await store.get([PUSH_MODE_KEY, "connected_devices"]);
+    const linked = Object.keys(devices ?? {}).length > 0;
+
+    if (mode !== "main" || reason === "update" || !linked) {
+      const setup = await setUpReceiver();
+      if (setup.ok) {
+        await store.set({ [PUSH_MODE_KEY]: "receiver" });
+        if (mode === "main") await endOwnSubscription();
+        return;
+      }
+      console.warn("[WebPush] Could not set up the push receiver:", setup);
+      if (setup.stage !== "register" || setup.receiverLeft) {
+        if (mode === "main") await background.preparePairingCode();
+        return;
+      }
+    }
+
+    await store.set({ [PUSH_MODE_KEY]: "main" });
+    await background.preparePairingCode();
+  });
+}
+
+/*
+ * What runs when the extension is installed or updated and when the browser starts: the
+ * stored state is moved once, a store the browser cleared gets its backup back, old
+ * messages go, and the push subscription is set up. When that cuts the phones off, the
+ * worker holding the subscription notes it, whenever its subscribe() settles, and a notice
+ * says each phone must pair again; see sms-core.js.
+ */
+async function start(reason) {
+  await storageMoved();
+  try {
+    if (await restoreLostStore()) {
+      console.warn("[Storage] The store was cleared; restored its backup.");
+    }
+  } catch (err) {
+    console.warn("[Storage] Could not check the store's backup:", err);
+  }
+  await store.set({ ui_language: browser.i18n.getUILanguage() });
+  background.pruneOldSmsLater();
+  try {
+    await setUpPushes(reason);
+  } catch (err) {
+    console.warn("[WebPush] Could not set up the push subscription:", err);
+  }
+  await backUpStore().catch((err) => console.warn("[Storage] Could not back up the store:", err));
+}
+
+function startLater(reason) {
+  return start(reason).catch((err) => console.error("[WebPush] Could not start:", err));
+}
+
+browser.runtime.onInstalled.addListener((details) => startLater(details.reason));
+browser.runtime.onStartup.addListener(() => startLater("startup"));
+storageMoved();
+
+/*
+ * Whether a runtime message came from one of this extension's own pages. No other
+ * extension or web page can message it (there is no externally_connectable), so this only
+ * guards against that changing.
+ */
+function fromOwnPage(sender) {
+  return sender?.id === browser.runtime.id &&
+    typeof sender.url === "string" &&
+    sender.url.startsWith(extensionUrl(""));
+}
+
+/*
+ * The popup's requests while this worker holds the subscription. Returns true to answer
+ * through sendResponse later; a listener that returns a promise needs Chrome 148, rolling
+ * out gradually.
+ */
+browser.runtime.onMessage.addListener((request, sender, sendResponse) => {
+  if (!fromOwnPage(sender) || !background.handlesRequest(request)) return;
+  storageMoved()
+    .then(() => background.handleRequest(request))
+    .then(sendResponse);
+  return true;
 });

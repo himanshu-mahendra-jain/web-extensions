@@ -59,7 +59,7 @@ LEIDIMAI
 • Pranešimai: gautoms žinutėms rodyti darbalaukyje
 • Iškarpinė: kodui ar žinutei kopijuoti spustelėjus pranešimą arba kopijavimo mygtuką
 • Saugykla: susietiems telefonams ir žinutėms saugoti naršyklėje
-• Fono dokumentas (Offscreen): saugiam įrašymui į sistemos iškarpinę iš fono proceso
+• Fono dokumentas (Offscreen): užregistruoja service worker, kuris gauna telefono žinutes; fono service worker to pats padaryti negali
 
 APRIBOJIMAI
 

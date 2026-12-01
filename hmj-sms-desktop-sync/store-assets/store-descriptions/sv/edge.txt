@@ -59,7 +59,7 @@ BEHÖRIGHETER
 • Notiser: Visar inkommande meddelanden som skrivbordsnotiser
 • Urklipp: Kopierar OTP eller meddelanden när du klickar på en notis eller kopieringsknapp
 • Lagring: Sparar kopplade telefoner och tidigare meddelanden lokalt i webbläsaren
-• Offscreen-dokument: Skriver till urklipp, vilket en bakgrunds-service worker inte kan utföra på egen hand
+• Offscreen-dokument: Registrerar den service worker som tar emot telefonens meddelanden, vilket en bakgrunds-service worker inte kan göra på egen hand
 
 BEGRÄNSNINGAR
 
