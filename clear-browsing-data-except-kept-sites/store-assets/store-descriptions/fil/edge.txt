@@ -35,7 +35,7 @@ Ang address na tulad ng mail.example.com/inbox ay pinaiikli sa domain nito, at i
 
 Ang pagpapanatili sa example.com ay nagpapanatili ng history, mga cookie, at data ng site ng example.com at ng lahat ng subdomain nito. Ang pagpapanatili sa mail.example.com ay nagpapanatili rin ng mga cookie ng example.com, dahil madalas na naroon ang sign-in ng subdomain.
 
-Alisin ang check sa "Itago ang history" sa tabi ng isang itinatagong site para mabura ang history nito sa bawat pagbura habang naka-sign in ka pa rin. Kapag iba ang pinili ng isang itinatagong subdomain gaya ng mail.example.com kaysa sa example.com, ang mas malapit ang nasusunod. Isinusulat ng Export ang clear-history pagkatapos ng bawat site na binubura ang history.
+Alisin ang check sa "Itago ang history" sa tabi ng isang itinatagong site para mabura ang history nito sa bawat pagbura habang naka-sign in ka pa rin. Kapag iba ang pinili ng isang itinatagong subdomain gaya ng mail.example.com kaysa sa example.com, ang mas malapit ang nasusunod. Isinusulat ng "I-export" ang clear-history pagkatapos ng bawat site na binubura ang history.
 
 PAGBUKAS NG MGA SETTING
 

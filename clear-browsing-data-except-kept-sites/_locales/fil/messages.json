@@ -109,7 +109,7 @@
     "message": "Import at Export"
   },
   "transferIntro": {
-    "message": "I-save ang iyong mga itinatagong site sa isang text file, o palitan ang mga ito ng mga site mula sa isang file. Puwedeng maglista ang file ng isang site bawat linya o paghiwalayin ang mga ito gamit ang mga kuwit. Binubura ang history ng site na sinusundan ng clear-history, gaya ng isinusulat ng Export."
+    "message": "I-save ang iyong mga itinatagong site sa isang text file, o palitan ang mga ito ng mga site mula sa isang file. Puwedeng maglista ang file ng isang site bawat linya o paghiwalayin ang mga ito gamit ang mga kuwit. Binubura ang history ng site na sinusundan ng clear-history, gaya ng isinusulat ng I-export."
   },
   "export": {
     "message": "I-export"
