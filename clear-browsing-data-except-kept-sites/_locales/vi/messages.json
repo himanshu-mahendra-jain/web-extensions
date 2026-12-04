@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Không thể gỡ trang web."
   },
+  "keepHistory": {
+    "message": "Giữ lại lịch sử"
+  },
+  "keepHistoryOf": {
+    "message": "Giữ lại lịch sử của $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Lịch sử bị xóa ở đây, được giữ lại cho phần còn lại của $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Lịch sử được giữ lại ở đây, bị xóa cho phần còn lại của $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Lịch sử của $SITE$ sẽ được giữ lại.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Lịch sử của $SITE$ sẽ bị xóa trong mỗi lần xóa. Cookie và dữ liệu trang web của trang vẫn được giữ lại.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Không thể lưu thay đổi."
+  },
   "siteKept": {
     "message": "Đã giữ lại $SITE$.",
     "placeholders": {

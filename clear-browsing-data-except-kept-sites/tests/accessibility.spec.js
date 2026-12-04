@@ -120,9 +120,13 @@ test("with kept sites and the last clear", async ({ page }) => {
       - list "Kept sites":
         - listitem:
           - text: github.com
+          - checkbox "Keep the history of github.com" [checked]
+          - text: Keep history
           - button "Remove github.com"
         - listitem:
           - text: mail.example.com
+          - checkbox "Keep the history of mail.example.com" [checked]
+          - text: Keep history
           - button "Remove mail.example.com"
       - region "Clearing":
         - heading "Clearing" [level=2]
@@ -150,7 +154,9 @@ test("with kept sites and the last clear", async ({ page }) => {
     'link "GitHub repository, opens in a new tab"',
     'textbox "Website domains"',
     'button "Keep"',
+    'checkbox "Keep the history of github.com" [checked]',
     'button "Remove github.com": Remove',
+    'checkbox "Keep the history of mail.example.com" [checked]',
     'button "Remove mail.example.com": Remove',
     'checkbox "Clear automatically when the browser starts" [checked]',
     'button "Clear Now"',

@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "לא ניתן היה להסיר את האתר."
   },
+  "keepHistory": {
+    "message": "שמירת ההיסטוריה"
+  },
+  "keepHistoryOf": {
+    "message": "שמירת ההיסטוריה של $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "ההיסטוריה נמחקת כאן ונשמרת בשאר $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "ההיסטוריה נשמרת כאן ונמחקת בשאר $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "ההיסטוריה של $SITE$ תישמר.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "ההיסטוריה של $SITE$ תימחק בכל מחיקה. קובצי ה-Cookie ונתוני האתר שלו נשמרים.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "לא ניתן היה לשמור את השינוי."
+  },
   "siteKept": {
     "message": "$SITE$ נשמר.",
     "placeholders": {

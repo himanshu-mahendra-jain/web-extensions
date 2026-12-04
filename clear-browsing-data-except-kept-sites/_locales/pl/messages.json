@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Nie udało się usunąć witryny."
   },
+  "keepHistory": {
+    "message": "Zachowaj historię"
+  },
+  "keepHistoryOf": {
+    "message": "Zachowaj historię witryny $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Historia czyszczona tutaj, zachowana dla reszty $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historia zachowana tutaj, czyszczona dla reszty $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Historia witryny $SITE$ zostanie zachowana.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Historia witryny $SITE$ będzie usuwana przy każdym czyszczeniu. Jej pliki cookie i dane witryny zostają zachowane.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Nie udało się zapisać zmiany."
+  },
   "siteKept": {
     "message": "Zachowano $SITE$.",
     "placeholders": {

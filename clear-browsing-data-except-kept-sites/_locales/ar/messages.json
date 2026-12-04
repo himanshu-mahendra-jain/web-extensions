@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "تعذّرت إزالة الموقع."
   },
+  "keepHistory": {
+    "message": "الاحتفاظ بالسجل"
+  },
+  "keepHistoryOf": {
+    "message": "الاحتفاظ بسجل $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "يُمسح السجل هنا، ويُحتفظ به لبقية $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "يُحتفظ بالسجل هنا، ويُمسح لبقية $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "سيُحتفظ بسجل $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "سيُحذف سجل $SITE$ في كل مسح. وتبقى ملفات تعريف الارتباط وبيانات الموقع الخاصة به.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "تعذّر حفظ التغيير."
+  },
   "siteKept": {
     "message": "تم الاحتفاظ بـ $SITE$.",
     "placeholders": {

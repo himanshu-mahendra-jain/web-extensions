@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Die Website konnte nicht entfernt werden."
   },
+  "keepHistory": {
+    "message": "Verlauf behalten"
+  },
+  "keepHistoryOf": {
+    "message": "Verlauf von $SITE$ behalten",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Verlauf wird hier gelöscht, für den Rest von $SITE$ behalten",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Verlauf wird hier behalten, für den Rest von $SITE$ gelöscht",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Der Verlauf von $SITE$ wird behalten.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Der Verlauf von $SITE$ wird bei jedem Löschvorgang gelöscht. Cookies und Websitedaten dieser Website bleiben erhalten.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Die Änderung konnte nicht gespeichert werden."
+  },
   "siteKept": {
     "message": "$SITE$ wird behalten.",
     "placeholders": {

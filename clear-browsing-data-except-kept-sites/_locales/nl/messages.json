@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "De site kan niet worden verwijderd."
   },
+  "keepHistory": {
+    "message": "Geschiedenis bewaren"
+  },
+  "keepHistoryOf": {
+    "message": "Geschiedenis van $SITE$ bewaren",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Geschiedenis hier gewist, bewaard voor de rest van $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Geschiedenis hier bewaard, gewist voor de rest van $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "De geschiedenis van $SITE$ wordt bewaard.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "De geschiedenis van $SITE$ wordt bij elke wisbeurt verwijderd. De cookies en sitegegevens blijven bewaard.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "De wijziging kan niet worden opgeslagen."
+  },
   "siteKept": {
     "message": "$SITE$ wordt bewaard.",
     "placeholders": {

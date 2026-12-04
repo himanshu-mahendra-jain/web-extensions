@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Saiti ei õnnestunud eemaldada."
   },
+  "keepHistory": {
+    "message": "Jäta ajalugu alles"
+  },
+  "keepHistoryOf": {
+    "message": "Jäta saidi $SITE$ ajalugu alles",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Ajalugu kustutatakse siin, ülejäänud $SITE$ jaoks jäetakse alles",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Ajalugu jäetakse siin alles, ülejäänud $SITE$ jaoks kustutatakse",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Saidi $SITE$ ajalugu jäetakse alles.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Saidi $SITE$ ajalugu kustutatakse igal kustutamisel. Selle küpsised ja saidiandmed jäävad alles.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Muudatust ei õnnestunud salvestada."
+  },
   "siteKept": {
     "message": "$SITE$ jäeti alles.",
     "placeholders": {

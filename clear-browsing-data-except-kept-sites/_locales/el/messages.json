@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Δεν ήταν δυνατή η αφαίρεση του ιστότοπου."
   },
+  "keepHistory": {
+    "message": "Διατήρηση ιστορικού"
+  },
+  "keepHistoryOf": {
+    "message": "Διατήρηση του ιστορικού του $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Το ιστορικό διαγράφεται εδώ, διατηρείται για το υπόλοιπο $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Το ιστορικό διατηρείται εδώ, διαγράφεται για το υπόλοιπο $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Το ιστορικό του $SITE$ θα διατηρείται.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Το ιστορικό του $SITE$ θα διαγράφεται σε κάθε διαγραφή. Τα cookies και τα δεδομένα του ιστότοπου διατηρούνται.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Δεν ήταν δυνατή η αποθήκευση της αλλαγής."
+  },
   "siteKept": {
     "message": "Ο ιστότοπος $SITE$ διατηρείται.",
     "placeholders": {

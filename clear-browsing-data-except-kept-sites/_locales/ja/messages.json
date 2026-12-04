@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "サイトを削除できませんでした。"
   },
+  "keepHistory": {
+    "message": "履歴を残す"
+  },
+  "keepHistoryOf": {
+    "message": "$SITE$ の履歴を残す",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "ここでは履歴を消去し、$SITE$ のほかの部分では残します",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "ここでは履歴を残し、$SITE$ のほかの部分では消去します",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$ の履歴を残します。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "$SITE$ の履歴は消去のたびに削除されます。Cookie とサイトデータは残ります。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "変更を保存できませんでした。"
+  },
   "siteKept": {
     "message": "$SITE$ を残します。",
     "placeholders": {

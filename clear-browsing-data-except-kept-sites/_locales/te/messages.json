@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "సైట్‌ను తీసివేయడం సాధ్యం కాలేదు."
   },
+  "keepHistory": {
+    "message": "చరిత్రను ఉంచు"
+  },
+  "keepHistoryOf": {
+    "message": "$SITE$ చరిత్రను ఉంచు",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "ఇక్కడ చరిత్ర క్లియర్ అవుతుంది, మిగతా $SITE$ కోసం ఉంచబడుతుంది",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "ఇక్కడ చరిత్ర ఉంచబడుతుంది, మిగతా $SITE$ కోసం క్లియర్ అవుతుంది",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$ చరిత్ర ఉంచబడుతుంది.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "ప్రతి క్లియర్‌లో $SITE$ చరిత్ర తొలగించబడుతుంది. దాని కుకీలు, సైట్ డేటా అలాగే ఉంటాయి.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "మార్పును సేవ్ చేయడం సాధ్యం కాలేదు."
+  },
   "siteKept": {
     "message": "$SITE$ ఉంచుకోబడింది.",
     "placeholders": {

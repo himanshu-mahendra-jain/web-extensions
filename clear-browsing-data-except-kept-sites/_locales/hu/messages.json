@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "A webhelyet nem sikerült eltávolítani."
   },
+  "keepHistory": {
+    "message": "Előzmények megtartása"
+  },
+  "keepHistoryOf": {
+    "message": "$SITE$ előzményeinek megtartása",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Az előzmények itt törlődnek, a $SITE$ többi részén megmaradnak",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Az előzmények itt megmaradnak, a $SITE$ többi részén törlődnek",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$ előzményei megmaradnak.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "$SITE$ előzményei minden törléskor törlődnek. A sütijei és webhelyadatai megmaradnak.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "A módosítást nem sikerült menteni."
+  },
   "siteKept": {
     "message": "$SITE$ megtartva.",
     "placeholders": {

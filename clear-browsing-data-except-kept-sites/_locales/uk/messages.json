@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Не вдалося вилучити сайт."
   },
+  "keepHistory": {
+    "message": "Зберігати історію"
+  },
+  "keepHistoryOf": {
+    "message": "Зберігати історію $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Історія тут очищається, для решти $SITE$ зберігається",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Історія тут зберігається, для решти $SITE$ очищається",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Історію $SITE$ буде збережено.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Історію $SITE$ буде видалено під час кожного очищення. Файли cookie й дані сайту залишаються.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Не вдалося зберегти зміну."
+  },
   "siteKept": {
     "message": "$SITE$ збережено.",
     "placeholders": {

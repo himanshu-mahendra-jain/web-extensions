@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "ጣቢያውን ማስወገድ አልተቻለም።"
   },
+  "keepHistory": {
+    "message": "ታሪክ አቆይ"
+  },
+  "keepHistoryOf": {
+    "message": "የ$SITE$ ታሪክ አቆይ",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "ታሪክ እዚህ ይጸዳል፣ ለቀሪው $SITE$ ይቆያል",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "ታሪክ እዚህ ይቆያል፣ ለቀሪው $SITE$ ይጸዳል",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "የ$SITE$ ታሪክ ይቆያል።",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "የ$SITE$ ታሪክ በእያንዳንዱ ማጽዳት ይሰረዛል። ኩኪዎቹ እና የጣቢያ ውሂቡ ይቆያሉ።",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "ለውጡን ማስቀመጥ አልተቻለም።"
+  },
   "siteKept": {
     "message": "$SITE$ ይቆያል።",
     "placeholders": {

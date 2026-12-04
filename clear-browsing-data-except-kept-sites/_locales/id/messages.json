@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Situs tidak dapat dihapus dari daftar."
   },
+  "keepHistory": {
+    "message": "Simpan histori"
+  },
+  "keepHistoryOf": {
+    "message": "Simpan histori $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Histori dihapus di sini, disimpan untuk bagian lain $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Histori disimpan di sini, dihapus untuk bagian lain $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Histori $SITE$ akan disimpan.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Histori $SITE$ akan dihapus pada setiap penghapusan. Cookie dan data situsnya tetap disimpan.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Perubahan tidak dapat disimpan."
+  },
   "siteKept": {
     "message": "$SITE$ disimpan.",
     "placeholders": {

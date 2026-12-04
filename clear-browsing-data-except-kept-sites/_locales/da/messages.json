@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Websitet kunne ikke fjernes."
   },
+  "keepHistory": {
+    "message": "Behold historik"
+  },
+  "keepHistoryOf": {
+    "message": "Behold historikken for $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Historik ryddes her, beholdes for resten af $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historik beholdes her, ryddes for resten af $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Historikken for $SITE$ beholdes.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Historikken for $SITE$ slettes ved hver rydning. Dets cookies og webstedsdata beholdes.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Ændringen kunne ikke gemmes."
+  },
   "siteKept": {
     "message": "$SITE$ beholdes.",
     "placeholders": {

@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Sivustoa ei voitu poistaa."
   },
+  "keepHistory": {
+    "message": "Säilytä historia"
+  },
+  "keepHistoryOf": {
+    "message": "Säilytä sivuston $SITE$ historia",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Historia tyhjennetään tässä, säilytetään muualla sivustossa $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historia säilytetään tässä, tyhjennetään muualla sivustossa $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Sivuston $SITE$ historia säilytetään.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Sivuston $SITE$ historia poistetaan jokaisessa tyhjennyksessä. Sen evästeet ja sivustotiedot säilyvät.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Muutosta ei voitu tallentaa."
+  },
   "siteKept": {
     "message": "$SITE$ säilytetään.",
     "placeholders": {

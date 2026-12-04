@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Web se nepodařilo odebrat."
   },
+  "keepHistory": {
+    "message": "Ponechat historii"
+  },
+  "keepHistoryOf": {
+    "message": "Ponechat historii webu $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Historie se zde maže, pro zbytek $SITE$ zůstává",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historie zde zůstává, pro zbytek $SITE$ se maže",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Historie webu $SITE$ bude ponechána.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Historie webu $SITE$ se smaže při každém mazání. Jeho soubory cookie a data webu zůstanou.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Změnu se nepodařilo uložit."
+  },
   "siteKept": {
     "message": "$SITE$ ponechán.",
     "placeholders": {

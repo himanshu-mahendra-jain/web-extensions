@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "தளத்தை அகற்ற முடியவில்லை."
   },
+  "keepHistory": {
+    "message": "வரலாற்றை வைத்திரு"
+  },
+  "keepHistoryOf": {
+    "message": "$SITE$ வரலாற்றை வைத்திரு",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "இங்கே வரலாறு அழிக்கப்படும், மீதமுள்ள $SITE$-க்கு வைத்திருக்கப்படும்",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "இங்கே வரலாறு வைத்திருக்கப்படும், மீதமுள்ள $SITE$-க்கு அழிக்கப்படும்",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$ வரலாறு வைத்திருக்கப்படும்.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "ஒவ்வொரு அழித்தலிலும் $SITE$ வரலாறு நீக்கப்படும். அதன் குக்கீகளும் தளத் தரவும் இருக்கும்.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "மாற்றத்தைச் சேமிக்க முடியவில்லை."
+  },
   "siteKept": {
     "message": "$SITE$ வைத்திருக்கப்படுகிறது.",
     "placeholders": {

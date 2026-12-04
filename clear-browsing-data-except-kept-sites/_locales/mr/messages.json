@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "साइट काढता आली नाही."
   },
+  "keepHistory": {
+    "message": "इतिहास ठेवा"
+  },
+  "keepHistoryOf": {
+    "message": "$SITE$ चा इतिहास ठेवा",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "इथे इतिहास साफ होतो, उर्वरित $SITE$ साठी ठेवला जातो",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "इथे इतिहास ठेवला जातो, उर्वरित $SITE$ साठी साफ होतो",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$ चा इतिहास ठेवला जाईल.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "प्रत्येक साफसफाईत $SITE$ चा इतिहास हटवला जाईल. तिच्या कुकी आणि साइट डेटा राहतील.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "बदल जतन करता आला नाही."
+  },
   "siteKept": {
     "message": "$SITE$ ठेवली आहे.",
     "placeholders": {

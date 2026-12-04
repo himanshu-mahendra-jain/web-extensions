@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "无法移除该网站。"
   },
+  "keepHistory": {
+    "message": "保留历史记录"
+  },
+  "keepHistoryOf": {
+    "message": "保留 $SITE$ 的历史记录",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "此处清除历史记录，$SITE$ 的其他部分保留",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "此处保留历史记录，$SITE$ 的其他部分清除",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "将保留 $SITE$ 的历史记录。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "每次清除时都会删除 $SITE$ 的历史记录。它的 Cookie 和网站数据仍会保留。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "无法保存更改。"
+  },
   "siteKept": {
     "message": "已保留 $SITE$。",
     "placeholders": {

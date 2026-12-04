@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Не удалось удалить сайт."
   },
+  "keepHistory": {
+    "message": "Сохранять историю"
+  },
+  "keepHistoryOf": {
+    "message": "Сохранять историю $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "История здесь очищается, для остального $SITE$ сохраняется",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "История здесь сохраняется, для остального $SITE$ очищается",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "История $SITE$ будет сохраняться.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "История $SITE$ будет удаляться при каждой очистке. Файлы cookie и данные сайта сохраняются.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Не удалось сохранить изменение."
+  },
   "siteKept": {
     "message": "$SITE$ сохранён.",
     "placeholders": {

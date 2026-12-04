@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Site kaldırılamadı."
   },
+  "keepHistory": {
+    "message": "Geçmişi tut"
+  },
+  "keepHistoryOf": {
+    "message": "$SITE$ geçmişini tut",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Geçmiş burada temizlenir, $SITE$ sitesinin geri kalanında tutulur",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Geçmiş burada tutulur, $SITE$ sitesinin geri kalanında temizlenir",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$ geçmişi tutulacak.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "$SITE$ geçmişi her temizlemede silinecek. Çerezleri ve site verileri tutulmaya devam eder.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Değişiklik kaydedilemedi."
+  },
   "siteKept": {
     "message": "$SITE$ tutuluyor.",
     "placeholders": {

@@ -40,6 +40,7 @@ test.describe("parseSites", () => {
   test("reads sites separated by commas, semicolons and new lines", () => {
     expect(parseSites("a.test, https://www.b.test/x;c.test\r\nd.test\n\n e.test ,")).toEqual({
       sites: ["a.test", "b.test", "c.test", "d.test", "e.test"],
+      historyCleared: [],
       invalid: []
     });
   });
@@ -53,13 +54,46 @@ test.describe("parseSites", () => {
   test("reports the entries that are not sites, as typed", () => {
     expect(parseSites("a.test, intranet , exa mple.com")).toEqual({
       sites: ["a.test"],
+      historyCleared: [],
       invalid: ["intranet", "exa mple.com"]
     });
   });
 
 
   test("finds nothing in empty text", () => {
-    expect(parseSites(" , \n ")).toEqual({ sites: [], invalid: [] });
+    expect(parseSites(" , \n ")).toEqual({ sites: [], historyCleared: [], invalid: [] });
+  });
+
+
+  test("with history flags, reads the sites whose history is cleared, as exported", () => {
+    expect(parseSites("github.com\ngoogle.com clear-history\r\nreddit.com  CLEAR-HISTORY , b.test", { historyFlags: true })).toEqual({
+      sites: ["github.com", "google.com", "reddit.com", "b.test"],
+      historyCleared: ["google.com", "reddit.com"],
+      invalid: []
+    });
+  });
+
+
+  test("with history flags, a site named twice clears its history if either line says so", () => {
+    expect(parseSites("a.test\nwww.a.test clear-history", { historyFlags: true })).toEqual({
+      sites: ["a.test"],
+      historyCleared: ["a.test"],
+      invalid: []
+    });
+  });
+
+
+  test("with history flags, other words after a site are still a typo", () => {
+    expect(parseSites("a.test keep-history\nclear-history\nexa mple.com clear-history", { historyFlags: true })).toEqual({
+      sites: [],
+      historyCleared: [],
+      invalid: ["a.test keep-history", "clear-history", "exa mple.com clear-history"]
+    });
+  });
+
+
+  test("a site typed with clear-history in the field is a typo", () => {
+    expect(parseSites("google.com clear-history").invalid).toEqual(["google.com clear-history"]);
   });
 });
 

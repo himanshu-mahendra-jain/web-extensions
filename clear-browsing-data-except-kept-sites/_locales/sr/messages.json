@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Уклањање сајта није успело."
   },
+  "keepHistory": {
+    "message": "Задржи историју"
+  },
+  "keepHistoryOf": {
+    "message": "Задржи историју за $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Историја се овде брише, за остатак $SITE$ се задржава",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Историја се овде задржава, за остатак $SITE$ се брише",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Историја за $SITE$ биће задржана.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Историја за $SITE$ брисаће се при сваком брисању. Његови колачићи и подаци сајта остају.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Чување промене није успело."
+  },
   "siteKept": {
     "message": "$SITE$ је задржан.",
     "placeholders": {

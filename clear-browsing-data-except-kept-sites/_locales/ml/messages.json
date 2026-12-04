@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "സൈറ്റ് നീക്കം ചെയ്യാനായില്ല."
   },
+  "keepHistory": {
+    "message": "ചരിത്രം നിലനിർത്തുക"
+  },
+  "keepHistoryOf": {
+    "message": "$SITE$ ന്റെ ചരിത്രം നിലനിർത്തുക",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "ഇവിടെ ചരിത്രം മായ്‌ക്കും, $SITE$ ന്റെ ബാക്കി ഭാഗത്ത് നിലനിർത്തും",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "ഇവിടെ ചരിത്രം നിലനിർത്തും, $SITE$ ന്റെ ബാക്കി ഭാഗത്ത് മായ്‌ക്കും",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$ ന്റെ ചരിത്രം നിലനിർത്തും.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "ഓരോ മായ്‌ക്കലിലും $SITE$ ന്റെ ചരിത്രം ഇല്ലാതാക്കും. അതിന്റെ കുക്കികളും സൈറ്റ് ഡാറ്റയും നിലനിൽക്കും.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "മാറ്റം സംരക്ഷിക്കാനായില്ല."
+  },
   "siteKept": {
     "message": "$SITE$ നിലനിർത്തി.",
     "placeholders": {

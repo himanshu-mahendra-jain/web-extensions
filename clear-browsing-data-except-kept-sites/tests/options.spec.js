@@ -123,7 +123,7 @@ test.describe("kept sites", () => {
 
     await expect(optionsPage.locator("#message")).toHaveText("example.com kept.");
     await expect(optionsPage.locator("#message")).toHaveClass(/success/);
-    await expect(siteList(optionsPage)).toHaveText(["example.comRemove"]);
+    await expect(siteList(optionsPage)).toHaveText(["example.comKeep historyRemove"]);
     await expect(optionsPage.getByText("No sites are kept yet")).toBeHidden();
 
     const field = optionsPage.getByLabel("Website domain");
@@ -143,7 +143,7 @@ test.describe("kept sites", () => {
 
     const sites = ["10.0.0.1", "a.test", "b.test", "localhost"];
 
-    await expect(siteList(optionsPage)).toHaveText(sites.map((site) => `${site}Remove`));
+    await expect(siteList(optionsPage)).toHaveText(sites.map((site) => `${site}Keep historyRemove`));
     expect(await stored(serviceWorker, "keptSites")).toEqual(sites);
   });
 
@@ -185,7 +185,7 @@ test.describe("kept sites", () => {
 
     await expect(optionsPage.locator("#message")).toHaveText("3 sites kept.");
     await expect(optionsPage.locator("#message")).toHaveClass(/success/);
-    await expect(siteList(optionsPage)).toHaveText(["a.testRemove", "b.testRemove", "c.testRemove"]);
+    await expect(siteList(optionsPage)).toHaveText(["a.testKeep historyRemove", "b.testKeep historyRemove", "c.testKeep historyRemove"]);
     await expect(optionsPage.getByLabel("Website domains")).toHaveValue("");
     expect(await stored(serviceWorker, "keptSites")).toEqual(["a.test", "b.test", "c.test"]);
   });
@@ -232,7 +232,7 @@ test.describe("kept sites", () => {
       await expect(optionsPage.locator("#message")).toHaveText(
         "b.test removed. Its history, cookies and site data will be deleted at the next clear."
       );
-      await expect(siteList(optionsPage)).toHaveText(["a.testRemove", "c.testRemove"]);
+      await expect(siteList(optionsPage)).toHaveText(["a.testKeep historyRemove", "c.testKeep historyRemove"]);
       expect(await stored(serviceWorker, "keptSites")).toEqual(["a.test", "c.test"]);
     });
 
@@ -266,7 +266,7 @@ test.describe("kept sites", () => {
 
       await serviceWorker.evaluate(() => chrome.storage.local.set({ keptSites: ["z.test"] }));
 
-      await expect(siteList(optionsPage)).toHaveText(["z.testRemove"]);
+      await expect(siteList(optionsPage)).toHaveText(["z.testKeep historyRemove"]);
     });
   });
 
@@ -288,7 +288,133 @@ test.describe("kept sites", () => {
 
 
     test("only the valid ones are listed, once", async ({ optionsPage }) => {
-      await expect(siteList(optionsPage)).toHaveText(["a.testRemove", "b.testRemove"]);
+      await expect(siteList(optionsPage)).toHaveText(["a.testKeep historyRemove", "b.testKeep historyRemove"]);
+    });
+  });
+});
+
+
+test.describe("keep history", () => {
+  function keepHistory(page, site) {
+    return page.getByRole("checkbox", { name: `Keep the history of ${site}` });
+  }
+
+
+  test.describe("with sites kept before history could be cleared", () => {
+    test.use({ storedData: { keptSites: ["a.test", "b.test"] } });
+
+
+    test("every kept site keeps its history", async ({ optionsPage }) => {
+      await expect(keepHistory(optionsPage, "a.test")).toBeChecked();
+      await expect(keepHistory(optionsPage, "b.test")).toBeChecked();
+    });
+
+
+    test("unchecking clears a site's history and says so; checking keeps it again", async ({ optionsPage, serviceWorker }) => {
+      await keepHistory(optionsPage, "b.test").uncheck();
+
+      await expect(optionsPage.locator("#message")).toHaveText(
+        "The history of b.test will be deleted at each clear. Its cookies and site data are still kept."
+      );
+      await expect(optionsPage.locator("#message")).toHaveClass(/success/);
+      await expect(keepHistory(optionsPage, "b.test")).not.toBeChecked();
+      await expect(keepHistory(optionsPage, "b.test")).toBeFocused();
+      expect(await stored(serviceWorker, "historyClearedSites")).toEqual(["b.test"]);
+
+      await keepHistory(optionsPage, "b.test").check();
+
+      await expect(optionsPage.locator("#message")).toHaveText("The history of b.test will be kept.");
+      await expect(keepHistory(optionsPage, "b.test")).toBeFocused();
+      expect(await stored(serviceWorker, "historyClearedSites")).toEqual([]);
+    });
+
+
+    test("Space on the focused checkbox changes it", async ({ optionsPage, serviceWorker }) => {
+      await keepHistory(optionsPage, "a.test").focus();
+      await optionsPage.keyboard.press("Space");
+
+      await expect(keepHistory(optionsPage, "a.test")).not.toBeChecked();
+      await expect(keepHistory(optionsPage, "a.test")).toBeFocused();
+      expect(await stored(serviceWorker, "historyClearedSites")).toEqual(["a.test"]);
+    });
+  });
+
+
+  test.describe("with subdomains of a kept site", () => {
+    test.use({
+      storedData: {
+        keptSites: ["a.test", "example.com", "mail.example.com", "www.example.com", "z.test"],
+        historyClearedSites: ["mail.example.com", "gone.test"]
+      }
+    });
+
+
+    test("each is listed under its site, with a note when its history differs", async ({ optionsPage }) => {
+      await expect(siteList(optionsPage)).toHaveText([
+        "a.testKeep historyRemove",
+        "example.comKeep historyRemove",
+        "mail.example.comHistory cleared here, kept for the rest of example.comKeep historyRemove",
+        "www.example.comKeep historyRemove",
+        "z.testKeep historyRemove"
+      ]);
+      await expect(keepHistory(optionsPage, "mail.example.com")).not.toBeChecked();
+      await expect(keepHistory(optionsPage, "mail.example.com")).toHaveAccessibleDescription(
+        "History cleared here, kept for the rest of example.com"
+      );
+    });
+
+
+    test("changing the site changes the notes of its subdomains", async ({ optionsPage }) => {
+      await keepHistory(optionsPage, "example.com").uncheck();
+
+      await expect(siteList(optionsPage)).toHaveText([
+        "a.testKeep historyRemove",
+        "example.comKeep historyRemove",
+        "mail.example.comKeep historyRemove",
+        "www.example.comHistory kept here, cleared for the rest of example.comKeep historyRemove",
+        "z.testKeep historyRemove"
+      ]);
+    });
+
+
+    test("removing a site forgets its history choice, and a site no longer kept is not stored", async ({ optionsPage, serviceWorker }) => {
+      await optionsPage.getByRole("button", { name: "Remove mail.example.com" }).click();
+
+      await expect(siteList(optionsPage)).toHaveCount(4);
+      expect(await stored(serviceWorker, "historyClearedSites")).toEqual([]);
+
+      await keepSite(optionsPage, "mail.example.com");
+
+      await expect(keepHistory(optionsPage, "mail.example.com")).toBeChecked();
+    });
+
+
+    test("a change made elsewhere is shown", async ({ optionsPage, serviceWorker }) => {
+      await expect(keepHistory(optionsPage, "a.test")).toBeChecked();
+
+      await serviceWorker.evaluate(() => chrome.storage.local.set({ historyClearedSites: ["a.test"] }));
+
+      await expect(keepHistory(optionsPage, "a.test")).not.toBeChecked();
+      await expect(keepHistory(optionsPage, "mail.example.com")).toBeChecked();
+    });
+  });
+
+
+  test.describe("when storage fails", () => {
+    test.use({ storedData: { keptSites: ["a.test"] } });
+
+
+    test("the checkbox goes back and says so", async ({ optionsPage }) => {
+      await optionsPage.evaluate(() => {
+        chrome.storage.local.set = () => Promise.reject(new Error("Storage failed."));
+      });
+
+      await keepHistory(optionsPage, "a.test").click();
+
+      await expect(optionsPage.locator("#message")).toHaveText("The change could not be saved.");
+      await expect(optionsPage.locator("#message")).toHaveClass(/error/);
+      await expect(keepHistory(optionsPage, "a.test")).toBeChecked();
+      await expect(keepHistory(optionsPage, "a.test")).toBeEnabled();
     });
   });
 });
@@ -483,7 +609,7 @@ test.describe("import and export", () => {
       "3 sites imported from sites.txt. bad entry is not a valid domain."
     );
     await expect(status(optionsPage)).toHaveClass(/error/);
-    await expect(siteList(optionsPage)).toHaveText(["x.testRemove", "y.testRemove", "z.testRemove"]);
+    await expect(siteList(optionsPage)).toHaveText(["x.testKeep historyRemove", "y.testKeep historyRemove", "z.testKeep historyRemove"]);
     expect(await stored(serviceWorker, "keptSites")).toEqual(["x.test", "y.test", "z.test"]);
   });
 
@@ -510,6 +636,38 @@ test.describe("import and export", () => {
     });
 
 
+    test("Export marks the sites whose history is cleared", async ({ optionsPage, serviceWorker }) => {
+      await serviceWorker.evaluate(() => chrome.storage.local.set({ historyClearedSites: ["b.test"] }));
+      await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of b.test" })).not.toBeChecked();
+
+      const download = optionsPage.waitForEvent("download");
+
+      await optionsPage.getByRole("button", { name: "Export" }).click();
+
+      const chunks = [];
+
+      for await (const chunk of await (await download).createReadStream()) {
+        chunks.push(chunk);
+      }
+
+      expect(Buffer.concat(chunks).toString()).toBe("a.test\nb.test clear-history\n");
+    });
+
+
+    test("a file marks the sites whose history is cleared, and replaces the stored choices", async ({ optionsPage, serviceWorker }) => {
+      await serviceWorker.evaluate(() => chrome.storage.local.set({ historyClearedSites: ["a.test"] }));
+
+      await optionsPage.locator("#import-file").setInputFiles(
+        file("flags.txt", "a.test\nb.test clear-history\nc.test CLEAR-HISTORY\n")
+      );
+
+      await expect(status(optionsPage)).toHaveText("3 sites imported from flags.txt.");
+      await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of a.test" })).toBeChecked();
+      await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of b.test" })).not.toBeChecked();
+      expect(await stored(serviceWorker, "historyClearedSites")).toEqual(["b.test", "c.test"]);
+    });
+
+
     test("a file that keeps every site replaces them without a warning", async ({ optionsPage, serviceWorker }) => {
       await optionsPage.locator("#import-file").setInputFiles(file("more.txt", "a.test, b.test, c.test"));
 
@@ -532,7 +690,7 @@ test.describe("import and export", () => {
 
       await expect(warning(optionsPage)).toBeHidden();
       await expect(status(optionsPage)).toHaveText("");
-      await expect(siteList(optionsPage)).toHaveText(["a.testRemove", "b.testRemove"]);
+      await expect(siteList(optionsPage)).toHaveText(["a.testKeep historyRemove", "b.testKeep historyRemove"]);
       expect(await stored(serviceWorker, "keptSites")).toEqual(["b.test", "a.test"]);
     });
 
@@ -547,7 +705,7 @@ test.describe("import and export", () => {
       await warning(optionsPage).getByRole("button", { name: "Replace Kept Sites" }).click();
 
       await expect(status(optionsPage)).toHaveText("2 sites imported from other.txt.");
-      await expect(siteList(optionsPage)).toHaveText(["a.testRemove", "c.testRemove"]);
+      await expect(siteList(optionsPage)).toHaveText(["a.testKeep historyRemove", "c.testKeep historyRemove"]);
       expect(await stored(serviceWorker, "keptSites")).toEqual(["a.test", "c.test"]);
     });
 
@@ -866,7 +1024,7 @@ test.describe("when storage fails", () => {
     await expect(optionsPage.locator("#message")).toHaveText("The site could not be added.");
     await expect(optionsPage.locator("#message")).toHaveClass(/error/);
     await expect(optionsPage.getByLabel("Website domain")).toBeEnabled();
-    await expect(siteList(optionsPage)).toHaveText(["a.testRemove"]);
+    await expect(siteList(optionsPage)).toHaveText(["a.testKeep historyRemove"]);
   });
 
 
@@ -901,7 +1059,7 @@ test.describe("when storage fails", () => {
     await expect(optionsPage.locator("#transfer-status")).toHaveText(
       "The kept sites could not be imported from sites.txt."
     );
-    await expect(siteList(optionsPage)).toHaveText(["a.testRemove"]);
+    await expect(siteList(optionsPage)).toHaveText(["a.testKeep historyRemove"]);
   });
 
 

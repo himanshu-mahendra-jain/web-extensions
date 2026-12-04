@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Tapak tidak dapat dialih keluar."
   },
+  "keepHistory": {
+    "message": "Simpan sejarah"
+  },
+  "keepHistoryOf": {
+    "message": "Simpan sejarah $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Sejarah dikosongkan di sini, disimpan untuk bahagian lain $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Sejarah disimpan di sini, dikosongkan untuk bahagian lain $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Sejarah $SITE$ akan disimpan.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Sejarah $SITE$ akan dipadamkan pada setiap pengosongan. Kuki dan data tapaknya kekal.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Perubahan tidak dapat disimpan."
+  },
   "siteKept": {
     "message": "$SITE$ disimpan.",
     "placeholders": {

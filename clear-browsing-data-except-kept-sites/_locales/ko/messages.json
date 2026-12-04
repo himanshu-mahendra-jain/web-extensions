@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "사이트를 목록에서 삭제할 수 없습니다."
   },
+  "keepHistory": {
+    "message": "방문 기록 보관"
+  },
+  "keepHistoryOf": {
+    "message": "$SITE$ 방문 기록 보관",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "여기서는 방문 기록을 삭제하고 나머지 $SITE$에서는 보관합니다",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "여기서는 방문 기록을 보관하고 나머지 $SITE$에서는 삭제합니다",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$의 방문 기록을 보관합니다.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "$SITE$의 방문 기록은 삭제할 때마다 삭제됩니다. 쿠키와 사이트 데이터는 유지됩니다.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "변경사항을 저장할 수 없습니다."
+  },
   "siteKept": {
     "message": "$SITE$을(를) 보관합니다.",
     "placeholders": {

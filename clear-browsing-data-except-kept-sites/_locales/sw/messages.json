@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Imeshindwa kuondoa tovuti."
   },
+  "keepHistory": {
+    "message": "Hifadhi historia"
+  },
+  "keepHistoryOf": {
+    "message": "Hifadhi historia ya $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Historia inafutwa hapa, inahifadhiwa kwa sehemu nyingine ya $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historia inahifadhiwa hapa, inafutwa kwa sehemu nyingine ya $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Historia ya $SITE$ itahifadhiwa.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Historia ya $SITE$ itafutwa katika kila ufutaji. Vidakuzi na data ya tovuti yake vitabaki.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Imeshindwa kuhifadhi badiliko."
+  },
   "siteKept": {
     "message": "$SITE$ imehifadhiwa.",
     "placeholders": {

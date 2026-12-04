@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "সাইটটি সরানো যায়নি।"
   },
+  "keepHistory": {
+    "message": "ইতিহাস রাখুন"
+  },
+  "keepHistoryOf": {
+    "message": "$SITE$-এর ইতিহাস রাখুন",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "এখানে ইতিহাস মোছা হয়, $SITE$-এর বাকি অংশে রাখা হয়",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "এখানে ইতিহাস রাখা হয়, $SITE$-এর বাকি অংশে মোছা হয়",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$-এর ইতিহাস রাখা হবে।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "প্রতিবার মোছার সময় $SITE$-এর ইতিহাস মুছে ফেলা হবে। এর কুকি ও সাইট ডেটা থেকে যাবে।",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "পরিবর্তনটি সংরক্ষণ করা যায়নি।"
+  },
   "siteKept": {
     "message": "$SITE$ রাখা হয়েছে।",
     "placeholders": {

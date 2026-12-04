@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Não foi possível remover o site."
   },
+  "keepHistory": {
+    "message": "Manter histórico"
+  },
+  "keepHistoryOf": {
+    "message": "Manter o histórico de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Histórico limpo aqui, mantido no resto de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Histórico mantido aqui, limpo no resto de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "O histórico de $SITE$ será mantido.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "O histórico de $SITE$ será eliminado em cada limpeza. Os respetivos cookies e dados do site mantêm-se.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Não foi possível guardar a alteração."
+  },
   "siteKept": {
     "message": "$SITE$ mantido.",
     "placeholders": {

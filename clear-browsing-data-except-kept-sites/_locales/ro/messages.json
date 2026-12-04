@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Site-ul nu a putut fi eliminat."
   },
+  "keepHistory": {
+    "message": "Păstrați istoricul"
+  },
+  "keepHistoryOf": {
+    "message": "Păstrați istoricul pentru $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Istoric șters aici, păstrat pentru restul $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Istoric păstrat aici, șters pentru restul $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Istoricul pentru $SITE$ va fi păstrat.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Istoricul pentru $SITE$ va fi șters la fiecare ștergere. Cookie-urile și datele site-ului rămân păstrate.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Modificarea nu a putut fi salvată."
+  },
   "siteKept": {
     "message": "$SITE$ este păstrat.",
     "placeholders": {

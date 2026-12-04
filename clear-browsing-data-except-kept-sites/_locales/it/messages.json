@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Impossibile rimuovere il sito."
   },
+  "keepHistory": {
+    "message": "Conserva cronologia"
+  },
+  "keepHistoryOf": {
+    "message": "Conserva la cronologia di $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Cronologia cancellata qui, conservata per il resto di $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Cronologia conservata qui, cancellata per il resto di $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "La cronologia di $SITE$ verrà conservata.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "La cronologia di $SITE$ verrà eliminata a ogni cancellazione. I suoi cookie e dati del sito restano conservati.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Impossibile salvare la modifica."
+  },
   "siteKept": {
     "message": "$SITE$ conservato.",
     "placeholders": {

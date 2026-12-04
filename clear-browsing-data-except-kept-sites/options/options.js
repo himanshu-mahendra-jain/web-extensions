@@ -8,8 +8,10 @@ import {
   uiLanguage
 } from "../src/i18n.js";
 import {
+  CLEAR_HISTORY_FLAG,
   SITE_ORIGINS,
   parseSites,
+  sanitizeHistoryClearedSites,
   sanitizeSites
 } from "../src/site-utils.js";
 
@@ -174,10 +176,10 @@ function setBusy(isBusy) {
   submitButton.disabled = isBusy;
 
   for (
-    const button of
-    list.querySelectorAll("button")
+    const control of
+    list.querySelectorAll("button, input")
   ) {
-    button.disabled = isBusy;
+    control.disabled = isBusy;
   }
 }
 
@@ -194,9 +196,126 @@ async function getSites() {
 }
 
 
-async function renderSites() {
+// The kept sites, and those of them whose history is cleared.
+async function getKeptSites() {
+  const { keptSites, historyClearedSites } =
+    await extensionApi.storage.local.get([
+      "keptSites",
+      "historyClearedSites"
+    ]);
+
   const sites =
-    await getSites();
+    sanitizeSites(keptSites);
+
+  return {
+    sites,
+    historyCleared: new Set(
+      sanitizeHistoryClearedSites(historyClearedSites, sites)
+    )
+  };
+}
+
+
+// Orders domains from their last label: example.com, mail.example.com, www.example.com.
+function byDomain(first, second) {
+  const left = first.split(".").reverse();
+  const right = second.split(".").reverse();
+
+  for (
+    let index = 0;
+    index < Math.min(left.length, right.length);
+    index++
+  ) {
+    if (left[index] !== right[index]) {
+      return left[index] < right[index] ? -1 : 1;
+    }
+  }
+
+  return left.length - right.length;
+}
+
+
+// The closest kept site that site is a subdomain of, or null.
+function keptParentOf(site, sites) {
+  for (
+    let index = site.indexOf(".") + 1;
+    index > 0;
+    index = site.indexOf(".", index) + 1
+  ) {
+    const parent = site.slice(index);
+
+    if (sites.has(parent)) {
+      return parent;
+    }
+  }
+
+  return null;
+}
+
+
+// The outermost kept site that site is under, or site itself.
+function keptRootOf(site, sites) {
+  let root = site;
+
+  for (
+    let parent = keptParentOf(root, sites);
+    parent !== null;
+    parent = keptParentOf(root, sites)
+  ) {
+    root = parent;
+  }
+
+  return root;
+}
+
+
+/*
+ * The kept sites in alphabetical order, except that a kept subdomain
+ * is listed right under the kept site it belongs to, so a history
+ * choice that differs from its site's is seen next to it.
+ */
+function displayOrder(sites) {
+  const keptSet = new Set(sites);
+
+  return sites
+    .map((site) => ({ site, root: keptRootOf(site, keptSet) }))
+    .sort((first, second) => {
+      if (first.root !== second.root) {
+        return first.root < second.root ? -1 : 1;
+      }
+
+      return byDomain(first.site, second.site);
+    })
+    .map(({ site }) => site);
+}
+
+
+/*
+ * Says when a kept subdomain treats history differently from the
+ * kept site it is under, which it then overrides.
+ */
+function historyNote(site, sites, historyCleared) {
+  const parent =
+    keptParentOf(site, sites);
+
+  if (
+    parent === null ||
+    historyCleared.has(site) === historyCleared.has(parent)
+  ) {
+    return "";
+  }
+
+  return historyCleared.has(site)
+    ? t("historyClearedHere", parent)
+    : t("historyKeptHere", parent);
+}
+
+
+async function renderSites() {
+  const { sites, historyCleared } =
+    await getKeptSites();
+
+  const keptSet = new Set(sites);
 
   emptyState.hidden = sites.length > 0;
   list.hidden = sites.length === 0;
@@ -205,17 +324,48 @@ async function renderSites() {
   const fragment =
     document.createDocumentFragment();
 
-  sites.forEach((site, index) => {
+  displayOrder(sites).forEach((site, index) => {
     const item =
       document.createElement("li");
+
+    const details =
+      document.createElement("div");
 
     const label =
       document.createElement("span");
 
+    const actions =
+      document.createElement("div");
+
     const removeButton =
       document.createElement("button");
 
+    details.className = "site";
+    actions.className = "site-actions";
+
+    label.className = "site-name";
     label.textContent = site;
+    details.append(label);
+
+    const note =
+      historyNote(site, keptSet, historyCleared);
+
+    if (note) {
+      const noteText =
+        document.createElement("span");
+
+      noteText.className = "site-note";
+      noteText.id = `site-note-${index}`;
+      noteText.textContent = note;
+      details.append(noteText);
+    }
+
+    // Firefox for Android cannot clear history, so there is nothing to choose.
+    if (CAN_CLEAR_HISTORY) {
+      actions.append(
+        historyToggle(site, !historyCleared.has(site), note ? `site-note-${index}` : null)
+      );
+    }
 
     removeButton.type = "button";
     removeButton.textContent = t("remove");
@@ -256,15 +406,127 @@ async function renderSites() {
       }
     );
 
+    actions.append(removeButton);
+
     item.append(
-      label,
-      removeButton
+      details,
+      actions
     );
 
     fragment.appendChild(item);
   });
 
+  // The list is drawn again on every change; a focused checkbox keeps the focus.
+  const focusedSite =
+    list.contains(document.activeElement)
+      ? document.activeElement.dataset.site
+      : undefined;
+
   list.replaceChildren(fragment);
+
+  if (focusedSite) {
+    focusHistoryToggle(focusedSite);
+  }
+}
+
+
+function focusHistoryToggle(site) {
+  for (
+    const checkbox of
+    list.querySelectorAll('input[type="checkbox"]')
+  ) {
+    if (checkbox.dataset.site === site) {
+      checkbox.focus();
+    }
+  }
+}
+
+
+// The Keep history checkbox of one kept site.
+function historyToggle(site, keepsHistory, noteId) {
+  const toggle =
+    document.createElement("label");
+
+  const checkbox =
+    document.createElement("input");
+
+  const text =
+    document.createElement("span");
+
+  toggle.className = "history-toggle";
+
+  checkbox.type = "checkbox";
+  checkbox.checked = keepsHistory;
+  checkbox.disabled = operationInProgress;
+  checkbox.dataset.site = site;
+
+  checkbox.setAttribute(
+    "aria-label",
+    t("keepHistoryOf", site)
+  );
+
+  if (noteId) {
+    checkbox.setAttribute("aria-describedby", noteId);
+  }
+
+  text.textContent = t("keepHistory");
+
+  checkbox.addEventListener("change", async () => {
+    const keeps = checkbox.checked;
+
+    setMessage("");
+    setBusy(true);
+
+    try {
+      await setKeepsHistory(site, keeps);
+    } catch (error) {
+      console.error(error);
+
+      checkbox.checked = !keeps;
+
+      setMessage(
+        t("historyChangeFailed"),
+        "error"
+      );
+    } finally {
+      setBusy(false);
+    }
+
+    // Only now is the checkbox enabled again, in the list drawn anew.
+    focusHistoryToggle(site);
+  });
+
+  toggle.append(
+    checkbox,
+    text
+  );
+
+  return toggle;
+}
+
+
+async function setKeepsHistory(site, keeps) {
+  const { sites, historyCleared } =
+    await getKeptSites();
+
+  if (keeps) {
+    historyCleared.delete(site);
+  } else if (sites.includes(site)) {
+    historyCleared.add(site);
+  }
+
+  await extensionApi.storage.local.set({
+    historyClearedSites: [...historyCleared].sort()
+  });
+
+  setMessage(
+    keeps
+      ? t("historyWillBeKept", site)
+      : t("historyWillBeCleared", site),
+    "success"
+  );
+
+  await renderSites();
 }
 
 
@@ -340,13 +602,17 @@ async function addSites(entered, invalid) {
 
 
 async function removeSite(site) {
-  const sites =
-    await getSites();
+  const { sites, historyCleared } =
+    await getKeptSites();
 
+  historyCleared.delete(site);
+
+  // Kept again later, a site keeps its history until told otherwise.
   await extensionApi.storage.local.set({
     keptSites: sites.filter(
       (item) => item !== site
-    )
+    ),
+    historyClearedSites: [...historyCleared].sort()
   });
 
   setMessage(
@@ -382,13 +648,22 @@ function setTransferStatus(text, type = "status") {
 }
 
 
-// Saves the kept sites as a text file, one per line.
+/*
+ * Saves the kept sites as a text file, one per line. A site whose
+ * history is cleared is followed by clear-history.
+ */
 async function exportSites() {
-  const sites =
-    await getSites();
+  const { sites, historyCleared } =
+    await getKeptSites();
+
+  const lines = sites.map((site) => {
+    return historyCleared.has(site)
+      ? `${site} ${CLEAR_HISTORY_FLAG}`
+      : site;
+  });
 
   const url = URL.createObjectURL(
-    new Blob([`${sites.join("\n")}\n`], {
+    new Blob([`${lines.join("\n")}\n`], {
       type: "text/plain"
     })
   );
@@ -424,8 +699,8 @@ async function importSites(file) {
     return;
   }
 
-  const { sites, invalid } =
-    parseSites(await file.text());
+  const { sites, historyCleared, invalid } =
+    parseSites(await file.text(), { historyFlags: true });
 
   if (sites.length === 0) {
     setTransferStatus(
@@ -462,8 +737,10 @@ async function importSites(file) {
     return;
   }
 
+  // The file says whose history is cleared; a site without clear-history keeps it.
   await extensionApi.storage.local.set({
-    keptSites: [...sites].sort()
+    keptSites: [...sites].sort(),
+    historyClearedSites: [...historyCleared].sort()
   });
 
   await renderSites();
@@ -949,7 +1226,7 @@ extensionApi.storage.onChanged.addListener(
       return;
     }
 
-    if (changes.keptSites) {
+    if (changes.keptSites || changes.historyClearedSites) {
       renderSites().catch((error) => {
         console.error(error);
       });

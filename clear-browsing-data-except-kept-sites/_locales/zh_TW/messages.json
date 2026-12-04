@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "無法移除網站。"
   },
+  "keepHistory": {
+    "message": "保留瀏覽記錄"
+  },
+  "keepHistoryOf": {
+    "message": "保留 $SITE$ 的瀏覽記錄",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "此處清除瀏覽記錄，$SITE$ 的其他部分保留",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "此處保留瀏覽記錄，$SITE$ 的其他部分清除",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "將保留 $SITE$ 的瀏覽記錄。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "每次清除時都會刪除 $SITE$ 的瀏覽記錄。它的 Cookie 和網站資料仍會保留。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "無法儲存變更。"
+  },
   "siteKept": {
     "message": "已保留 $SITE$。",
     "placeholders": {

@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Web sa nepodarilo odstrániť."
   },
+  "keepHistory": {
+    "message": "Ponechať históriu"
+  },
+  "keepHistoryOf": {
+    "message": "Ponechať históriu webu $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "História sa tu vymazáva, pre zvyšok $SITE$ sa ponecháva",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "História sa tu ponecháva, pre zvyšok $SITE$ sa vymazáva",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "História webu $SITE$ bude ponechaná.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "História webu $SITE$ sa odstráni pri každom vymazaní. Jeho súbory cookie a údaje webu zostanú.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Zmenu sa nepodarilo uložiť."
+  },
   "siteKept": {
     "message": "$SITE$ je ponechaný.",
     "placeholders": {

@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Spletnega mesta ni bilo mogoče odstraniti."
   },
+  "keepHistory": {
+    "message": "Obdrži zgodovino"
+  },
+  "keepHistoryOf": {
+    "message": "Obdrži zgodovino za $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Zgodovina se tukaj počisti, za preostali del $SITE$ se obdrži",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Zgodovina se tukaj obdrži, za preostali del $SITE$ se počisti",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Zgodovina za $SITE$ bo obdržana.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Zgodovina za $SITE$ bo izbrisana ob vsakem čiščenju. Njegovi piškotki in podatki spletnega mesta ostanejo.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Spremembe ni bilo mogoče shraniti."
+  },
   "siteKept": {
     "message": "$SITE$ je obdržano.",
     "placeholders": {

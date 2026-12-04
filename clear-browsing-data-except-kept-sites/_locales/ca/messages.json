@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "No s'ha pogut suprimir el lloc."
   },
+  "keepHistory": {
+    "message": "Conserva l'historial"
+  },
+  "keepHistoryOf": {
+    "message": "Conserva l'historial de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Historial esborrat aquí, conservat a la resta de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historial conservat aquí, esborrat a la resta de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Es conservarà l'historial de $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "L'historial de $SITE$ se suprimirà en cada esborrat. Les seves galetes i dades del lloc es conserven.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "No s'ha pogut desar el canvi."
+  },
   "siteKept": {
     "message": "Es conserva $SITE$.",
     "placeholders": {

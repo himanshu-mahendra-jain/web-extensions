@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "حذف سایت ممکن نشد."
   },
+  "keepHistory": {
+    "message": "نگه داشتن سابقه"
+  },
+  "keepHistoryOf": {
+    "message": "نگه داشتن سابقهٔ $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "سابقه اینجا پاک می‌شود و برای بقیهٔ $SITE$ نگه داشته می‌شود",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "سابقه اینجا نگه داشته می‌شود و برای بقیهٔ $SITE$ پاک می‌شود",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "سابقهٔ $SITE$ نگه داشته می‌شود.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "سابقهٔ $SITE$ در هر پاک‌سازی حذف می‌شود. کوکی‌ها و داده‌های سایت آن باقی می‌مانند.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "ذخیرهٔ تغییر ممکن نشد."
+  },
   "siteKept": {
     "message": "$SITE$ نگه داشته شد.",
     "placeholders": {

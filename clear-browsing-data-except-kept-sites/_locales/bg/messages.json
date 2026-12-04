@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Сайтът не можа да бъде премахнат."
   },
+  "keepHistory": {
+    "message": "Запазване на историята"
+  },
+  "keepHistoryOf": {
+    "message": "Запазване на историята на $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Историята се изчиства тук и се запазва за останалата част от $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Историята се запазва тук и се изчиства за останалата част от $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Историята на $SITE$ ще бъде запазена.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Историята на $SITE$ ще се изтрива при всяко изчистване. Бисквитките и данните на сайта остават.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Промяната не можа да бъде запазена."
+  },
   "siteKept": {
     "message": "$SITE$ е запазен.",
     "placeholders": {

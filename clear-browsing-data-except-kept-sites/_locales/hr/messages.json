@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Web-mjesto nije moguće ukloniti."
   },
+  "keepHistory": {
+    "message": "Zadrži povijest"
+  },
+  "keepHistoryOf": {
+    "message": "Zadrži povijest za $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Povijest se ovdje briše, za ostatak $SITE$ zadržava",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Povijest se ovdje zadržava, za ostatak $SITE$ briše",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Povijest za $SITE$ bit će zadržana.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Povijest za $SITE$ brisat će se pri svakom brisanju. Njegovi kolačići i podaci web-mjesta ostaju.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Promjenu nije moguće spremiti."
+  },
   "siteKept": {
     "message": "$SITE$ je zadržano.",
     "placeholders": {

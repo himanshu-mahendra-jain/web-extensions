@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Vietni nevarēja noņemt."
   },
+  "keepHistory": {
+    "message": "Paturēt vēsturi"
+  },
+  "keepHistoryOf": {
+    "message": "Paturēt vietnes $SITE$ vēsturi",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Vēsture šeit tiek notīrīta, pārējai $SITE$ daļai paturēta",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Vēsture šeit tiek paturēta, pārējai $SITE$ daļai notīrīta",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Vietnes $SITE$ vēsture tiks paturēta.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Vietnes $SITE$ vēsture tiks dzēsta katrā notīrīšanā. Tās sīkfaili un vietnes dati paliek.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Izmaiņu nevarēja saglabāt."
+  },
   "siteKept": {
     "message": "$SITE$ tiek paturēta.",
     "placeholders": {

@@ -51,14 +51,24 @@ function isIpv4Address(site) {
 }
 
 
+// How an exported file marks a kept site whose history is cleared.
+export const CLEAR_HISTORY_FLAG = "clear-history";
+
+const FLAGGED_SITE =
+  new RegExp(`^(\\S+)\\s+${CLEAR_HISTORY_FLAG}$`, "i");
+
+
 /*
  * Reads the sites in text separated by commas, semicolons or
  * new lines, as typed in the field or read from an imported
  * file. Spaces do not separate sites, so a typo such as
  * "exa mple.com" is reported instead of keeping "mple.com".
+ * With historyFlags, as for a file, a site may be followed by
+ * CLEAR_HISTORY_FLAG; those sites are listed in historyCleared too.
  */
-export function parseSites(text) {
+export function parseSites(text, { historyFlags = false } = {}) {
   const sites = [];
+  const historyCleared = [];
   const invalid = [];
 
   for (const entry of text.split(/[,;\r\n]+/)) {
@@ -68,16 +78,29 @@ export function parseSites(text) {
       continue;
     }
 
-    const site = normalizeSite(trimmed);
+    const flagged = historyFlags
+      ? trimmed.match(FLAGGED_SITE)
+      : null;
+
+    const site = normalizeSite(
+      flagged ? flagged[1] : trimmed
+    );
 
     if (!site) {
       invalid.push(trimmed);
-    } else if (!sites.includes(site)) {
+      continue;
+    }
+
+    if (!sites.includes(site)) {
       sites.push(site);
+    }
+
+    if (flagged && !historyCleared.includes(site)) {
+      historyCleared.push(site);
     }
   }
 
-  return { sites, invalid };
+  return { sites, historyCleared, invalid };
 }
 
 

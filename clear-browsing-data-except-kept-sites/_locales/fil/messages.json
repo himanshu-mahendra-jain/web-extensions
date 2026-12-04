@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "Hindi maalis ang site."
   },
+  "keepHistory": {
+    "message": "Itago ang history"
+  },
+  "keepHistoryOf": {
+    "message": "Itago ang history ng $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "Binubura ang history dito, itinatago sa natitirang bahagi ng $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Itinatago ang history dito, binubura sa natitirang bahagi ng $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Itatago ang history ng $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Ide-delete ang history ng $SITE$ sa bawat pagbura. Mananatili ang cookies at site data nito.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Hindi ma-save ang pagbabago."
+  },
   "siteKept": {
     "message": "Itinatago ang $SITE$.",
     "placeholders": {

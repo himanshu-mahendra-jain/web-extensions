@@ -149,6 +149,52 @@
   "removeFailed": {
     "message": "นำเว็บไซต์ออกไม่ได้"
   },
+  "keepHistory": {
+    "message": "เก็บประวัติไว้"
+  },
+  "keepHistoryOf": {
+    "message": "เก็บประวัติของ $SITE$ ไว้",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyClearedHere": {
+    "message": "ล้างประวัติที่นี่ แต่เก็บไว้สำหรับส่วนอื่นของ $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "เก็บประวัติไว้ที่นี่ แต่ล้างสำหรับส่วนอื่นของ $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "จะเก็บประวัติของ $SITE$ ไว้",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "ประวัติของ $SITE$ จะถูกลบทุกครั้งที่ล้าง คุกกี้และข้อมูลเว็บไซต์ยังคงเก็บไว้",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "บันทึกการเปลี่ยนแปลงไม่ได้"
+  },
   "siteKept": {
     "message": "เก็บ $SITE$ ไว้แล้ว",
     "placeholders": {
