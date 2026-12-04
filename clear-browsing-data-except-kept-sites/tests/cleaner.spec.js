@@ -102,6 +102,33 @@ test.describe("clearHistory", () => {
 
     expect(result).toEqual({ removed: 0, searches: 1 });
   });
+
+
+  test("removes the history of a kept site that clears it, and only where the closest kept site does", async ({ page }) => {
+    await openHarness(page, {
+      history: [
+        { url: "https://reddit.com/r/all", time: NOW - 6000 },
+        { url: "https://old.reddit.com/", time: NOW - 5000 },
+        { url: "https://example.com/", time: NOW - 4000 },
+        { url: "https://mail.example.com/inbox", time: NOW - 3000 },
+        { url: "https://www.example.com/", time: NOW - 2000 },
+        { url: "https://other.test/", time: NOW - 1000 }
+      ]
+    });
+
+    const removed = await page.evaluate(async () => {
+      const { SeenSites, clearHistory } = await import("/src/cleaner.js");
+      const sites = ["example.com", "mail.example.com", "reddit.com"];
+
+      return clearHistory(sites, new SeenSites(sites, ["mail.example.com", "reddit.com"]));
+    });
+
+    expect(removed).toBe(4);
+    expect((await page.evaluate(() => window.fake.remainingHistory())).sort()).toEqual([
+      "https://example.com/",
+      "https://www.example.com/"
+    ]);
+  });
 });
 
 
@@ -348,6 +375,63 @@ test.describe("site data", () => {
   });
 
 
+  // The sites of SEEN that keep their cookies and site data but not their history.
+  const HISTORY_CLEARED = { ...SEEN.storage, historyClearedSites: ["kept.test", "localhost"] };
+
+
+  test("a kept site that clears its history keeps its site data in Chromium, also with leftovers", async ({ page }) => {
+    await openHarness(page, { ...SEEN, storage: HISTORY_CLEARED, cookies: seenCookies("0") });
+
+    const [found] = await clear(page);
+
+    expect(await page.evaluate(() => window.fake.deletedUrls.sort())).toEqual([
+      "file:///home/notes.html",
+      "http://localhost:3000/app",
+      "http://other.test:8080/dev",
+      "https://mail.kept.test:8443/inbox",
+      "https://www.other.test/page"
+    ]);
+    expect(found.options.origins).not.toContain("https://mail.kept.test:8443");
+    expect(found.options.origins).not.toContain("http://localhost:3000");
+
+    // A second harness, since the first clear deleted the history leftovers would find.
+    await openHarness(page, { ...SEEN, storage: HISTORY_CLEARED, cookies: seenCookies("0") });
+
+    const [leftovers] = await clear(page, { leftovers: true });
+
+    // Found in history just before it was deleted, so this clear spares it.
+    expect(leftovers.options.excludeOrigins).toContain("https://mail.kept.test:8443");
+    expect(leftovers.options.excludeOrigins).toContain("http://localhost:3000");
+  });
+
+
+  test("a kept site that clears its history keeps its site data in Firefox", async ({ page }) => {
+    await openHarness(page, {
+      ...SEEN,
+      storage: { ...HISTORY_CLEARED, historyClearedSites: ["kept.test", "mail.parent.test"] },
+      firefox: true,
+      cookieStores: [{ id: "firefox-default" }],
+      cookies: seenCookies("firefox-default")
+    });
+
+    // The same calls as when every kept site keeps its history.
+    expect(await clear(page)).toEqual([
+      {
+        method: "remove",
+        options: { hostnames: ["news.test", "other.test", "parent.test", "tracker.test", "www.other.test"] },
+        dataTypes: { indexedDB: true, localStorage: true }
+      },
+      {
+        method: "remove",
+        options: { hostnames: ["news.test", "other.test", "tracker.test", "www.other.test"] },
+        dataTypes: { serviceWorkers: true }
+      },
+      { method: "removeCache", options: {} }
+    ]);
+    expect(await page.evaluate(() => window.fake.deletedUrls)).toContain("https://mail.kept.test:8443/inbox");
+  });
+
+
   test("Chromium leftovers with no kept sites clear every site", async ({ page }) => {
     await openHarness(page, { history: [{ url: "https://other.test/", time: NOW - 1000 }] });
 
@@ -473,6 +557,30 @@ test.describe("clearUnkeptData", () => {
 
     expect(result.returned).toEqual(expected);
     expect(result.stored).toEqual(expected);
+  });
+
+
+  test("clears the history of the stored sites that clear it, ignoring sites no longer kept", async ({ page }) => {
+    await openHarness(page, {
+      storage: { keptSites: ["kept.test", "reddit.com"], historyClearedSites: ["reddit.com", "gone.test", "bad"] },
+      history: [
+        { url: "https://kept.test/", time: NOW - 3000 },
+        { url: "https://reddit.com/", time: NOW - 2000 },
+        { url: "https://gone.test/", time: NOW - 1000 }
+      ],
+      cookies: [cookie("kept", "kept.test"), cookie("session", ".reddit.com"), cookie("gone", "gone.test")]
+    });
+
+    const result = await page.evaluate(async () => {
+      const { clearUnkeptData } = await import("/src/cleaner.js");
+
+      return { ...(await clearUnkeptData()), remaining: window.fake.remainingHistory() };
+    });
+
+    expect(result.historyRemoved).toBe(2);
+    expect(result.remaining).toEqual(["https://kept.test/"]);
+    // reddit.com keeps its cookies; only gone.test's goes.
+    expect(result.cookiesRemoved).toBe(1);
   });
 
 
