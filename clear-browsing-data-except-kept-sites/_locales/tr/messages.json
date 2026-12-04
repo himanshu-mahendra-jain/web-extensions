@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Oturumunuz açık kalırken bir sitenin geçmişinin her temizlemede silinmesi için \"$LABEL$\" işaretini kaldırın.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Web sitesi alan adları"
   },
@@ -101,7 +109,7 @@
     "message": "İçe ve dışa aktarma"
   },
   "transferIntro": {
-    "message": "Tuttuğunuz siteleri bir metin dosyasına kaydedin veya bir dosyadaki sitelerle değiştirin. Dosyada her satırda bir site olabilir ya da siteler virgülle ayrılabilir."
+    "message": "Tuttuğunuz siteleri bir metin dosyasına kaydedin veya bir dosyadaki sitelerle değiştirin. Dosyada her satırda bir site olabilir ya da siteler virgülle ayrılabilir. Dışa aktarmanın yazdığı gibi ardından clear-history gelen bir sitenin geçmişi temizlenir."
   },
   "export": {
     "message": "Dışa aktar"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "\"$LABEL$\" işareti kaldırılmış tutulan siteler de geçmişlerini kaybeder.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Tutulacak site seçmediniz. Tarayıcı her açıldığında tüm veriler ($DATA$) silinecek ve tüm sitelerde oturumunuz kapanacak.",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "Tutulan bir site, site verilerini yalnızca uzantının geçmişte, çerezlerde ve açık sekmelerde bulduğu adreslerde korur. Tutulan bir sitenin diğer tüm alt alan adları veya bağlantı noktaları, örneğin aylardır ziyaret etmediğiniz bir alt alan adı ya da başka bir bağlantı noktasındaki yerel sunucu, site verilerini kaybeder ve oradaki oturumunuz kapanabilir."
+  },
+  "leftoversHistoryCleared": {
+    "message": "\"$LABEL$\" işareti kaldırılmış tutulan bir site geçmiş bırakmaz; bu yüzden son temizlemeden beri ziyaret etmediğiniz ve kendi çerezleri olmayan alt alan adları site verilerini kaybeder.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Temizleniyor… Bu birkaç dakika sürebilir."

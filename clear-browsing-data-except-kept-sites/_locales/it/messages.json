@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Deseleziona «$LABEL$» per eliminare la cronologia di un sito a ogni cancellazione restando connesso.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domini dei siti web"
   },
@@ -101,7 +109,7 @@
     "message": "Importa ed esporta"
   },
   "transferIntro": {
-    "message": "Salva i siti conservati in un file di testo o sostituiscili con i siti di un file. Un file può elencare un sito per riga o separarli con virgole."
+    "message": "Salva i siti conservati in un file di testo o sostituiscili con i siti di un file. Un file può elencare un sito per riga o separarli con virgole. Un sito seguito da clear-history, come lo scrive l'esportazione, perde la cronologia."
   },
   "export": {
     "message": "Esporta"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Anche i siti conservati con «$LABEL$» deselezionato perdono la cronologia.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Non hai scelto nessun sito da conservare. A ogni avvio del browser verranno eliminati tutti i dati ($DATA$) e verrai disconnesso da tutti i siti.",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "Un sito conservato mantiene i propri dati solo agli indirizzi che l'estensione trova nella cronologia, nei cookie e nelle schede aperte. Ogni altro sottodominio o porta di un sito conservato, ad esempio uno che non visiti da mesi o un server locale su un'altra porta, perde i propri dati e potresti esserne disconnesso."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Un sito conservato con «$LABEL$» deselezionato non lascia cronologia, quindi i suoi sottodomini che non hai visitato dall'ultima cancellazione e che non hanno cookie propri perdono i dati del sito.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Cancellazione… Potrebbe richiedere qualche minuto."

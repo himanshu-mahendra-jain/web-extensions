@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "取消勾選「$LABEL$」，即可在每次清除時刪除網站的瀏覽記錄，同時保持登入。",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "網站網域"
   },
@@ -101,7 +109,7 @@
     "message": "匯入和匯出"
   },
   "transferIntro": {
-    "message": "將保留的網站儲存到文字檔，或改用某個檔案中的網站取代。檔案可以每行列出一個網站，也可以用逗號分隔。"
+    "message": "將保留的網站儲存到文字檔，或改用某個檔案中的網站取代。檔案可以每行列出一個網站，也可以用逗號分隔。網站後面接著 clear-history 時（匯出就是這樣寫的），會清除該網站的瀏覽記錄。"
   },
   "export": {
     "message": "匯出"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "取消勾選「$LABEL$」的保留網站也會失去瀏覽記錄。",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "你沒有選擇要保留的網站。每次瀏覽器啟動時，所有資料（$DATA$）都會遭到刪除，你會登出所有網站。",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "保留的網站只會在擴充功能從瀏覽記錄、Cookie 和開啟的分頁中找到的位址上保留網站資料。保留網站的其他任何子網域或連接埠（例如幾個月沒造訪的子網域，或其他連接埠上的本機伺服器）都會失去網站資料，你可能會在那裡被登出。"
+  },
+  "leftoversHistoryCleared": {
+    "message": "取消勾選「$LABEL$」的保留網站不會留下瀏覽記錄，因此自上次清除後你未造訪、且沒有自己 Cookie 的子網域會失去網站資料。",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "正在清除… 可能需要幾分鐘。"

@@ -468,7 +468,10 @@ test.describe("clearing on startup", () => {
 
     test("is off by default, with a notice", async ({ optionsPage, serviceWorker }) => {
       await expect(notice(optionsPage)).toBeVisible();
-      await expect(notice(optionsPage).locator("p")).toHaveText("Nothing is deleted yet. Add the sites you want to stay signed in to, then turn clearing on. From then on, each time the browser starts, the history, cookies and site data of every other site are deleted.");
+      await expect(optionsPage.locator("#intro")).toHaveText(
+      "These sites and their subdomains keep their history, cookies and site data, so you stay signed in. While clearing is on, every other site loses them each time the browser starts. Uncheck Keep history to delete a site's history at each clear while you stay signed in to it."
+    );
+    await expect(notice(optionsPage).locator("p")).toHaveText("Nothing is deleted yet. Add the sites you want to stay signed in to, then turn clearing on. From then on, each time the browser starts, the history, cookies and site data of every other site are deleted.");
       await expectOff(optionsPage, serviceWorker);
     });
 
@@ -495,6 +498,20 @@ test.describe("clearing on startup", () => {
         await expect(notice(optionsPage)).toBeHidden();
       });
     }
+
+
+    test("also says when kept sites lose their history", async ({ optionsPage, serviceWorker }) => {
+      await serviceWorker.evaluate(() => chrome.storage.local.set({ historyClearedSites: ["kept.test"] }));
+      await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of kept.test" })).not.toBeChecked();
+
+      await notice(optionsPage).getByRole("button", { name: "Turn On Clearing" }).click();
+
+      await expect(warning(optionsPage).locator("p")).toHaveText([
+        WARNINGS.kept[0],
+        "Kept sites with Keep history unchecked lose their history too.",
+        WARNINGS.kept[1]
+      ]);
+    });
 
 
     test("a warning shown again before the last one's close event still asks", async ({ optionsPage, serviceWorker }) => {
@@ -904,6 +921,19 @@ test.describe("Clear Leftovers", () => {
     await expect(warning).toBeHidden();
     await expect(optionsPage.locator("#leftovers-status")).toHaveText("");
     expect(await optionsPage.evaluate(() => window.sentMessage)).toBeUndefined();
+  });
+
+
+  test("also warns when a kept site clears its history", async ({ optionsPage, serviceWorker }) => {
+    await serviceWorker.evaluate(() => chrome.storage.local.set({ historyClearedSites: ["kept.test"] }));
+    await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of kept.test" })).not.toBeChecked();
+
+    const warning = await startLeftovers(optionsPage);
+
+    await expect(warning.locator("p").nth(2)).toHaveText(
+      "A kept site with Keep history unchecked leaves no history behind, so its subdomains that you have not visited since the last clear and that have no cookies of their own lose their site data."
+    );
+    await expect(warning.locator("p")).toHaveCount(4);
   });
 
 

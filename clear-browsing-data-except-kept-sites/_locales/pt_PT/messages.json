@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Desmarque \"$LABEL$\" para eliminar o histórico de um site em cada limpeza sem terminar a sessão.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domínios de sites"
   },
@@ -101,7 +109,7 @@
     "message": "Importar e exportar"
   },
   "transferIntro": {
-    "message": "Guarde os sites mantidos num ficheiro de texto ou substitua-os pelos sites de um ficheiro. Um ficheiro pode ter um site por linha ou separá-los com vírgulas."
+    "message": "Guarde os sites mantidos num ficheiro de texto ou substitua-os pelos sites de um ficheiro. Um ficheiro pode ter um site por linha ou separá-los com vírgulas. Um site seguido de clear-history, tal como a exportação o escreve, tem o histórico limpo."
   },
   "export": {
     "message": "Exportar"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Os sites mantidos com \"$LABEL$\" desmarcado também perdem o histórico.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Não escolheu nenhum site para manter. Sempre que o navegador iniciar, todos os dados ($DATA$) serão eliminados e a sessão será terminada em todos os sites.",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "Um site mantido só conserva os seus dados nos endereços que a extensão encontra no histórico, nos cookies e nos separadores abertos. Qualquer outro subdomínio ou porta de um site mantido, como um que não visita há meses ou um servidor local noutra porta, perde os seus dados e a sessão nele pode ser terminada."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Um site mantido com \"$LABEL$\" desmarcado não deixa histórico, pelo que os respetivos subdomínios que não visitou desde a última limpeza e que não têm cookies próprios perdem os dados do site.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "A limpar… Isto pode demorar alguns minutos."

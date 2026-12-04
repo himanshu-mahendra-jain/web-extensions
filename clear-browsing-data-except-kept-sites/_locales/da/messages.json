@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Fjern markeringen i »$LABEL$« for at slette et websites historik ved hver rydning, mens du forbliver logget ind.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Websitedomæner"
   },
@@ -101,7 +109,7 @@
     "message": "Import og eksport"
   },
   "transferIntro": {
-    "message": "Gem dine beholdte websites i en tekstfil, eller erstat dem med websites fra en fil. En fil kan have ét website pr. linje eller adskille dem med kommaer."
+    "message": "Gem dine beholdte websites i en tekstfil, eller erstat dem med websites fra en fil. En fil kan have ét website pr. linje eller adskille dem med kommaer. Et website efterfulgt af clear-history, som eksporten skriver det, får sin historik ryddet."
   },
   "export": {
     "message": "Eksportér"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Beholdte websites uden markering i »$LABEL$« mister også deres historik.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Du har ikke valgt nogen websites at beholde. Hver gang browseren starter, slettes alle data ($DATA$), og du bliver logget ud af alle websites.",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "Et beholdt website beholder kun sine webstedsdata på de adresser, udvidelsen finder i historik, cookies og åbne faner. Alle andre underdomæner eller porte på et beholdt website, f.eks. et, du ikke har besøgt i måneder, eller en lokal server på en anden port, mister deres webstedsdata, og du kan blive logget ud af dem."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Et beholdt website uden markering i »$LABEL$« efterlader ingen historik, så dets underdomæner, som du ikke har besøgt siden sidste rydning, og som ikke har deres egne cookies, mister deres webstedsdata.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Rydder… Det kan tage et par minutter."

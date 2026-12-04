@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Hapus centang \"$LABEL$\" agar histori situs dihapus pada setiap penghapusan sementara Anda tetap login.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domain situs web"
   },
@@ -101,7 +109,7 @@
     "message": "Impor dan Ekspor"
   },
   "transferIntro": {
-    "message": "Simpan situs yang Anda simpan ke file teks, atau ganti dengan situs dari sebuah file. File dapat berisi satu situs per baris atau memisahkannya dengan koma."
+    "message": "Simpan situs yang Anda simpan ke file teks, atau ganti dengan situs dari sebuah file. File dapat berisi satu situs per baris atau memisahkannya dengan koma. Situs yang diikuti clear-history, seperti yang ditulis Ekspor, historinya dihapus."
   },
   "export": {
     "message": "Ekspor"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Situs yang disimpan dengan \"$LABEL$\" tidak dicentang juga kehilangan historinya.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Anda belum memilih situs untuk disimpan. Setiap kali browser dimulai, semua data ($DATA$) akan dihapus, dan Anda akan logout dari setiap situs.",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "Situs yang disimpan hanya mempertahankan data situsnya di alamat yang ditemukan ekstensi di histori, cookie, dan tab yang terbuka. Subdomain atau port lain dari situs yang disimpan, seperti subdomain yang sudah berbulan-bulan tidak Anda kunjungi atau server lokal di port lain, kehilangan data situsnya, dan Anda mungkin logout dari sana."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Situs yang disimpan dengan \"$LABEL$\" tidak dicentang tidak meninggalkan histori, sehingga subdomainnya yang belum Anda kunjungi sejak penghapusan terakhir dan tidak memiliki cookie sendiri kehilangan data situsnya.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Menghapus… Ini dapat memakan waktu beberapa menit."

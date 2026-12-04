@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Alisin ang check sa \"$LABEL$\" para mabura ang history ng isang site sa bawat pagbura habang naka-sign in ka pa rin.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Mga domain ng website"
   },
@@ -101,7 +109,7 @@
     "message": "Import at Export"
   },
   "transferIntro": {
-    "message": "I-save ang iyong mga itinatagong site sa isang text file, o palitan ang mga ito ng mga site mula sa isang file. Puwedeng maglista ang file ng isang site bawat linya o paghiwalayin ang mga ito gamit ang mga kuwit."
+    "message": "I-save ang iyong mga itinatagong site sa isang text file, o palitan ang mga ito ng mga site mula sa isang file. Puwedeng maglista ang file ng isang site bawat linya o paghiwalayin ang mga ito gamit ang mga kuwit. Binubura ang history ng site na sinusundan ng clear-history, gaya ng isinusulat ng Export."
   },
   "export": {
     "message": "I-export"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Nawawala rin ang history ng mga itinatagong site na naka-uncheck ang \"$LABEL$\".",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Wala kang piniling site na itatago. Sa bawat pagbukas ng browser, ide-delete ang lahat ng data ($DATA$), at masa-sign out ka sa bawat site.",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "Itinatago lang ng isang itinatagong site ang site data nito sa mga address na nahahanap ng extension sa history, cookies at mga bukas na tab. Mawawala ang site data ng anumang ibang subdomain o port ng itinatagong site, gaya ng isang ilang buwan mo nang hindi binibisita o isang local server sa ibang port, at maaari kang ma-sign out doon."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Walang naiiwang history ang itinatagong site na naka-uncheck ang \"$LABEL$\", kaya nawawala ang site data ng mga subdomain nito na hindi mo nabisita mula noong huling pagbura at walang sariling cookies.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Binubura… Maaaring tumagal nang ilang minuto."

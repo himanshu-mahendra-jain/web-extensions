@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Panaikinkite „$LABEL$“ žymėjimą, kad svetainės istorija būtų ištrinta per kiekvieną valymą, o jūs liktumėte prisijungę.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Svetainių domenai"
   },
@@ -101,7 +109,7 @@
     "message": "Importavimas ir eksportavimas"
   },
   "transferIntro": {
-    "message": "Išsaugokite paliekamas svetaines teksto faile arba pakeiskite jas failo svetainėmis. Faile gali būti po vieną svetainę eilutėje arba svetainės, atskirtos kableliais."
+    "message": "Išsaugokite paliekamas svetaines teksto faile arba pakeiskite jas failo svetainėmis. Faile gali būti po vieną svetainę eilutėje arba svetainės, atskirtos kableliais. Svetainės, po kurios eina clear-history, kaip rašo eksportas, istorija išvaloma."
   },
   "export": {
     "message": "Eksportuoti"
@@ -432,6 +440,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Paliekamos svetainės su nepažymėtu „$LABEL$“ taip pat netenka istorijos.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Nepasirinkote jokių paliekamų svetainių. Kiekvieną kartą paleidus naršyklę bus ištrinami visi duomenys ($DATA$), o jūs būsite atjungti nuo visų svetainių.",
     "placeholders": {
@@ -475,6 +491,14 @@
   },
   "leftoversSubdomains": {
     "message": "Paliekama svetainė išsaugo savo duomenis tik tais adresais, kuriuos plėtinys aptinka istorijoje, slapukuose ir atidarytuose skirtukuose. Bet kuris kitas paliekamos svetainės subdomenas ar prievadas, pvz., mėnesių mėnesius nelankytas subdomenas ar vietinis serveris kitame prievade, praranda savo duomenis, ir galite būti nuo jo atjungti."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Paliekama svetainė su nepažymėtu „$LABEL$“ nepalieka istorijos, todėl jos subdomenai, kurių nelankėte nuo paskutinio valymo ir kurie neturi savo slapukų, netenka svetainės duomenų.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Valoma… Tai gali užtrukti kelias minutes."

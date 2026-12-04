@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Nyahtanda \"$LABEL$\" untuk memadamkan sejarah tapak pada setiap pengosongan sambil kekal log masuk.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domain tapak web"
   },
@@ -101,7 +109,7 @@
     "message": "Import dan Eksport"
   },
   "transferIntro": {
-    "message": "Simpan tapak yang anda simpan ke fail teks, atau gantikannya dengan tapak dalam fail. Fail boleh menyenaraikan satu tapak setiap baris atau memisahkannya dengan koma."
+    "message": "Simpan tapak yang anda simpan ke fail teks, atau gantikannya dengan tapak dalam fail. Fail boleh menyenaraikan satu tapak setiap baris atau memisahkannya dengan koma. Tapak yang diikuti clear-history, seperti yang ditulis oleh Eksport, dikosongkan sejarahnya."
   },
   "export": {
     "message": "Eksport"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Tapak disimpan dengan \"$LABEL$\" dinyahtanda turut kehilangan sejarahnya.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Anda belum memilih tapak untuk disimpan. Setiap kali penyemak imbas bermula, semua data ($DATA$) akan dipadamkan, dan anda akan dilog keluar daripada setiap tapak.",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "Tapak yang disimpan hanya mengekalkan data tapaknya pada alamat yang ditemui oleh sambungan dalam sejarah, kuki dan tab yang terbuka. Mana-mana subdomain atau port lain bagi tapak yang disimpan, seperti subdomain yang sudah berbulan-bulan tidak anda lawati atau pelayan setempat pada port lain, kehilangan data tapaknya, dan anda mungkin dilog keluar daripadanya."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Tapak disimpan dengan \"$LABEL$\" dinyahtanda tidak meninggalkan sejarah, jadi subdomainnya yang belum anda lawati sejak pengosongan terakhir dan tiada kuki sendiri kehilangan data tapaknya.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Mengosongkan… Ini mungkin mengambil masa beberapa minit."

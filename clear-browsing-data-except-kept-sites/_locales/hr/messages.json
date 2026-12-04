@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Poništite odabir „$LABEL$” da bi se povijest web-mjesta brisala pri svakom brisanju, a vi ostali prijavljeni.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domene web-mjesta"
   },
@@ -101,7 +109,7 @@
     "message": "Uvoz i izvoz"
   },
   "transferIntro": {
-    "message": "Spremite zadržana web-mjesta u tekstnu datoteku ili ih zamijenite web-mjestima iz datoteke. Datoteka može imati jedno web-mjesto po retku ili ih odvajati zarezima."
+    "message": "Spremite zadržana web-mjesta u tekstnu datoteku ili ih zamijenite web-mjestima iz datoteke. Datoteka može imati jedno web-mjesto po retku ili ih odvajati zarezima. Web-mjestu iza kojeg slijedi clear-history, kako ga zapisuje izvoz, briše se povijest."
   },
   "export": {
     "message": "Izvezi"
@@ -432,6 +440,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Zadržana web-mjesta bez odabira „$LABEL$” također gube povijest.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Niste odabrali nijedno web-mjesto za zadržavanje. Pri svakom pokretanju preglednika brisat će se svi podaci ($DATA$) i bit ćete odjavljeni sa svih web-mjesta.",
     "placeholders": {
@@ -475,6 +491,14 @@
   },
   "leftoversSubdomains": {
     "message": "Zadržano web-mjesto zadržava svoje podatke samo na adresama koje proširenje pronađe u povijesti, kolačićima i otvorenim karticama. Svaka druga poddomena ili priključak zadržanog web-mjesta, primjerice poddomena koju mjesecima niste posjetili ili lokalni poslužitelj na drugom priključku, gubi svoje podatke i možete biti odjavljeni s nje."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Zadržano web-mjesto bez odabira „$LABEL$” ne ostavlja povijest pa njegove poddomene koje niste posjetili od zadnjeg brisanja i koje nemaju vlastite kolačiće gube podatke web-mjesta.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Brisanje… Može potrajati nekoliko minuta."

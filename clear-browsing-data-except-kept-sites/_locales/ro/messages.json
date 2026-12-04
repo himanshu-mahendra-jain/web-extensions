@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Debifați „$LABEL$” pentru a șterge istoricul unui site la fiecare ștergere, rămânând conectat.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domenii de site-uri"
   },
@@ -101,7 +109,7 @@
     "message": "Import și export"
   },
   "transferIntro": {
-    "message": "Salvați site-urile păstrate într-un fișier text sau înlocuiți-le cu site-urile dintr-un fișier. Un fișier poate avea câte un site pe rând sau le poate separa prin virgule."
+    "message": "Salvați site-urile păstrate într-un fișier text sau înlocuiți-le cu site-urile dintr-un fișier. Un fișier poate avea câte un site pe rând sau le poate separa prin virgule. Unui site urmat de clear-history, așa cum îl scrie exportul, i se șterge istoricul."
   },
   "export": {
     "message": "Exportați"
@@ -432,6 +440,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Site-urile păstrate cu „$LABEL$” debifat își pierd și istoricul.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Nu ați ales niciun site de păstrat. La fiecare pornire a browserului se vor șterge toate datele ($DATA$) și veți fi deconectat de pe toate site-urile.",
     "placeholders": {
@@ -475,6 +491,14 @@
   },
   "leftoversSubdomains": {
     "message": "Un site păstrat își păstrează datele doar la adresele pe care extensia le găsește în istoric, cookie-uri și filele deschise. Orice alt subdomeniu sau port al unui site păstrat, de exemplu unul pe care nu l-ați vizitat de luni de zile sau un server local pe alt port, își pierde datele și puteți fi deconectat de pe el."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Un site păstrat cu „$LABEL$” debifat nu lasă istoric, așa că subdomeniile sale pe care nu le-ați vizitat de la ultima ștergere și care nu au cookie-uri proprii își pierd datele.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Se șterge… Poate dura câteva minute."

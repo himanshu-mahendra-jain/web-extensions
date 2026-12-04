@@ -779,8 +779,10 @@ accessText.textContent =
 clearingOffText.textContent =
   t("clearingOffText", CLEARED_DATA);
 
-intro.textContent =
-  t("intro", CLEARED_DATA);
+// Firefox for Android has no history to choose about.
+intro.textContent = CAN_CLEAR_HISTORY
+  ? `${t("intro", CLEARED_DATA)} ${t("introHistoryChoice", t("keepHistory"))}`
+  : t("intro", CLEARED_DATA);
 
 emptyState.textContent =
   t("noSites", CLEARED_DATA);
@@ -950,13 +952,16 @@ function confirmDanger({ title, lines, action }) {
 }
 
 
-function confirmTurnOn(hasKeptSites) {
+function confirmTurnOn({ sites, historyCleared }) {
   return confirmDanger({
     title: t("turnOnTitle"),
     lines: [
-      hasKeptSites
+      sites.length > 0
         ? t("turnOnKept", CLEARED_DATA)
         : t("turnOnNone", CLEARED_DATA),
+      ...(CAN_CLEAR_HISTORY && historyCleared.size > 0
+        ? [t("turnOnHistoryCleared", t("keepHistory"))]
+        : []),
       t("cannotRecover", CLEARED_DATA)
     ],
     action: t("turnOnClearing")
@@ -968,7 +973,7 @@ async function setClearOnStartup(isOn) {
   if (
     isOn &&
     !(await confirmTurnOn(
-      (await getSites()).length > 0
+      await getKeptSites()
     ))
   ) {
     renderClearOnStartup(false);
@@ -1150,8 +1155,11 @@ clearButton.addEventListener("click", async () => {
 
 
 leftoversButton.addEventListener("click", async () => {
+  const { sites, historyCleared } =
+    await getKeptSites();
+
   const hasKeptSites =
-    (await getSites()).length > 0;
+    sites.length > 0;
 
   if (
     !(await confirmDanger({
@@ -1162,6 +1170,10 @@ leftoversButton.addEventListener("click", async () => {
           : t("clearEverythingText", CLEARED_DATA),
         ...(hasKeptSites
           ? [t("leftoversSubdomains")]
+          : []),
+        // Without their history, fewer of these sites' addresses are found.
+        ...(historyCleared.size > 0
+          ? [t("leftoversHistoryCleared", t("keepHistory"))]
           : []),
         t("cannotRecover", CLEARED_DATA)
       ],

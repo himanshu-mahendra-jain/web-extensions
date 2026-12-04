@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Avmarkera ”$LABEL$” för att radera en webbplats historik vid varje rensning medan du förblir inloggad.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Webbplatsdomäner"
   },
@@ -101,7 +109,7 @@
     "message": "Import och export"
   },
   "transferIntro": {
-    "message": "Spara dina behållna webbplatser i en textfil, eller ersätt dem med webbplatserna i en fil. En fil kan ha en webbplats per rad eller separera dem med kommatecken."
+    "message": "Spara dina behållna webbplatser i en textfil, eller ersätt dem med webbplatserna i en fil. En fil kan ha en webbplats per rad eller separera dem med kommatecken. En webbplats följd av clear-history, så som exporten skriver det, får sin historik rensad."
   },
   "export": {
     "message": "Exportera"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Behållna webbplatser där ”$LABEL$” är avmarkerat förlorar också sin historik.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Du har inte valt några webbplatser att behålla. Varje gång webbläsaren startar raderas alla data ($DATA$) och du loggas ut från alla webbplatser.",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "En behållen webbplats behåller bara sin webbplatsdata på de adresser som tillägget hittar i historik, cookies och öppna flikar. Alla andra underdomäner eller portar på en behållen webbplats, till exempel en du inte har besökt på flera månader eller en lokal server på en annan port, förlorar sin webbplatsdata, och du kan bli utloggad därifrån."
+  },
+  "leftoversHistoryCleared": {
+    "message": "En behållen webbplats där ”$LABEL$” är avmarkerat lämnar ingen historik, så dess underdomäner som du inte har besökt sedan förra rensningen och som saknar egna cookies förlorar sin webbplatsdata.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Rensar… Det kan ta några minuter."

@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Noņemiet atzīmi no „$LABEL$”, lai vietnes vēsture tiktu dzēsta katrā notīrīšanā, kamēr paliekat pierakstījies.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Vietņu domēni"
   },
@@ -101,7 +109,7 @@
     "message": "Importēšana un eksportēšana"
   },
   "transferIntro": {
-    "message": "Saglabājiet paturētās vietnes teksta failā vai aizstājiet tās ar faila vietnēm. Failā var būt viena vietne katrā rindā vai vietnes, kas atdalītas ar komatiem."
+    "message": "Saglabājiet paturētās vietnes teksta failā vai aizstājiet tās ar faila vietnēm. Failā var būt viena vietne katrā rindā vai vietnes, kas atdalītas ar komatiem. Vietnei, kurai seko clear-history, kā to raksta eksports, vēsture tiek notīrīta."
   },
   "export": {
     "message": "Eksportēt"
@@ -432,6 +440,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Paturētās vietnes bez atzīmes pie „$LABEL$” zaudē arī savu vēsturi.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Neesat izvēlējies nevienu paturamo vietni. Katrā pārlūka palaišanā tiks dzēsti visi dati ($DATA$), un jūs tiksit izrakstīts no visām vietnēm.",
     "placeholders": {
@@ -475,6 +491,14 @@
   },
   "leftoversSubdomains": {
     "message": "Paturēta vietne patur savus datus tikai tajās adresēs, kuras paplašinājums atrod vēsturē, sīkfailos un atvērtajās cilnēs. Jebkurš cits paturētas vietnes apakšdomēns vai ports, piemēram, apakšdomēns, kuru neesat apmeklējis mēnešiem ilgi, vai lokāls serveris citā portā, zaudē savus datus, un jūs varat tikt no tā izrakstīts."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Paturēta vietne bez atzīmes pie „$LABEL$” neatstāj vēsturi, tāpēc tās apakšdomēni, kurus neesat apmeklējis kopš pēdējās notīrīšanas un kuriem nav savu sīkfailu, zaudē vietnes datus.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Notīra… Tas var ilgt dažas minūtes."

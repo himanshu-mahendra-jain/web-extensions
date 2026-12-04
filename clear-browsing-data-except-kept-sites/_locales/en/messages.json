@@ -64,6 +64,13 @@
       "data": { "content": "$1", "example": "history, cookies and site data" }
     }
   },
+  "introHistoryChoice": {
+    "message": "Uncheck $LABEL$ to delete a site's history at each clear while you stay signed in to it.",
+    "description": "Follows the introduction under the Kept Sites heading where history can be cleared. $LABEL$ is the label of each site's checkbox.",
+    "placeholders": {
+      "label": { "content": "$1", "example": "Keep history" }
+    }
+  },
   "siteInputLabel": {
     "message": "Website domains",
     "description": "Label of the field where sites to keep are entered, read by screen readers."
@@ -120,8 +127,8 @@
     "description": "Heading of the section for saving the kept sites to a file and loading them from one."
   },
   "transferIntro": {
-    "message": "Save your kept sites to a text file, or replace them with the sites in one. A file can list one site per line or separate them with commas.",
-    "description": "Introduction of the Import and Export section."
+    "message": "Save your kept sites to a text file, or replace them with the sites in one. A file can list one site per line or separate them with commas. A site followed by clear-history, as Export writes it, has its history cleared.",
+    "description": "Introduction of the Import and Export section. clear-history is written as is in every language: it is what files contain."
   },
   "export": {
     "message": "Export",
@@ -384,6 +391,13 @@
       "data": { "content": "$1", "example": "history, cookies and site data" }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Kept sites with $LABEL$ unchecked lose their history too.",
+    "description": "Line of the dialog that confirms turning on clearing, when some kept site has its history cleared. $LABEL$ is the label of each site's checkbox.",
+    "placeholders": {
+      "label": { "content": "$1", "example": "Keep history" }
+    }
+  },
   "turnOnNone": {
     "message": "You have not selected any sites to keep. Each time the browser starts, all $DATA$ will be deleted, and you will be signed out of every site.",
     "description": "Text of the dialog that confirms turning on clearing, when no site is kept.",
@@ -427,6 +441,13 @@
   "leftoversSubdomains": {
     "message": "A kept site keeps its site data only at the addresses the extension finds in history, cookies and open tabs. Any other subdomain or port of a kept site, such as one you have not visited for months or a local server on another port, loses its site data, and you may be signed out of it.",
     "description": "Second paragraph of the dialog that confirms Clear Leftovers."
+  },
+  "leftoversHistoryCleared": {
+    "message": "A kept site with $LABEL$ unchecked leaves no history behind, so its subdomains that you have not visited since the last clear and that have no cookies of their own lose their site data.",
+    "description": "Line of the dialog that confirms Clear Leftovers, when some kept site has its history cleared. $LABEL$ is the label of each site's checkbox.",
+    "placeholders": {
+      "label": { "content": "$1", "example": "Keep history" }
+    }
   },
   "clearing": {
     "message": "Clearing… This can take a few minutes.",

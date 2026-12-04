@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Vink \"$LABEL$\" uit om de geschiedenis van een site bij elke wisbeurt te verwijderen terwijl je ingelogd blijft.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Websitedomeinen"
   },
@@ -101,7 +109,7 @@
     "message": "Importeren en exporteren"
   },
   "transferIntro": {
-    "message": "Sla je bewaarde sites op in een tekstbestand of vervang ze door de sites uit een bestand. Een bestand kan één site per regel bevatten of de sites scheiden met komma's."
+    "message": "Sla je bewaarde sites op in een tekstbestand of vervang ze door de sites uit een bestand. Een bestand kan één site per regel bevatten of de sites scheiden met komma's. Bij een site gevolgd door clear-history, zoals de export het schrijft, wordt de geschiedenis gewist."
   },
   "export": {
     "message": "Exporteren"
@@ -386,6 +394,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Bewaarde sites waarbij \"$LABEL$\" is uitgevinkt, verliezen ook hun geschiedenis.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Je hebt geen sites gekozen om te bewaren. Bij elke start van de browser worden alle gegevens ($DATA$) verwijderd en word je op alle sites uitgelogd.",
     "placeholders": {
@@ -429,6 +445,14 @@
   },
   "leftoversSubdomains": {
     "message": "Een bewaarde site behoudt haar sitegegevens alleen op de adressen die de extensie vindt in de geschiedenis, cookies en geopende tabbladen. Elk ander subdomein of elke andere poort van een bewaarde site, zoals een subdomein dat je al maanden niet hebt bezocht of een lokale server op een andere poort, verliest zijn sitegegevens en je kunt daar worden uitgelogd."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Een bewaarde site waarbij \"$LABEL$\" is uitgevinkt, laat geen geschiedenis achter. De subdomeinen ervan die je sinds de vorige wisbeurt niet hebt bezocht en die geen eigen cookies hebben, verliezen daardoor hun sitegegevens.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Bezig met wissen… Dit kan een paar minuten duren."
