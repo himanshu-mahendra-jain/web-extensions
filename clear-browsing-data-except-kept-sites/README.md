@@ -17,6 +17,7 @@ Google Chrome, Microsoft Edge, and Mozilla Firefox, each on Windows, macOS, Linu
 ## Features
 
 * Keep a list of sites whose history and cookies are never cleared, and import or export it as a text file
+* Choose for each kept site whether its history is kept too; its cookies and site data are kept either way
 * Clear history and cookies for all other sites when the browser starts, once you turn it on
 * Clear on demand with **Clear Now**, and in Chrome and Edge, clear the leftover site data of sites no longer found with **Clear Leftovers**
 * Keep subdomains of a kept site automatically
@@ -32,7 +33,7 @@ Google Chrome, Microsoft Edge, and Mozilla Firefox, each on Windows, macOS, Linu
 
 ### Kept Sites
 
-Open the settings page and add a domain such as `example.com`, or several separated by commas. A full URL such as `https://mail.example.com/inbox` is reduced to its domain, and a leading `www.` is dropped. `localhost` and IPv4 addresses such as `192.168.1.1` are also accepted, so local development servers and router admin pages can stay signed in. **Export** saves the list as `kept-sites.txt`, one domain per line. **Import** replaces the list with the sites in a text file, one per line or separated by commas; when that drops sites that are kept now, it warns first. Files over 1 MB are refused.
+Open the settings page and add a domain such as `example.com`, or several separated by commas. A full URL such as `https://mail.example.com/inbox` is reduced to its domain, and a leading `www.` is dropped. `localhost` and IPv4 addresses such as `192.168.1.1` are also accepted, so local development servers and router admin pages can stay signed in. **Export** saves the list as `kept-sites.txt`, one domain per line, with ` clear-history` after each site whose history is cleared. **Import** replaces the list and those choices with the sites in a text file, one per line or separated by commas; a file without `clear-history` keeps every site's history. When an import drops sites that are kept now, it warns first. Files over 1 MB are refused.
 
 The settings page opens automatically after installation, so the keep list can be filled in before clearing is turned on. Later, open it by clicking the extension icon in the toolbar, or in Firefox for Android by tapping the extension in the browser's Extensions menu. Chrome and Edge keep a new extension's icon in their Extensions menu; pin it there to keep it on the toolbar. Firefox puts the icon on the toolbar when the extension is first installed. The page is also available from the browser's extension settings: in Chrome and Edge, right-click the extension icon and select **Options**; in Firefox, open `about:addons`, select **Extensions**, open the three-dot menu next to **Clear Browsing Data Except Kept Sites**, and select **Preferences**.
 
@@ -52,6 +53,8 @@ Clearing is off after installation, so the extension removes nothing until you a
 | `mail.example.com` | `mail.example.com` and its subdomains | `mail.example.com`, its subdomains, and the parent domain `example.com` |
 
 Cookies set on a parent domain, such as `example.com`, are sent to the kept subdomain and often hold its sign-in, so they are kept too. History for other subdomains of the parent, such as `www.example.com`, is still cleared. A partitioned cookie, which an embedded site such as a YouTube video sets under the site that embeds it, is kept only when both its own domain and that site are kept; the site it is partitioned under counts as found for [Site Data](#site-data). History entries that do not belong to a website, such as `file://` pages, are cleared.
+
+Each kept site has a **Keep history** checkbox, checked when it is added, and checked for every site kept before the checkbox existed. Unchecked, the site's history is cleared like any other, while its cookies and site data are kept and it stays signed in. The kept site closest to a page decides: with `example.com` kept and `mail.example.com` kept with history unchecked, `mail.example.com` and its subdomains lose their history, while `www.example.com` keeps it. The settings page lists such a subdomain under its site, with a note when their choices differ. Firefox for Android clears no history, so it shows no checkbox. In Chrome and Edge, **Clear Leftovers** spares only the kept origins it finds, and a site that loses its history is found less, so its unvisited subdomains without cookies of their own lose their site data; its warning says so.
 
 ### Site Data
 
@@ -82,20 +85,10 @@ clear-browsing-data-except-kept-sites/
 │   ├── firefox/     firefox.txt and the Firefox screenshots
 │   └── store-descriptions/<language>/  the listings translated
 ├── tests/
-│   ├── android/
-│   │   ├── clearing.spec.js
-│   │   ├── visual.spec.js
-│   │   └── visual.spec.js-snapshots/
-│   ├── accessibility.spec.js
-│   ├── background.spec.js
-│   ├── cleaner.spec.js
-│   ├── clearing.spec.js
+│   ├── android/     clearing.spec.js and visual.spec.js, in Firefox for Android, and visual.spec.js-snapshots/
+│   ├── firefox/     clearing.spec.js, in desktop Firefox
+│   ├── *.spec.js    accessibility, background, cleaner, clearing, locales, manifest, options, site-utils, visual
 │   ├── fake-chrome.js
-│   ├── locales.spec.js
-│   ├── manifest.spec.js
-│   ├── options.spec.js
-│   ├── site-utils.spec.js
-│   ├── visual.spec.js
 │   └── visual.spec.js-snapshots/
 ├── manifest.json
 ├── manifest-firefox.json
@@ -106,9 +99,9 @@ clear-browsing-data-except-kept-sites/
 * `manifest-firefox.json`: the Firefox-specific configuration. It adds the `contextualIdentities` permission so container cookies can be cleared.
 * `src/background.js`: runs a clear on browser startup when turned on, handles **Clear Now** and **Clear Leftovers** requests from the settings page, and opens the settings page on installation and toolbar clicks. Clears are queued, so two never run at the same time.
 * `src/cleaner.js`: removes unkept history entries, cookies, and site data, and records the result. History is read with `history.search()` one page at a time, newest first. Unkept entries are deleted, which lets the next search reach older entries. When a page holds only kept entries, its time range is split in half, so kept entries cannot hide older ones. Cookies are read from the default cookie store, every store with an open tab, and every Firefox container, including partitioned cookies. The sites seen along the way decide which site data `browsingData` clears.
-* `src/site-utils.js`: normalizes and validates kept-site entries and decides whether a history URL or cookie domain belongs to a kept site.
+* `src/site-utils.js`: normalizes and validates kept-site entries, reads exported files, and decides whether a history URL or cookie domain belongs to a kept site and whether the closest kept site keeps its history.
 * `src/i18n.js`: the text in the browser's language, from `_locales/`. Counts take each language's plural forms, lists and dates follow the language, and `localizePage()` fills the settings page's `data-i18n` elements and sets its `lang` and `dir`.
-* `options/`: the settings page for the keep list, the startup setting and its notice while it is off, **Clear Now**, **Clear Leftovers**, the last clear result, and the site access warning. It uses local browser extension APIs only and does not load external assets.
+* `options/`: the settings page for the keep list and each site's **Keep history** checkbox, the startup setting and its notice while it is off, **Clear Now**, **Clear Leftovers**, the last clear result, and the site access warning. It uses local browser extension APIs only and does not load external assets.
 * `store-assets/`: browser-store listing text and images, not packaged, with [translated listings](../README.md#store-listings) in `store-descriptions/`.
 * `tests/`: Playwright tests. The `*-snapshots/` folders hold baseline screenshots of the settings page in Chromium, Firefox, and Firefox for Android; see [Screenshots](../README.md#screenshots) in the monorepo README.
 
@@ -116,8 +109,8 @@ clear-browsing-data-except-kept-sites/
 
 * `browsingData`: clears local storage, IndexedDB, service workers, and cache of sites that are not kept.
 * `cookies`: reads and removes cookies of sites that are not kept.
-* `history`: reads and removes history entries of sites that are not kept.
-* `storage`: stores the keep list, the startup setting, and the last clear result locally in the browser.
+* `history`: reads and removes history entries of sites that are not kept, or kept with **Keep history** unchecked.
+* `storage`: stores the keep list, the kept sites whose history is cleared, the startup setting, and the last clear result locally in the browser.
 * `host_permissions` for `http://*/*` and `https://*/*`: lets the cookies API see and remove cookies for every site. Without it, cookies are skipped.
 * `contextualIdentities` (Firefox only): lists Firefox containers so their cookies are cleared too.
 
@@ -150,7 +143,7 @@ This writes Chrome, Edge, and Firefox ZIP files to `dist/`. For requirements and
 * Clearing runs at browser startup, not when the browser closes, because browsers do not let extensions run on close.
 * Tabs restored at startup can set new cookies while or after the clear runs. Those cookies remain until the next startup or **Clear Now**.
 * Other site data, such as session storage, site permissions, and the Chrome file system API's files, is not cleared. Firefox cannot clear Cache Storage, the offline files that service workers save, by site, so it is not cleared there; use **Manage Data** in Firefox's privacy settings for it.
-* If browser sync includes history, removed history entries may also be removed on your other devices.
+* If browser sync includes history, removed history entries, including those of kept sites with **Keep history** unchecked, may also be removed on your other devices.
 * Private and incognito windows are cleared only when the extension is allowed to run in them. The browser discards their data when they close anyway.
 * IPv6 addresses cannot be added to the keep list.
 * Firefox for Android does not let extensions clear history, so only cookies and site data are cleared there, and site data only for sites found through cookies and open tabs. The settings page says so after each clear.

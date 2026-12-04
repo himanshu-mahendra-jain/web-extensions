@@ -9,6 +9,7 @@ Voeg in de instellingen de sites toe waarop je ingelogd wilt blijven en die je w
 BELANGRIJKSTE FUNCTIES
 
 • Een lijst met sites waarvan de geschiedenis en cookies nooit worden gewist, te importeren of exporteren als tekstbestand
+• Kies per bewaarde site of ook de geschiedenis bewaard wordt; je blijft in beide gevallen ingelogd
 • Wist de geschiedenis en cookies van alle andere sites bij het starten van de browser, zodra je het aanzet
 • Wis op elk moment met 'Nu wissen' in de instellingen
 • Bewaart subdomeinen van een bewaarde site automatisch
@@ -33,6 +34,8 @@ Scheid ze met komma's om er meerdere tegelijk toe te voegen.
 Een adres zoals mail.example.com/inbox wordt ingekort tot het domein, en een www. aan het begin valt weg. localhost en IPv4-adressen zoals 192.168.1.1 worden ook geaccepteerd.
 
 Als je example.com bewaart, worden de geschiedenis en cookies van example.com en al zijn subdomeinen bewaard. Als je mail.example.com bewaart, worden ook de cookies van example.com bewaard, omdat die vaak de aanmelding van het subdomein bevatten.
+
+Vink 'Geschiedenis bewaren' naast een bewaarde site uit om de geschiedenis ervan bij elke wisbeurt te verwijderen terwijl je ingelogd blijft. Als een bewaard subdomein zoals mail.example.com anders is ingesteld dan example.com, beslist het dichtstbijzijnde. De export schrijft clear-history achter elke site waarvan de geschiedenis wordt gewist.
 
 DE INSTELLINGEN OPENEN
 

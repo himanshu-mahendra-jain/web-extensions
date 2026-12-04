@@ -9,6 +9,7 @@ Tips: Sematkan ekstensi di menu Ekstensi Chrome (ikon potongan puzzle) agar ikon
 FITUR UTAMA
 
 • Daftar situs yang histori dan cookie-nya tidak pernah dihapus, dengan impor dan ekspor sebagai file teks
+• Pilih untuk setiap situs yang disimpan apakah historinya juga disimpan; Anda tetap login dalam kedua kasus
 • Menghapus histori dan cookie semua situs lain saat browser dimulai, setelah Anda mengaktifkannya
 • Hapus kapan saja dengan "Hapus Sekarang", dan hapus sisa data dari situs yang tidak lagi ditemukan dengan "Hapus Sisa"
 • Otomatis menyimpan subdomain dari situs yang disimpan
@@ -33,6 +34,8 @@ Untuk menambahkan beberapa sekaligus, pisahkan dengan koma.
 Alamat seperti mail.example.com/inbox dipersingkat menjadi domainnya, dan www. di awal dihilangkan. localhost dan alamat IPv4 seperti 192.168.1.1 juga diterima.
 
 Menyimpan example.com akan menyimpan histori, cookie, dan data situs example.com beserta semua subdomainnya. Menyimpan mail.example.com juga menyimpan cookie example.com, karena cookie itu sering berisi login subdomain.
+
+Hapus centang "Simpan histori" di samping situs yang disimpan agar historinya dihapus pada setiap penghapusan sementara Anda tetap login. Jika subdomain yang disimpan seperti mail.example.com memiliki pilihan berbeda dari example.com, yang lebih dekat yang menentukan. Ekspor menulis clear-history setelah setiap situs yang historinya dihapus.
 
 MEMBUKA SETELAN
 

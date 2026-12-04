@@ -9,6 +9,7 @@ Consejo: fija la extensión en el menú de Extensiones de Chrome (el icono de pi
 FUNCIONES PRINCIPALES
 
 • Una lista de sitios cuyo historial y cookies nunca se borran, que puedes importar o exportar como archivo de texto
+• Elige para cada sitio conservado si también se conserva su historial; mantienes la sesión iniciada en ambos casos
 • Borra el historial y las cookies de todos los demás sitios al iniciar el navegador, una vez que lo activas
 • Borra cuando quieras con "Borrar ahora", y borra los datos restantes de los sitios que ya no se encuentran con "Borrar restos"
 • Conserva automáticamente los subdominios de un sitio conservado
@@ -33,6 +34,8 @@ Para agregar varios a la vez, sepáralos con comas.
 Una dirección como mail.example.com/inbox se reduce a su dominio, y se quita el www. inicial. También se aceptan localhost y direcciones IPv4 como 192.168.1.1.
 
 Conservar example.com conserva el historial, las cookies y los datos de sitio de example.com y de todos sus subdominios. Conservar mail.example.com también conserva las cookies de example.com, porque a menudo contienen el inicio de sesión del subdominio.
+
+Desmarca "Conservar historial" junto a un sitio conservado para eliminar su historial en cada borrado sin cerrar la sesión. Cuando un subdominio conservado como mail.example.com elige distinto que example.com, decide el más cercano. La exportación escribe clear-history después de cada sitio cuyo historial se borra.
 
 ABRIR LA CONFIGURACIÓN
 

@@ -9,6 +9,7 @@ Trong phần cài đặt, hãy thêm các trang web bạn muốn luôn đăng nh
 TÍNH NĂNG CHÍNH
 
 • Danh sách các trang web có lịch sử và cookie không bao giờ bị xóa, có thể nhập và xuất dưới dạng tệp văn bản
+• Chọn cho từng trang web được giữ lại xem có giữ lại cả lịch sử hay không; bạn vẫn đăng nhập trong cả hai trường hợp
 • Xóa lịch sử và cookie của tất cả các trang web khác khi trình duyệt khởi động, sau khi bạn bật tính năng này
 • Xóa bất cứ lúc nào bằng "Xóa ngay" trong phần cài đặt
 • Tự động giữ các tên miền phụ của trang web được giữ
@@ -33,6 +34,8 @@ example.com
 Một địa chỉ như mail.example.com/inbox được rút gọn thành tên miền của nó, và www. ở đầu sẽ bị bỏ. localhost và địa chỉ IPv4 như 192.168.1.1 cũng được chấp nhận.
 
 Giữ example.com sẽ giữ lịch sử và cookie của example.com và tất cả tên miền phụ của nó. Giữ mail.example.com cũng giữ cookie của example.com, vì chúng thường chứa thông tin đăng nhập của tên miền phụ.
+
+Bỏ chọn "Giữ lại lịch sử" bên cạnh một trang web được giữ lại để xóa lịch sử của trang trong mỗi lần xóa mà vẫn giữ trạng thái đăng nhập. Khi một miền con được giữ lại như mail.example.com có lựa chọn khác với example.com, miền gần hơn sẽ quyết định. Tính năng xuất ghi clear-history sau mỗi trang web bị xóa lịch sử.
 
 MỞ PHẦN CÀI ĐẶT
 

@@ -9,6 +9,7 @@ Tip: I-pin ang extension sa menu ng Extensions ng Chrome (icon ng puzzle piece) 
 MGA PANGUNAHING FEATURE
 
 • Listahan ng mga site na hindi kailanman binubura ang history at mga cookie, na may import at export bilang text file
+• Piliin para sa bawat itinatagong site kung itatago rin ang history nito; mananatili kang naka-sign in alinman ang piliin mo
 • Binubura ang history at mga cookie ng lahat ng iba pang site kapag nagbukas ang browser, pagkatapos mo itong i-on
 • Magbura anumang oras gamit ang "Burahin Ngayon", at burahin ang natirang data ng mga site na hindi na matagpuan gamit ang "Burahin ang Natira"
 • Awtomatikong pinapanatili ang mga subdomain ng pinapanatiling site
@@ -33,6 +34,8 @@ Ang "I-export" ay nagse-save ng listahan bilang text file, isang domain bawat li
 Ang address na tulad ng mail.example.com/inbox ay pinaiikli sa domain nito, at inaalis ang www. sa simula. Tinatanggap din ang localhost at mga IPv4 address na tulad ng 192.168.1.1.
 
 Ang pagpapanatili sa example.com ay nagpapanatili ng history, mga cookie, at data ng site ng example.com at ng lahat ng subdomain nito. Ang pagpapanatili sa mail.example.com ay nagpapanatili rin ng mga cookie ng example.com, dahil madalas na naroon ang sign-in ng subdomain.
+
+Alisin ang check sa "Itago ang history" sa tabi ng isang itinatagong site para mabura ang history nito sa bawat pagbura habang naka-sign in ka pa rin. Kapag iba ang pinili ng isang itinatagong subdomain gaya ng mail.example.com kaysa sa example.com, ang mas malapit ang nasusunod. Isinusulat ng Export ang clear-history pagkatapos ng bawat site na binubura ang history.
 
 PAGBUKAS NG MGA SETTING
 

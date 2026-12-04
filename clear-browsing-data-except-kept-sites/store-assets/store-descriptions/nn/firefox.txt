@@ -9,6 +9,7 @@ I innstillingane legg du til nettstadene der du vil halde fram å vere innlogga 
 VIKTIGASTE FUNKSJONAR
 
 • Ei liste over nettstader der historikk og informasjonskapslar aldri vert sletta, med import og eksport som tekstfil
+• Vel for kvar nettstad du held på om loggen òg skal haldast på; du held fram med å vere pålogga uansett
 • Slettar historikk og informasjonskapslar for alle andre nettstader når nettlesaren startar, etter at du har slått det på
 • Slett når som helst med «Slett no» i innstillingane
 • Held automatisk på underdomena til ein nettstad du held på
@@ -33,6 +34,8 @@ Skil dei med komma for å leggje til fleire samstundes.
 Ei adresse som mail.example.com/inbox vert korta ned til domenet, og ein innleiande www. vert fjerna. localhost og IPv4-adresser som 192.168.1.1 vert òg godtekne.
 
 Å halde på example.com held på historikk og informasjonskapslar for example.com og alle underdomena. Å halde på mail.example.com held òg på informasjonskapslane for example.com, fordi dei ofte inneheld innlogginga til underdomenet.
+
+Fjern avmerkinga for «Behald loggen» ved ein nettstad du held på for å slette loggen ved kvar sletting medan du held fram med å vere pålogga. Når eit underdomene du held på, som mail.example.com, har eit anna val enn example.com, er det det næraste som avgjer. Eksporten skriv clear-history etter kvar nettstad som får loggen sletta.
 
 OPNE INNSTILLINGANE
 

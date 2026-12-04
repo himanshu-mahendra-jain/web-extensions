@@ -9,6 +9,7 @@ Aggiungi nelle impostazioni i siti in cui vuoi restare connesso e che vuoi ricor
 FUNZIONI PRINCIPALI
 
 • Un elenco di siti la cui cronologia e i cui cookie non vengono mai cancellati, da importare o esportare come file di testo
+• Scegli per ogni sito conservato se conservarne anche la cronologia; resti connesso in entrambi i casi
 • Cancella cronologia e cookie di tutti gli altri siti all'avvio del browser, una volta attivata
 • Cancella quando vuoi con "Cancella ora" nelle impostazioni
 • Conserva automaticamente i sottodomini di un sito conservato
@@ -33,6 +34,8 @@ Per aggiungerne più di uno alla volta, separali con virgole.
 Un indirizzo come mail.example.com/inbox viene ridotto al suo dominio, e un www. iniziale viene rimosso. Sono accettati anche localhost e indirizzi IPv4 come 192.168.1.1.
 
 Conservare example.com conserva cronologia e cookie di example.com e di tutti i suoi sottodomini. Conservare mail.example.com conserva anche i cookie di example.com, perché spesso contengono l'accesso del sottodominio.
+
+Deseleziona "Conserva cronologia" accanto a un sito conservato per eliminarne la cronologia a ogni cancellazione restando connesso. Quando un sottodominio conservato come mail.example.com fa una scelta diversa da example.com, decide quello più vicino. L'esportazione scrive clear-history dopo ogni sito di cui viene cancellata la cronologia.
 
 APRIRE LE IMPOSTAZIONI
 

@@ -9,6 +9,7 @@ U postavkama dodajte web-mjesta na kojima želite ostati prijavljeni i koja žel
 GLAVNE ZNAČAJKE
 
 • Popis web-mjesta čija se povijest i kolačići nikad ne brišu, s uvozom i izvozom u tekstnu datoteku
+• Odaberite za svako zadržano web-mjesto zadržava li se i njegova povijest; ostajete prijavljeni u oba slučaja
 • Brisanje povijesti i kolačića svih ostalih web-mjesta pri pokretanju preglednika, nakon što ga uključite
 • Brisanje bilo kada gumbom „Izbriši sada” u postavkama
 • Automatsko zadržavanje poddomena zadržanog web-mjesta
@@ -33,6 +34,8 @@ Da biste dodali više odjednom, odvojite ih zarezima.
 Adresa poput mail.example.com/inbox skraćuje se na domenu, a početni www. se izostavlja. Prihvaćaju se i localhost te IPv4 adrese poput 192.168.1.1.
 
 Zadržavanje example.com zadržava povijest i kolačiće example.com i svih njegovih poddomena. Zadržavanje mail.example.com zadržava i kolačiće example.com jer oni često sadrže prijavu poddomene.
+
+Poništite odabir „Zadrži povijest” pokraj zadržanog web-mjesta da bi se njegova povijest brisala pri svakom brisanju, a vi ostali prijavljeni. Kad zadržana poddomena poput mail.example.com ima drukčiji odabir od example.com, odlučuje bliža. Izvoz zapisuje clear-history iza svakog web-mjesta čija se povijest briše.
 
 OTVARANJE POSTAVKI
 

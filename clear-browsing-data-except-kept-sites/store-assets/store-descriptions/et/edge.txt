@@ -9,6 +9,7 @@ Soovitus: lülitage Edge'i laienduste menüüs sisse «Kuva tööriistaribal» C
 PEAMISED FUNKTSIOONID
 
 • Saitide loend, mille ajalugu ja küpsiseid ei kustutata kunagi, koos tekstifailina importimise ja eksportimisega
+• Vali iga allesjäetud saidi puhul, kas ka selle ajalugu jäetakse alles; sisselogituks jääd mõlemal juhul
 • Kõigi teiste saitide ajaloo ja küpsiste kustutamine brauseri käivitumisel, kui olete selle sisse lülitanud
 • Kustutamine igal ajal nupuga „Kustuta kohe” ja enam mitte leitavate saitide järelejäänud andmete kustutamine nupuga „Kustuta jäägid”
 • Alles hoitud saidi alamdomeenid hoitakse automaatselt alles
@@ -33,6 +34,8 @@ Mitme korraga lisamiseks eraldage need komadega.
 Aadress nagu mail.example.com/inbox lühendatakse domeeniks ja alguses olev www. jäetakse ära. Aktsepteeritakse ka localhost ja IPv4-aadresse nagu 192.168.1.1.
 
 example.com alles hoidmine hoiab alles example.com ja kõigi selle alamdomeenide ajaloo, küpsised ja saidiandmed. mail.example.com alles hoidmine hoiab alles ka example.com küpsised, sest need sisaldavad sageli alamdomeeni sisselogimist.
+
+Eemalda allesjäetud saidi kõrval märge valikult „Jäta ajalugu alles“, et selle ajalugu kustutataks igal kustutamisel, kuid jääksid sisselogituks. Kui allesjäetud alamdomeen, näiteks mail.example.com, on valinud teisiti kui example.com, otsustab lähem. Eksport kirjutab clear-history iga saidi järele, mille ajalugu kustutatakse.
 
 SEADETE AVAMINE
 

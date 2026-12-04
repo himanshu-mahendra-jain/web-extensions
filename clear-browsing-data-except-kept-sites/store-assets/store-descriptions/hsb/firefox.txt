@@ -9,6 +9,7 @@ Přidajće w nastajenjach sydła, na kotrychž chceće přizjewjeny wostać a ko
 HŁOWNE FUNKCIJE
 
 • Lisćina sydłow, kotrychž historija a placki so ženje njezhašeja, z importom a eksportom jako tekstowa dataja
+• Wubjerće za kóžde wobchowane sydło, hač so tež jeho historija wobchowa; přizjewjeni wostanjeće w kóždym padźe
 • Zhaša historiju a placki wšěch druhich sydłow při startowanju wobhladowaka, po tym zo sće to zmóžnił
 • Zhašenje kóždy čas z „Nětko zhašeć“ w nastajenjach
 • Wobchowuje awtomatisce poddomeny wobchowaneho sydła
@@ -33,6 +34,8 @@ Zo byšće wjacore naraz přidał, dźělće je z komami.
 Adresa kaž mail.example.com/inbox so na swoju domenu skrótši, a spočatny www. so wotstroni. localhost a adresy IPv4 kaž 192.168.1.1 so tež akceptuja.
 
 Wobchowanje example.com historiju a placki example.com a wšěch jeho poddomenow wobchowuje. Wobchowanje mail.example.com tež placki example.com wobchowuje, dokelž často přizjewjenje poddomeny wobsahuja.
+
+Wotstrońće markěrowanje „Historiju wobchować“ pódla wobchowaneho sydła, zo by so jeho historija při kóždym zhašenju zhašała, mjeztym zo přizjewjeni wostanjeće. Hdyž wobchowana poddomena kaž mail.example.com ma hinašu wólbu hač example.com, rozsudźi bliša. Eksport pisa clear-history za kóžde sydło, kotrehož historija so zhaša.
 
 NASTAJENJA WOČINIĆ
 

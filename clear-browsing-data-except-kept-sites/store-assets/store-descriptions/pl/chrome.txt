@@ -9,6 +9,7 @@ Wskazówka: przypnij rozszerzenie w menu Rozszerzenia Chrome (ikona puzzla), aby
 GŁÓWNE FUNKCJE
 
 • Lista witryn, których historia i pliki cookie nigdy nie są czyszczone, z importem i eksportem do pliku tekstowego
+• Wybierz dla każdej zachowanej witryny, czy zachować także jej historię; w obu przypadkach pozostajesz zalogowany
 • Czyszczenie historii i plików cookie wszystkich pozostałych witryn przy starcie przeglądarki, po jego włączeniu
 • Czyszczenie w dowolnej chwili przyciskiem „Wyczyść teraz” i czyszczenie pozostałych danych witryn, których już nie widać, przyciskiem „Wyczyść pozostałości”
 • Automatyczne zachowywanie subdomen zachowanej witryny
@@ -33,6 +34,8 @@ Aby dodać kilka naraz, oddziel je przecinkami.
 Adres taki jak mail.example.com/inbox jest skracany do domeny, a początkowe www. jest pomijane. Akceptowane są też localhost i adresy IPv4, takie jak 192.168.1.1.
 
 Zachowanie example.com zachowuje historię, pliki cookie i dane witryny example.com oraz wszystkich jej subdomen. Zachowanie mail.example.com zachowuje też pliki cookie example.com, bo często przechowują one logowanie subdomeny.
+
+Odznacz „Zachowaj historię” obok zachowanej witryny, aby usuwać jej historię przy każdym czyszczeniu bez wylogowywania. Gdy zachowana subdomena, np. mail.example.com, ma inne ustawienie niż example.com, decyduje ta bliższa. Eksport zapisuje clear-history po każdej witrynie, której historia jest czyszczona.
 
 OTWIERANIE USTAWIEŃ
 

@@ -9,6 +9,7 @@ V nastavitvah dodajte spletna mesta, na katerih želite ostati prijavljeni in ki
 GLAVNE FUNKCIJE
 
 • Seznam spletnih mest, katerih zgodovina in piškotki se nikoli ne počistijo, z uvozom in izvozom v besedilno datoteko
+• Za vsako obdržano spletno mesto izberite, ali se obdrži tudi njegova zgodovina; prijavljeni ostanete v obeh primerih
 • Čiščenje zgodovine in piškotkov vseh drugih spletnih mest ob zagonu brskalnika, ko ga vklopite
 • Čiščenje kadar koli z gumbom »Počisti zdaj« v nastavitvah
 • Samodejno obdržanje poddomen obdržanega spletnega mesta
@@ -33,6 +34,8 @@ example.com
 Naslov, kot je mail.example.com/inbox, se skrajša na domeno, začetni www. pa se izpusti. Sprejeti so tudi localhost in naslovi IPv4, kot je 192.168.1.1.
 
 Obdržanje example.com obdrži zgodovino in piškotke example.com in vseh njegovih poddomen. Obdržanje mail.example.com obdrži tudi piškotke example.com, ker pogosto vsebujejo prijavo poddomene.
+
+Počistite »Obdrži zgodovino« ob obdržanem spletnem mestu, da se njegova zgodovina izbriše ob vsakem čiščenju, vi pa ostanete prijavljeni. Ko ima obdržana poddomena, kot je mail.example.com, drugačno izbiro kot example.com, odloči bližja. Izvoz zapiše clear-history za vsakim spletnim mestom, katerega zgodovina se počisti.
 
 ODPIRANJE NASTAVITEV
 

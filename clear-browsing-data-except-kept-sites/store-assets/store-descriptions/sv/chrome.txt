@@ -9,6 +9,7 @@ Tips: Fäst tillägget i Chromes tilläggsmeny (pusselbitsikonen) för att allti
 VIKTIGASTE FUNKTIONER
 
 • En lista med webbplatser vars historik och cookies aldrig rensas, med import och export som textfil
+• Välj för varje behållen webbplats om även dess historik ska behållas; du förblir inloggad i båda fallen
 • Rensar historik och cookies för alla andra webbplatser när webbläsaren startar, efter att du har slagit på det
 • Rensa när som helst med ”Rensa nu”, och rensa kvarvarande data från webbplatser som inte längre hittas med ”Rensa rester”
 • Behåller automatiskt underdomänerna till en behållen webbplats
@@ -33,6 +34,8 @@ Om du vill lägga till flera på en gång separerar du dem med kommatecken.
 En adress som mail.example.com/inbox kortas till sin domän, och ett inledande www. tas bort. localhost och IPv4-adresser som 192.168.1.1 godtas också.
 
 Att behålla example.com behåller historik, cookies och webbplatsdata för example.com och alla dess underdomäner. Att behålla mail.example.com behåller också cookies för example.com, eftersom de ofta innehåller underdomänens inloggning.
+
+Avmarkera ”Behåll historik” bredvid en behållen webbplats för att radera dess historik vid varje rensning medan du förblir inloggad. När en behållen underdomän som mail.example.com har ett annat val än example.com är det den närmaste som avgör. Exporten skriver clear-history efter varje webbplats vars historik rensas.
 
 ÖPPNA INSTÄLLNINGARNA
 

@@ -9,6 +9,7 @@ Tips: Fest utvidelsen i Chromes utvidelsesmeny (puslespillikonet) for å holde i
 VIKTIGSTE FUNKSJONER
 
 • En liste over nettsteder der historikk og informasjonskapsler aldri slettes, med import og eksport som tekstfil
+• Velg for hvert beholdt nettsted om loggen også skal beholdes; du forblir pålogget uansett
 • Sletter historikk og informasjonskapsler for alle andre nettsteder når nettleseren starter, etter at du har slått det på
 • Slett når som helst med «Slett nå», og slett gjenværende data fra nettsteder som ikke lenger blir funnet med «Slett rester»
 • Beholder automatisk underdomenene til et beholdt nettsted
@@ -33,6 +34,8 @@ Skill dem med komma for å legge til flere samtidig.
 En adresse som mail.example.com/inbox kortes ned til domenet, og en innledende www. fjernes. localhost og IPv4-adresser som 192.168.1.1 godtas også.
 
 Å beholde example.com beholder historikk, informasjonskapsler og nettstedsdata for example.com og alle underdomenene. Å beholde mail.example.com beholder også informasjonskapslene for example.com, fordi de ofte inneholder underdomenets pålogging.
+
+Fjern avmerkingen for «Behold logg» ved et beholdt nettsted for å slette loggen ved hver sletting mens du forblir pålogget. Når et beholdt underdomene som mail.example.com har et annet valg enn example.com, er det det nærmeste som bestemmer. Eksporten skriver clear-history etter hvert nettsted som får loggen slettet.
 
 ÅPNE INNSTILLINGENE
 

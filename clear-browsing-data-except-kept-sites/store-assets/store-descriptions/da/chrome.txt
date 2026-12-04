@@ -9,6 +9,7 @@ Tip: Fastgør udvidelsen i Chromes udvidelsesmenu (puslespilsikonet) for at have
 VIGTIGSTE FUNKTIONER
 
 • En liste over websites, hvis historik og cookies aldrig ryddes, med import og eksport som tekstfil
+• Vælg for hvert beholdt website, om dets historik også beholdes; du forbliver logget ind i begge tilfælde
 • Rydder historik og cookies for alle andre websites, når browseren starter, efter du har slået det til
 • Ryd når som helst med "Ryd nu", og ryd resterende data fra websites, der ikke længere findes, med "Ryd rester"
 • Beholder automatisk underdomænerne til et beholdt website
@@ -33,6 +34,8 @@ Adskil dem med kommaer for at tilføje flere på én gang.
 En adresse som mail.example.com/inbox forkortes til sit domæne, og et indledende www. fjernes. localhost og IPv4-adresser som 192.168.1.1 accepteres også.
 
 At beholde example.com beholder historik, cookies og webstedsdata for example.com og alle dets underdomæner. At beholde mail.example.com beholder også cookies for example.com, fordi de ofte indeholder underdomænets login.
+
+Fjern markeringen i "Behold historik" ud for et beholdt website for at slette dets historik ved hver rydning, mens du forbliver logget ind. Når et beholdt underdomæne som mail.example.com har et andet valg end example.com, er det det nærmeste, der bestemmer. Eksporten skriver clear-history efter hvert website, hvis historik ryddes.
 
 ÅBN INDSTILLINGERNE
 

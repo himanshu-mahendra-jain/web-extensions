@@ -9,6 +9,7 @@ Tipp: Rögzítse a bővítményt a Chrome Bővítmények menüjében (kirakós i
 FŐ FUNKCIÓK
 
 • Webhelyek listája, amelyek előzményei és sütijei soha nem törlődnek, szövegfájlba exportálással és onnan importálással
+• Minden megtartott webhelynél eldöntheti, hogy az előzményei is megmaradjanak-e; bejelentkezve marad mindkét esetben
 • Az összes többi webhely előzményeinek és sütijeinek törlése a böngésző indításakor, miután bekapcsolta
 • Törlés bármikor a(z) „Törlés most” gombbal, és a már nem található webhelyek maradék adatainak törlése a(z) „Maradékok törlése” gombbal
 • Egy megtartott webhely aldomainjeinek automatikus megtartása
@@ -33,6 +34,8 @@ Az „Exportálás” szövegfájlba menti a listát, soronként egy domaint. Az
 Egy olyan cím, mint a mail.example.com/inbox, a domainjére rövidül, a kezdő www. pedig elmarad. A localhost és az IPv4-címek, például a 192.168.1.1, is elfogadottak.
 
 Az example.com megtartása megtartja az example.com és összes aldomainje előzményeit, sütijeit és webhelyadatait. A mail.example.com megtartása az example.com sütijeit is megtartja, mert azok gyakran tartalmazzák az aldomain bejelentkezését.
+
+Törölje az „Előzmények megtartása” jelölését egy megtartott webhely mellett, hogy az előzményei minden törléskor törlődjenek, miközben bejelentkezve marad. Ha egy megtartott aldomain, például a mail.example.com, másként van beállítva, mint az example.com, a közelebbi dönt. Az exportálás clear-history-t ír minden olyan webhely után, amelynek az előzményei törlődnek.
 
 A BEÁLLÍTÁSOK MEGNYITÁSA
 
