@@ -83,7 +83,8 @@ clear-browsing-data-except-kept-sites/
 │   ├── chrome/      chrome.txt and Chrome Web Store images
 │   ├── edge/        edge.txt and Edge Add-ons images
 │   ├── firefox/     firefox.txt and the Firefox screenshots
-│   └── store-descriptions/<language>/  the listings translated
+│   ├── store-descriptions/<language>/  the listings translated
+│   └── render-settings-screenshots.spec.js
 ├── tests/
 │   ├── android/     clearing.spec.js and visual.spec.js, in Firefox for Android, and visual.spec.js-snapshots/
 │   ├── firefox/     clearing.spec.js, in desktop Firefox
@@ -102,7 +103,7 @@ clear-browsing-data-except-kept-sites/
 * `src/site-utils.js`: normalizes and validates kept-site entries, reads exported files, and decides whether a history URL or cookie domain belongs to a kept site and whether the closest kept site keeps its history.
 * `src/i18n.js`: the text in the browser's language, from `_locales/`. Counts take each language's plural forms, lists and dates follow the language, and `localizePage()` fills the settings page's `data-i18n` elements and sets its `lang` and `dir`.
 * `options/`: the settings page for the keep list and each site's **Keep history** checkbox, the startup setting and its notice while it is off, **Clear Now**, **Clear Leftovers**, the last clear result, and the site access warning. It uses local browser extension APIs only and does not load external assets.
-* `store-assets/`: browser-store listing text and images, not packaged, with [translated listings](../README.md#store-listings) in `store-descriptions/`.
+* `store-assets/`: browser-store listing text and images, not packaged, with [translated listings](../README.md#store-listings) in `store-descriptions/`. `render-settings-screenshots.spec.js` draws each store's settings-page screenshot from the real page; run it with `npx playwright test -c clear-browsing-data-except-kept-sites/store-assets`.
 * `tests/`: Playwright tests. The `*-snapshots/` folders hold baseline screenshots of the settings page in Chromium, Firefox, and Firefox for Android; see [Screenshots](../README.md#screenshots) in the monorepo README.
 
 ## Permissions
