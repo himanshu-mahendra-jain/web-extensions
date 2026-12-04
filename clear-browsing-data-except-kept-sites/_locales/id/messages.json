@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Simpan histori"
   },
-  "keepHistoryOf": {
-    "message": "Simpan histori $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Histori dihapus di sini, disimpan untuk bagian lain $SITE$",
     "placeholders": {

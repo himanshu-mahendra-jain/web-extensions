@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "نگه داشتن سابقه"
   },
-  "keepHistoryOf": {
-    "message": "نگه داشتن سابقهٔ $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "سابقه اینجا پاک می‌شود و برای بقیهٔ $SITE$ نگه داشته می‌شود",
     "placeholders": {

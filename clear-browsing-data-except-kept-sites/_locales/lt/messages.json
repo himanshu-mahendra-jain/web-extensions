@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Palikti istoriją"
   },
-  "keepHistoryOf": {
-    "message": "Palikti $SITE$ istoriją",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Istorija čia valoma, likusiai $SITE$ daliai paliekama",
     "placeholders": {

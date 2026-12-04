@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Behold logg"
   },
-  "keepHistoryOf": {
-    "message": "Behold loggen for $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Loggen slettes her, beholdes for resten av $SITE$",
     "placeholders": {

@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Paturēt vēsturi"
   },
-  "keepHistoryOf": {
-    "message": "Paturēt vietnes $SITE$ vēsturi",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Vēsture šeit tiek notīrīta, pārējai $SITE$ daļai paturēta",
     "placeholders": {

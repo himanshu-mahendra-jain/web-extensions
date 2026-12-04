@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "履歴を残す"
   },
-  "keepHistoryOf": {
-    "message": "$SITE$ の履歴を残す",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "ここでは履歴を消去し、$SITE$ のほかの部分では残します",
     "placeholders": {

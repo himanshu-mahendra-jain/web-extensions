@@ -296,7 +296,7 @@ test.describe("kept sites", () => {
 
 test.describe("keep history", () => {
   function keepHistory(page, site) {
-    return page.getByRole("checkbox", { name: `Keep the history of ${site}` });
+    return page.getByRole("checkbox", { name: `Keep history ${site}` });
   }
 
 
@@ -307,6 +307,13 @@ test.describe("keep history", () => {
     test("every kept site keeps its history", async ({ optionsPage }) => {
       await expect(keepHistory(optionsPage, "a.test")).toBeChecked();
       await expect(keepHistory(optionsPage, "b.test")).toBeChecked();
+    });
+
+
+    test("each checkbox is named by its visible label, then its site", async ({ optionsPage }) => {
+      // Voice control users say what they see; screen reader users hear which site.
+      await expect(optionsPage.getByRole("checkbox", { name: "Keep history", exact: false })).toHaveCount(2);
+      await expect(keepHistory(optionsPage, "a.test")).toHaveAccessibleName("Keep history a.test");
     });
 
 
@@ -502,7 +509,7 @@ test.describe("clearing on startup", () => {
 
     test("also says when kept sites lose their history", async ({ optionsPage, serviceWorker }) => {
       await serviceWorker.evaluate(() => chrome.storage.local.set({ historyClearedSites: ["kept.test"] }));
-      await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of kept.test" })).not.toBeChecked();
+      await expect(optionsPage.getByRole("checkbox", { name: "Keep history kept.test" })).not.toBeChecked();
 
       await notice(optionsPage).getByRole("button", { name: "Turn On Clearing" }).click();
 
@@ -655,7 +662,7 @@ test.describe("import and export", () => {
 
     test("Export marks the sites whose history is cleared", async ({ optionsPage, serviceWorker }) => {
       await serviceWorker.evaluate(() => chrome.storage.local.set({ historyClearedSites: ["b.test"] }));
-      await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of b.test" })).not.toBeChecked();
+      await expect(optionsPage.getByRole("checkbox", { name: "Keep history b.test" })).not.toBeChecked();
 
       const download = optionsPage.waitForEvent("download");
 
@@ -679,8 +686,8 @@ test.describe("import and export", () => {
       );
 
       await expect(status(optionsPage)).toHaveText("3 sites imported from flags.txt.");
-      await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of a.test" })).toBeChecked();
-      await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of b.test" })).not.toBeChecked();
+      await expect(optionsPage.getByRole("checkbox", { name: "Keep history a.test" })).toBeChecked();
+      await expect(optionsPage.getByRole("checkbox", { name: "Keep history b.test" })).not.toBeChecked();
       expect(await stored(serviceWorker, "historyClearedSites")).toEqual(["b.test", "c.test"]);
     });
 
@@ -926,7 +933,7 @@ test.describe("Clear Leftovers", () => {
 
   test("also warns when a kept site clears its history", async ({ optionsPage, serviceWorker }) => {
     await serviceWorker.evaluate(() => chrome.storage.local.set({ historyClearedSites: ["kept.test"] }));
-    await expect(optionsPage.getByRole("checkbox", { name: "Keep the history of kept.test" })).not.toBeChecked();
+    await expect(optionsPage.getByRole("checkbox", { name: "Keep history kept.test" })).not.toBeChecked();
 
     const warning = await startLeftovers(optionsPage);
 

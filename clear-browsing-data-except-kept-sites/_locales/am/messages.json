@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "ታሪክ አቆይ"
   },
-  "keepHistoryOf": {
-    "message": "የ$SITE$ ታሪክ አቆይ",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "ታሪክ እዚህ ይጸዳል፣ ለቀሪው $SITE$ ይቆያል",
     "placeholders": {

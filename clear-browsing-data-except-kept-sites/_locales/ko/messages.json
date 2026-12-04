@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "방문 기록 보관"
   },
-  "keepHistoryOf": {
-    "message": "$SITE$ 방문 기록 보관",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "여기서는 방문 기록을 삭제하고 나머지 $SITE$에서는 보관합니다",
     "placeholders": {

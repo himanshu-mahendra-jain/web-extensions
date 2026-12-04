@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "इतिहास ठेवा"
   },
-  "keepHistoryOf": {
-    "message": "$SITE$ चा इतिहास ठेवा",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "इथे इतिहास साफ होतो, उर्वरित $SITE$ साठी ठेवला जातो",
     "placeholders": {

@@ -344,6 +344,7 @@ async function renderSites() {
     actions.className = "site-actions";
 
     label.className = "site-name";
+    label.id = `site-name-${index}`;
     label.textContent = site;
     details.append(label);
 
@@ -363,7 +364,7 @@ async function renderSites() {
     // Firefox for Android cannot clear history, so there is nothing to choose.
     if (CAN_CLEAR_HISTORY) {
       actions.append(
-        historyToggle(site, !historyCleared.has(site), note ? `site-note-${index}` : null)
+        historyToggle(site, index, note ? `site-note-${index}` : null, !historyCleared.has(site))
       );
     }
 
@@ -443,7 +444,7 @@ function focusHistoryToggle(site) {
 
 
 // The Keep history checkbox of one kept site.
-function historyToggle(site, keepsHistory, noteId) {
+function historyToggle(site, index, noteId, keepsHistory) {
   const toggle =
     document.createElement("label");
 
@@ -460,16 +461,22 @@ function historyToggle(site, keepsHistory, noteId) {
   checkbox.disabled = operationInProgress;
   checkbox.dataset.site = site;
 
+  /*
+   * Named by its visible label, then the site, as "Keep history
+   * example.com": voice control finds it by what it shows, and a
+   * screen reader tells the rows apart.
+   */
+  text.id = `keep-history-${index}`;
+  text.textContent = t("keepHistory");
+
   checkbox.setAttribute(
-    "aria-label",
-    t("keepHistoryOf", site)
+    "aria-labelledby",
+    `keep-history-${index} site-name-${index}`
   );
 
   if (noteId) {
     checkbox.setAttribute("aria-describedby", noteId);
   }
-
-  text.textContent = t("keepHistory");
 
   checkbox.addEventListener("change", async () => {
     const keeps = checkbox.checked;

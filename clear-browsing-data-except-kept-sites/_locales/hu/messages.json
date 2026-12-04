@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Előzmények megtartása"
   },
-  "keepHistoryOf": {
-    "message": "$SITE$ előzményeinek megtartása",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Az előzmények itt törlődnek, a $SITE$ többi részén megmaradnak",
     "placeholders": {

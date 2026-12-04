@@ -185,13 +185,6 @@
     "message": "Keep history",
     "description": "Label of the checkbox in each kept site's row. While it is checked, the site's history is kept; unchecked, its history is deleted at each clear but its cookies and site data are still kept."
   },
-  "keepHistoryOf": {
-    "message": "Keep the history of $SITE$",
-    "description": "What screen readers say for the Keep history checkbox of one kept site.",
-    "placeholders": {
-      "site": { "content": "$1", "example": "example.com" }
-    }
-  },
   "historyClearedHere": {
     "message": "History cleared here, kept for the rest of $SITE$",
     "description": "Note under a kept subdomain, such as mail.example.com, whose history is cleared while the kept site it is under, $SITE$, keeps its history.",

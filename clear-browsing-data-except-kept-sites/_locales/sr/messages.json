@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Задржи историју"
   },
-  "keepHistoryOf": {
-    "message": "Задржи историју за $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Историја се овде брише, за остатак $SITE$ се задржава",
     "placeholders": {

@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Conserva cronologia"
   },
-  "keepHistoryOf": {
-    "message": "Conserva la cronologia di $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Cronologia cancellata qui, conservata per il resto di $SITE$",
     "placeholders": {

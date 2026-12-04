@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Ponechať históriu"
   },
-  "keepHistoryOf": {
-    "message": "Ponechať históriu webu $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "História sa tu vymazáva, pre zvyšok $SITE$ sa ponecháva",
     "placeholders": {

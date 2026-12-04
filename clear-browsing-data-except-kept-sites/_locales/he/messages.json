@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "שמירת ההיסטוריה"
   },
-  "keepHistoryOf": {
-    "message": "שמירת ההיסטוריה של $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "ההיסטוריה נמחקת כאן ונשמרת בשאר $SITE$",
     "placeholders": {

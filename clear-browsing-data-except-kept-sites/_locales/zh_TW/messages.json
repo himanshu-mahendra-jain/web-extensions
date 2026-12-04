@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "保留瀏覽記錄"
   },
-  "keepHistoryOf": {
-    "message": "保留 $SITE$ 的瀏覽記錄",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "此處清除瀏覽記錄，$SITE$ 的其他部分保留",
     "placeholders": {

@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Hifadhi historia"
   },
-  "keepHistoryOf": {
-    "message": "Hifadhi historia ya $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Historia inafutwa hapa, inahifadhiwa kwa sehemu nyingine ya $SITE$",
     "placeholders": {

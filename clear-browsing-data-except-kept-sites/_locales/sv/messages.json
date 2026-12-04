@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Behåll historik"
   },
-  "keepHistoryOf": {
-    "message": "Behåll historiken för $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Historik rensas här, behålls för resten av $SITE$",
     "placeholders": {

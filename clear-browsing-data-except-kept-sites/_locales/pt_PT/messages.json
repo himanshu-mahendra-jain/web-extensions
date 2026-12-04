@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Manter histórico"
   },
-  "keepHistoryOf": {
-    "message": "Manter o histórico de $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Histórico limpo aqui, mantido no resto de $SITE$",
     "placeholders": {

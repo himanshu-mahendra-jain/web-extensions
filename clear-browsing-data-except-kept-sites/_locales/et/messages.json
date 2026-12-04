@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Jäta ajalugu alles"
   },
-  "keepHistoryOf": {
-    "message": "Jäta saidi $SITE$ ajalugu alles",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Ajalugu kustutatakse siin, ülejäänud $SITE$ jaoks jäetakse alles",
     "placeholders": {

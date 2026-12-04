@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "الاحتفاظ بالسجل"
   },
-  "keepHistoryOf": {
-    "message": "الاحتفاظ بسجل $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "يُمسح السجل هنا، ويُحتفظ به لبقية $SITE$",
     "placeholders": {

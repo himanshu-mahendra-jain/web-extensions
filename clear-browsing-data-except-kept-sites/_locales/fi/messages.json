@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Säilytä historia"
   },
-  "keepHistoryOf": {
-    "message": "Säilytä sivuston $SITE$ historia",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Historia tyhjennetään tässä, säilytetään muualla sivustossa $SITE$",
     "placeholders": {

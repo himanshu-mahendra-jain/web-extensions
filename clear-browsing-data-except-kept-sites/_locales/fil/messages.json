@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Itago ang history"
   },
-  "keepHistoryOf": {
-    "message": "Itago ang history ng $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Binubura ang history dito, itinatago sa natitirang bahagi ng $SITE$",
     "placeholders": {

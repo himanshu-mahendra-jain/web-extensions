@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Giữ lại lịch sử"
   },
-  "keepHistoryOf": {
-    "message": "Giữ lại lịch sử của $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Lịch sử bị xóa ở đây, được giữ lại cho phần còn lại của $SITE$",
     "placeholders": {

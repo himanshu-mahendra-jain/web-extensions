@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Geçmişi tut"
   },
-  "keepHistoryOf": {
-    "message": "$SITE$ geçmişini tut",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Geçmiş burada temizlenir, $SITE$ sitesinin geri kalanında tutulur",
     "placeholders": {

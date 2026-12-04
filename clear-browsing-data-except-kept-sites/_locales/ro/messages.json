@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Păstrați istoricul"
   },
-  "keepHistoryOf": {
-    "message": "Păstrați istoricul pentru $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Istoric șters aici, păstrat pentru restul $SITE$",
     "placeholders": {

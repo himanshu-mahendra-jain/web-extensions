@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Ponechat historii"
   },
-  "keepHistoryOf": {
-    "message": "Ponechat historii webu $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Historie se zde maže, pro zbytek $SITE$ zůstává",
     "placeholders": {

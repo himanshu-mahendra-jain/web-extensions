@@ -160,14 +160,6 @@
   "keepHistory": {
     "message": "Зберігати історію"
   },
-  "keepHistoryOf": {
-    "message": "Зберігати історію $SITE$",
-    "placeholders": {
-      "site": {
-        "content": "$1"
-      }
-    }
-  },
   "historyClearedHere": {
     "message": "Історія тут очищається, для решти $SITE$ зберігається",
     "placeholders": {
