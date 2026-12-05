@@ -9,6 +9,7 @@ Tes impostazions, zonte i sîts dulà che tu vuelis restâ jentrât e che a àn 
 FUNZIONS PRINCIPÂLS
 
 • Une liste di sîts che la lôr cronologjie e i lôr cookies no vegnin mai netâts, cun importazion e esportazion come file di test
+• Sielç par ogni sît tignût se tignî ancje la sô cronologjie; tu restis jentrât in ogni câs
 • E nete la cronologjie e i cookies di ducj chei altris sîts ae inviament dal navigadôr, dopo che tu le âs ativade
 • Netisie in cualsisei moment cun “Nete cumò” tes impostazions
 • E ten in automatic i sot-dominis di un sît tignût
@@ -33,6 +34,8 @@ Par zontâ plui di un in une volte, separiju cun virgulis.
 Une direzion come mail.example.com/inbox e ven ridusude al so domini, e un www. iniziâl al ven gjavât. A son acetâts ancje localhost e lis direzions IPv4 come 192.168.1.1.
 
 Tignî example.com al ten la cronologjie e i cookies di example.com e di ducj i siei sot-dominis. Tignî mail.example.com al ten ancje i cookies di example.com, parcè che dispès a contegnin l'acès dal sot-domini.
+
+Gjave la spunte di “Ten la cronologjie” dongje di un sît tignût par scancelâ la sô cronologjie a ogni netisie intant che tu restis jentrât. Cuant che un sotdomini tignût come mail.example.com al fâs une sielte diferente di example.com, al decît chel plui dongje. La esportazion e scrîf clear-history daûr di ogni sît che la sô cronologjie e ven netade.
 
 VIERZI LIS IMPOSTAZIONS
 

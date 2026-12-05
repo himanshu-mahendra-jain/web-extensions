@@ -9,6 +9,7 @@ Clear Browsing Data Except Kept Sites 是一款轻量的开源扩展程序，会
 主要功能
 
 • 历史记录和 Cookie 永不清除的网站列表，支持以文本文件导入和导出
+• 可为每个保留的网站选择是否同时保留其历史记录；无论哪种方式都会保持登录
 • 开启后，在浏览器启动时清除其他所有网站的历史记录和 Cookie
 • 随时用设置中的“立即清除”清除
 • 自动保留所保留网站的子域名
@@ -33,6 +34,8 @@ example.com
 像 mail.example.com/inbox 这样的地址会缩减为其域名，开头的 www. 会被去掉。也接受 localhost 和 192.168.1.1 这样的 IPv4 地址。
 
 保留 example.com 会保留 example.com 及其所有子域名的历史记录和 Cookie。保留 mail.example.com 也会保留 example.com 的 Cookie，因为子域名的登录信息通常存放在其中。
+
+取消勾选保留网站旁边的“保留历史记录”，即可在每次清除时删除该网站的历史记录，同时保持登录。当 mail.example.com 这样的保留子域名与 example.com 的选择不同时，以更近的那个为准。导出会在每个清除历史记录的网站后面写上 clear-history。
 
 打开设置
 

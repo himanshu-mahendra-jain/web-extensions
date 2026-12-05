@@ -3,6 +3,7 @@ import {
   KeptSites,
   SITE_ORIGINS,
   normalizeHost,
+  sanitizeHistoryClearedSites,
   sanitizeSites
 } from "./site-utils.js";
 
@@ -33,9 +34,9 @@ export class SeenSites {
 
   keptOrigins = new Set();
 
-  constructor(sites) {
+  constructor(sites, historyClearedSites = []) {
     this.sites = sites;
-    this.kept = new KeptSites(sites);
+    this.kept = new KeptSites(sites, historyClearedSites);
   }
 
   // Adds the site of an http or https URL; returns whether its host is kept.
@@ -59,6 +60,21 @@ export class SeenSites {
     }
 
     return this.addHost(hostname, url.origin);
+  }
+
+  /*
+   * Adds the site of a history entry; returns whether the entry is kept.
+   * A kept site that clears its history still counts as kept, so its
+   * cookies and site data stay.
+   */
+  addHistoryUrl(value) {
+    if (!this.addUrl(value)) {
+      return false;
+    }
+
+    return this.kept.keepsHistoryOf(
+      new URL(value).hostname
+    );
   }
 
   // Cookies name a host but not its scheme or port.
@@ -160,7 +176,7 @@ async function clearHistoryRange(
           return false;
         }
 
-        return !seen.addUrl(url);
+        return !seen.addHistoryUrl(url);
       });
 
     for (const url of urls) {
@@ -477,10 +493,11 @@ export function hasSiteAccess() {
  * not kept, including those no longer found anywhere.
  */
 export async function clearUnkeptData({ leftovers = false } = {}) {
-  const { keptSites } =
-    await extensionApi.storage.local.get(
-      "keptSites"
-    );
+  const { keptSites, historyClearedSites } =
+    await extensionApi.storage.local.get([
+      "keptSites",
+      "historyClearedSites"
+    ]);
 
   const sites =
     sanitizeSites(keptSites);
@@ -497,7 +514,10 @@ export async function clearUnkeptData({ leftovers = false } = {}) {
     failed: false
   };
 
-  const seen = new SeenSites(sites);
+  const seen = new SeenSites(
+    sites,
+    sanitizeHistoryClearedSites(historyClearedSites, sites)
+  );
 
   try {
     // Firefox for Android has no history API.

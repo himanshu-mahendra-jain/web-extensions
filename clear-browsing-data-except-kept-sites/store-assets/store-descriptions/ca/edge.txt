@@ -9,6 +9,7 @@ Consell: al menú d'extensions d'Edge, activeu «Mostra a la barra d'eines» per
 CARACTERÍSTIQUES PRINCIPALS
 
 • Una llista de llocs l'historial i les galetes dels quals no s'esborren mai, amb importació i exportació com a fitxer de text
+• Trieu per a cada lloc conservat si també se'n conserva l'historial; la sessió es manté iniciada en tots dos casos
 • Esborra l'historial i les galetes de tots els altres llocs quan s'inicia el navegador, un cop l'activeu
 • Esborra en qualsevol moment amb «Esborra ara», i esborra les dades que queden de llocs que ja no es troben amb «Esborra les restes»
 • Conserva automàticament els subdominis d'un lloc conservat
@@ -33,6 +34,8 @@ Per afegir-ne diversos alhora, separeu-los amb comes.
 Una adreça com mail.example.com/inbox es redueix al seu domini, i s'elimina el www. inicial. També s'accepten localhost i adreces IPv4 com 192.168.1.1.
 
 Conservar example.com conserva l'historial, les galetes i les dades de lloc d'example.com i de tots els seus subdominis. Conservar mail.example.com també conserva les galetes d'example.com, perquè sovint contenen l'inici de sessió del subdomini.
+
+Desmarqueu «Conserva l'historial» al costat d'un lloc conservat per suprimir-ne l'historial en cada esborrat sense tancar la sessió. Quan un subdomini conservat com mail.example.com tria diferent d'example.com, decideix el més proper. L'exportació escriu clear-history després de cada lloc amb l'historial esborrat.
 
 OBRIR LA CONFIGURACIÓ
 

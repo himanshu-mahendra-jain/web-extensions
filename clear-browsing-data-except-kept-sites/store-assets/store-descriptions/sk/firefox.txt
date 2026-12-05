@@ -9,6 +9,7 @@ V nastaveniach pridajte weby, na ktorých chcete zostať prihlásení a ktoré s
 HLAVNÉ FUNKCIE
 
 • Zoznam webov, ktorých história a súbory cookie sa nikdy nevymazávajú, s importom a exportom do textového súboru
+• Pre každý ponechaný web zvoľte, či sa ponechá aj jeho história; prihlásení zostanete v oboch prípadoch
 • Vymazávanie histórie a súborov cookie všetkých ostatných webov pri spustení prehliadača, keď ho zapnete
 • Vymazanie kedykoľvek tlačidlom „Vymazať teraz“ v nastaveniach
 • Automatické ponechanie subdomén ponechaného webu
@@ -33,6 +34,8 @@ Ak chcete pridať viac naraz, oddeľte ich čiarkami.
 Adresa ako mail.example.com/inbox sa skráti na doménu a úvodné www. sa vynechá. Prijímajú sa aj localhost a adresy IPv4 ako 192.168.1.1.
 
 Ponechanie example.com ponechá históriu a súbory cookie example.com a všetkých jeho subdomén. Ponechanie mail.example.com ponechá aj súbory cookie example.com, pretože často obsahujú prihlásenie subdomény.
+
+Zrušte začiarknutie „Ponechať históriu“ pri ponechanom webe, aby sa jeho história odstraňovala pri každom vymazaní a vy ste zostali prihlásení. Keď má ponechaná subdoména ako mail.example.com inú voľbu než example.com, rozhoduje tá bližšia. Export zapisuje clear-history za každý web, ktorého história sa vymazáva.
 
 OTVORENIE NASTAVENÍ
 

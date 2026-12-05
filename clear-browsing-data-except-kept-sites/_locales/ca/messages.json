@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Desmarqueu «$LABEL$» per suprimir l'historial d'un lloc en cada esborrat sense tancar-ne la sessió.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Dominis de llocs web"
   },
@@ -101,7 +109,7 @@
     "message": "Importació i exportació"
   },
   "transferIntro": {
-    "message": "Deseu els llocs conservats en un fitxer de text o substituïu-los pels llocs d'un fitxer. Un fitxer pot tenir un lloc per línia o separar-los amb comes."
+    "message": "Deseu els llocs conservats en un fitxer de text o substituïu-los pels llocs d'un fitxer. Un fitxer pot tenir un lloc per línia o separar-los amb comes. Un lloc seguit de clear-history, tal com ho escriu l'exportació, té l'historial esborrat."
   },
   "export": {
     "message": "Exporta"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "No s'ha pogut suprimir el lloc."
+  },
+  "keepHistory": {
+    "message": "Conserva l'historial"
+  },
+  "historyClearedHere": {
+    "message": "Historial esborrat aquí, conservat a la resta de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historial conservat aquí, esborrat a la resta de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Es conservarà l'historial de $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "L'historial de $SITE$ se suprimirà en cada esborrat. Les seves galetes i dades del lloc es conserven.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "No s'ha pogut desar el canvi."
   },
   "siteKept": {
     "message": "Es conserva $SITE$.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Els llocs conservats amb «$LABEL$» desmarcat també perden l'historial.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "No heu triat cap lloc per conservar. Cada vegada que s'iniciï el navegador, se suprimiran totes les dades ($DATA$) i es tancarà la sessió de tots els llocs.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Un lloc conservat només conserva les seves dades a les adreces que l'extensió troba a l'historial, a les galetes i a les pestanyes obertes. Qualsevol altre subdomini o port d'un lloc conservat, com ara un que no heu visitat fa mesos o un servidor local en un altre port, perd les seves dades, i potser se us tancarà la sessió."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Un lloc conservat amb «$LABEL$» desmarcat no deixa historial, de manera que els seus subdominis que no heu visitat des de l'últim esborrat i que no tenen galetes pròpies perden les dades del lloc.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "S'està esborrant… Pot trigar uns minuts."

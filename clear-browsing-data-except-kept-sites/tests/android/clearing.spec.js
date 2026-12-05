@@ -144,6 +144,26 @@ test("sites are kept as their domains, in order", async ({ firefox }) => {
 });
 
 
+// Firefox for Android clears no history, so there is no history to choose about.
+test("kept sites have no Keep history checkbox, and the introduction does not mention one", async ({ firefox }) => {
+  const options = await openOptions(firefox);
+
+  await keepSite(options, "a.test");
+
+  await expect.poll(() => options.evaluate(`
+    return [
+      document.querySelectorAll("#site-list li").length,
+      document.querySelectorAll("#site-list input").length,
+      document.getElementById("intro").textContent
+    ];
+  `)).toEqual([
+    1,
+    0,
+    "These sites and their subdomains keep their cookies and site data, so you stay signed in. While clearing is on, every other site loses them each time the browser starts."
+  ]);
+});
+
+
 test("clearing on startup is off by default and turns on after a warning", async ({ firefox }) => {
   const options = await openOptions(firefox);
 

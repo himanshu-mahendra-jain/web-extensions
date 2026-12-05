@@ -9,6 +9,7 @@ Te rregullimet, shtoni sajtet ku doni të mbeteni të futur dhe që doni t'ju mb
 VEÇORITË KRYESORE
 
 • Një listë sajtesh historiku dhe cookie-t e të cilëve nuk pastrohen kurrë, me importim dhe eksportim si kartelë tekst
+• Zgjidhni për çdo sajt të mbajtur nëse mbahet edhe historiku i tij; mbeteni i identifikuar në të dyja rastet
 • Pastron historikun dhe cookie-t e të gjithë sajteve të tjerë kur niset shfletuesi, pasi ta aktivizoni
 • Pastrim në çdo kohë me “Pastroje tani” te rregullimet
 • Mban vetvetiu nënpërkatësitë e një sajti të mbajtur
@@ -33,6 +34,8 @@ Që të shtoni disa njëherësh, ndajini me presje.
 Një adresë si mail.example.com/inbox shkurtohet në përkatësinë e saj, dhe www. në fillim hiqet. Pranohen edhe localhost dhe adresa IPv4 si 192.168.1.1.
 
 Mbajtja e example.com mban historikun dhe cookie-t e example.com dhe të të gjitha nënpërkatësive të saj. Mbajtja e mail.example.com mban edhe cookie-t e example.com, sepse shpesh ato përmbajnë hyrjen e nënpërkatësisë.
+
+Hiqni shenjën te “Mbaj historikun” pranë një sajti të mbajtur për t'i fshirë historikun në çdo pastrim, ndërsa mbeteni i identifikuar. Kur një nëndomen i mbajtur si mail.example.com ka zgjedhje tjetër nga example.com, vendos më i afërti. Eksporti shkruan clear-history pas çdo sajti historiku i të cilit pastrohet.
 
 HAPJA E RREGULLIMEVE
 

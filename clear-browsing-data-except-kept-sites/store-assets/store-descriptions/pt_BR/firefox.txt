@@ -9,6 +9,7 @@ Adicione nas configurações os sites em que você quer continuar conectado e qu
 PRINCIPAIS RECURSOS
 
 • Uma lista de sites cujo histórico e cookies nunca são limpos, que pode ser importada ou exportada como arquivo de texto
+• Escolha para cada site mantido se o histórico também é mantido; você continua conectado nos dois casos
 • Limpa o histórico e os cookies de todos os outros sites quando o navegador inicia, depois que você ativa
 • Limpa quando você quiser com "Limpar agora" nas configurações
 • Mantém automaticamente os subdomínios de um site mantido
@@ -33,6 +34,8 @@ Para adicionar vários de uma vez, separe-os com vírgulas.
 Um endereço como mail.example.com/inbox é reduzido ao seu domínio, e um www. inicial é removido. localhost e endereços IPv4 como 192.168.1.1 também são aceitos.
 
 Manter example.com mantém o histórico e os cookies de example.com e de todos os seus subdomínios. Manter mail.example.com também mantém os cookies de example.com, porque eles muitas vezes guardam o login do subdomínio.
+
+Desmarque "Manter histórico" ao lado de um site mantido para excluir o histórico dele a cada limpeza sem sair da conta. Quando um subdomínio mantido como mail.example.com tem uma escolha diferente da de example.com, vale o mais próximo. A exportação escreve clear-history depois de cada site cujo histórico é limpo.
 
 ABRIR AS CONFIGURAÇÕES
 

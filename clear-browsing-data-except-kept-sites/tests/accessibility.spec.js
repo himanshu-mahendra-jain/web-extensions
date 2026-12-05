@@ -55,7 +55,7 @@ test("with no kept sites and nothing cleared yet", async ({ page }) => {
         - paragraph: Nothing is deleted yet. Add the sites you want to stay signed in to, then turn clearing on. From then on, each time the browser starts, the history, cookies and site data of every other site are deleted.
         - button "Turn On Clearing"
       - heading "Kept Sites" [level=1]
-      - paragraph: These sites and their subdomains keep their history, cookies and site data, so you stay signed in. While clearing is on, every other site loses them each time the browser starts.
+      - paragraph: These sites and their subdomains keep their history, cookies and site data, so you stay signed in. While clearing is on, every other site loses them each time the browser starts. Uncheck Keep history to delete a site's history at each clear while you stay signed in to it.
       - text: Website domains
       - textbox "Website domains":
         - /placeholder: example.com, github.com
@@ -77,7 +77,7 @@ test("with no kept sites and nothing cleared yet", async ({ page }) => {
         - status
       - region "Import and Export":
         - heading "Import and Export" [level=2]
-        - paragraph: Save your kept sites to a text file, or replace them with the sites in one. A file can list one site per line or separate them with commas.
+        - paragraph: Save your kept sites to a text file, or replace them with the sites in one. A file can list one site per line or separate them with commas. A site followed by clear-history, as Export writes it, has its history cleared.
         - button "Export" [disabled]
         - button "Import"
         - status
@@ -110,7 +110,7 @@ test("with kept sites and the last clear", async ({ page }) => {
         - /url: https://github.com/himanshu-mahendra-jain/web-extensions
         - text: ""
       - heading "Kept Sites" [level=1]
-      - paragraph: These sites and their subdomains keep their history, cookies and site data, so you stay signed in. While clearing is on, every other site loses them each time the browser starts.
+      - paragraph: These sites and their subdomains keep their history, cookies and site data, so you stay signed in. While clearing is on, every other site loses them each time the browser starts. Uncheck Keep history to delete a site's history at each clear while you stay signed in to it.
       - text: Website domains
       - textbox "Website domains":
         - /placeholder: example.com, github.com
@@ -120,9 +120,13 @@ test("with kept sites and the last clear", async ({ page }) => {
       - list "Kept sites":
         - listitem:
           - text: github.com
+          - checkbox "Keep history github.com" [checked]
+          - text: Keep history
           - button "Remove github.com"
         - listitem:
           - text: mail.example.com
+          - checkbox "Keep history mail.example.com" [checked]
+          - text: Keep history
           - button "Remove mail.example.com"
       - region "Clearing":
         - heading "Clearing" [level=2]
@@ -138,7 +142,7 @@ test("with kept sites and the last clear", async ({ page }) => {
         - status
       - region "Import and Export":
         - heading "Import and Export" [level=2]
-        - paragraph: Save your kept sites to a text file, or replace them with the sites in one. A file can list one site per line or separate them with commas.
+        - paragraph: Save your kept sites to a text file, or replace them with the sites in one. A file can list one site per line or separate them with commas. A site followed by clear-history, as Export writes it, has its history cleared.
         - button "Export"
         - button "Import"
         - status
@@ -150,7 +154,9 @@ test("with kept sites and the last clear", async ({ page }) => {
     'link "GitHub repository, opens in a new tab"',
     'textbox "Website domains"',
     'button "Keep"',
+    'checkbox "Keep history github.com" [checked]',
     'button "Remove github.com": Remove',
+    'checkbox "Keep history mail.example.com" [checked]',
     'button "Remove mail.example.com": Remove',
     'checkbox "Clear automatically when the browser starts" [checked]',
     'button "Clear Now"',

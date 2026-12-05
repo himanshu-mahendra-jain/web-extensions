@@ -6,6 +6,7 @@ import {
   isValidSite,
   normalizeSite,
   parseSites,
+  sanitizeHistoryClearedSites,
   sanitizeSites
 } from "../src/site-utils.js";
 
@@ -39,6 +40,7 @@ test.describe("parseSites", () => {
   test("reads sites separated by commas, semicolons and new lines", () => {
     expect(parseSites("a.test, https://www.b.test/x;c.test\r\nd.test\n\n e.test ,")).toEqual({
       sites: ["a.test", "b.test", "c.test", "d.test", "e.test"],
+      historyCleared: [],
       invalid: []
     });
   });
@@ -52,13 +54,46 @@ test.describe("parseSites", () => {
   test("reports the entries that are not sites, as typed", () => {
     expect(parseSites("a.test, intranet , exa mple.com")).toEqual({
       sites: ["a.test"],
+      historyCleared: [],
       invalid: ["intranet", "exa mple.com"]
     });
   });
 
 
   test("finds nothing in empty text", () => {
-    expect(parseSites(" , \n ")).toEqual({ sites: [], invalid: [] });
+    expect(parseSites(" , \n ")).toEqual({ sites: [], historyCleared: [], invalid: [] });
+  });
+
+
+  test("with history flags, reads the sites whose history is cleared, as exported", () => {
+    expect(parseSites("github.com\ngoogle.com clear-history\r\nreddit.com  CLEAR-HISTORY , b.test", { historyFlags: true })).toEqual({
+      sites: ["github.com", "google.com", "reddit.com", "b.test"],
+      historyCleared: ["google.com", "reddit.com"],
+      invalid: []
+    });
+  });
+
+
+  test("with history flags, a site named twice clears its history if either line says so", () => {
+    expect(parseSites("a.test\nwww.a.test clear-history", { historyFlags: true })).toEqual({
+      sites: ["a.test"],
+      historyCleared: ["a.test"],
+      invalid: []
+    });
+  });
+
+
+  test("with history flags, other words after a site are still a typo", () => {
+    expect(parseSites("a.test keep-history\nclear-history\nexa mple.com clear-history", { historyFlags: true })).toEqual({
+      sites: [],
+      historyCleared: [],
+      invalid: ["a.test keep-history", "clear-history", "exa mple.com clear-history"]
+    });
+  });
+
+
+  test("a site typed with clear-history in the field is a typo", () => {
+    expect(parseSites("google.com clear-history").invalid).toEqual(["google.com clear-history"]);
   });
 });
 
@@ -92,6 +127,16 @@ test("sanitizeSites keeps valid sites once, sorted", () => {
   ).toEqual(["a.com", "b.com", "localhost"]);
 
   expect(sanitizeSites(undefined)).toEqual([]);
+});
+
+
+test("sanitizeHistoryClearedSites keeps only valid sites that are still kept", () => {
+  expect(
+    sanitizeHistoryClearedSites(["reddit.com", "gone.com", "bad", "google.com", "reddit.com"], ["google.com", "reddit.com", "github.com"])
+  ).toEqual(["google.com", "reddit.com"]);
+
+  // Settings saved before history could be cleared have no list.
+  expect(sanitizeHistoryClearedSites(undefined, ["google.com"])).toEqual([]);
 });
 
 
@@ -168,5 +213,63 @@ test.describe("KeptSites.hasSubdomainOf", () => {
     expect(kept.hasSubdomainOf("eu.mail.example.com")).toBe(false);
     expect(kept.hasSubdomainOf("ample.com")).toBe(false);
     expect(kept.hasSubdomainOf("localhost")).toBe(false);
+  });
+});
+
+
+test.describe("KeptSites.keepsHistoryOf", () => {
+  const keepsHistory = (host, sites, historyCleared) => new KeptSites(sites, historyCleared).keepsHistoryOf(host);
+
+
+  test("keeps the history of every kept host when no site clears it", () => {
+    expect(keepsHistory("example.com", ["example.com"])).toBe(true);
+    expect(keepsHistory("mail.example.com", ["example.com"])).toBe(true);
+    expect(keepsHistory("other.com", ["example.com"])).toBe(false);
+  });
+
+
+  test("a kept site that clears history clears it for its subdomains too", () => {
+    expect(keepsHistory("reddit.com", ["reddit.com"], ["reddit.com"])).toBe(false);
+    expect(keepsHistory("old.reddit.com", ["reddit.com"], ["reddit.com"])).toBe(false);
+    expect(keepsHistory(".www.Reddit.com.", ["reddit.com"], ["reddit.com"])).toBe(false);
+  });
+
+
+  test("the closest kept site decides: a subdomain clears its history, the rest keeps theirs", () => {
+    const sites = ["example.com", "mail.example.com"];
+
+    expect(keepsHistory("mail.example.com", sites, ["mail.example.com"])).toBe(false);
+    expect(keepsHistory("inbox.mail.example.com", sites, ["mail.example.com"])).toBe(false);
+    expect(keepsHistory("www.example.com", sites, ["mail.example.com"])).toBe(true);
+    expect(keepsHistory("example.com", sites, ["mail.example.com"])).toBe(true);
+  });
+
+
+  test("the closest kept site decides: a subdomain keeps its history, the rest clears theirs", () => {
+    const sites = ["example.com", "mail.example.com"];
+
+    expect(keepsHistory("mail.example.com", sites, ["example.com"])).toBe(true);
+    expect(keepsHistory("inbox.mail.example.com", sites, ["example.com"])).toBe(true);
+    expect(keepsHistory("www.example.com", sites, ["example.com"])).toBe(false);
+    expect(keepsHistory("example.com", sites, ["example.com"])).toBe(false);
+  });
+
+
+  test("with three levels each host follows the closest one", () => {
+    const sites = ["example.com", "mail.example.com", "eu.mail.example.com"];
+    const historyCleared = ["mail.example.com"];
+
+    expect(keepsHistory("www.example.com", sites, historyCleared)).toBe(true);
+    expect(keepsHistory("us.mail.example.com", sites, historyCleared)).toBe(false);
+    expect(keepsHistory("eu.mail.example.com", sites, historyCleared)).toBe(true);
+    expect(keepsHistory("a.eu.mail.example.com", sites, historyCleared)).toBe(true);
+  });
+
+
+  test("clearing history does not change which hosts are kept", () => {
+    const kept = new KeptSites(["example.com"], ["example.com"]);
+
+    expect(kept.hasHost("mail.example.com")).toBe(true);
+    expect(kept.hasCookieDomain(".example.com")).toBe(true);
   });
 });

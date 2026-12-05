@@ -78,6 +78,34 @@ for (const browserName of ["chromium", "firefox"]) {
     });
 
 
+    test.describe("in a narrow window", () => {
+      // The page fixture sets the viewport itself, so test.use({ viewport }) has no effect.
+      test.beforeEach(({ page }) => page.setViewportSize({ width: 390, height: 844 }));
+
+
+      test("with history choices, a subdomain that differs and a long domain", async ({ page }) => {
+        await openSettings(page, {
+          storage: {
+            keptSites: [
+              "example.com",
+              "mail.example.com",
+              "reddit.com",
+              "accounts.very-long-subdomain-label-for-sign-in.example-organisation.co.uk"
+            ],
+            historyClearedSites: ["mail.example.com", "reddit.com"],
+            clearOnStartup: true
+          }
+        });
+
+        await expect(page.locator("#site-list li")).toHaveCount(4);
+        await expect(page.getByText("History cleared here, kept for the rest of example.com")).toBeVisible();
+        expect(await page.evaluate(() => window.innerWidth)).toBe(390);
+
+        await expect(page.locator("#site-list")).toHaveScreenshot(`history-choices-narrow-${browserName}.png`);
+      });
+    });
+
+
     test("with site access off", async ({ page }) => {
       await openSettings(page, {
         storage: { keptSites: KEPT_SITES, clearOnStartup: true },

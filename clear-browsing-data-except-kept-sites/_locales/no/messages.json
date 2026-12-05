@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Fjern avmerkingen for «$LABEL$» for å slette loggen til et nettsted ved hver sletting mens du forblir pålogget.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Nettstedsdomener"
   },
@@ -101,7 +109,7 @@
     "message": "Import og eksport"
   },
   "transferIntro": {
-    "message": "Lagre de beholdte nettstedene i en tekstfil, eller erstatt dem med nettstedene i en fil. En fil kan ha ett nettsted per linje eller skille dem med komma."
+    "message": "Lagre de beholdte nettstedene i en tekstfil, eller erstatt dem med nettstedene i en fil. En fil kan ha ett nettsted per linje eller skille dem med komma. Et nettsted etterfulgt av clear-history, slik eksporten skriver det, får loggen slettet."
   },
   "export": {
     "message": "Eksporter"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Kunne ikke fjerne nettstedet."
+  },
+  "keepHistory": {
+    "message": "Behold logg"
+  },
+  "historyClearedHere": {
+    "message": "Loggen slettes her, beholdes for resten av $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Loggen beholdes her, slettes for resten av $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Loggen for $SITE$ beholdes.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Loggen for $SITE$ slettes ved hver sletting. Informasjonskapslene og nettstedsdataene beholdes.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Kunne ikke lagre endringen."
   },
   "siteKept": {
     "message": "$SITE$ beholdes.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Beholdte nettsteder uten avmerking for «$LABEL$» mister også loggen sin.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Du har ikke valgt noen nettsteder å beholde. Hver gang nettleseren starter, slettes alle data ($DATA$), og du blir logget av alle nettsteder.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Et beholdt nettsted beholder bare nettstedsdataene sine på adressene utvidelsen finner i logg, informasjonskapsler og åpne faner. Alle andre underdomener eller porter på et beholdt nettsted, for eksempel et du ikke har besøkt på flere måneder eller en lokal server på en annen port, mister nettstedsdataene sine, og du kan bli logget av dem."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Et beholdt nettsted uten avmerking for «$LABEL$» etterlater ingen logg, så underdomenene som du ikke har besøkt siden forrige sletting, og som ikke har egne informasjonskapsler, mister nettstedsdataene sine.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Sletter… Dette kan ta noen minutter."

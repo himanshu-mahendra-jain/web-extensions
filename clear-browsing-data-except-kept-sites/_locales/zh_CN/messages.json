@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "取消勾选“$LABEL$”，即可在每次清除时删除网站的历史记录，同时保持登录。",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "网站域名"
   },
@@ -101,7 +109,7 @@
     "message": "导入和导出"
   },
   "transferIntro": {
-    "message": "将保留的网站保存到文本文件，或用某个文件中的网站替换它们。文件可以每行列出一个网站，也可以用逗号分隔。"
+    "message": "将保留的网站保存到文本文件，或用某个文件中的网站替换它们。文件可以每行列出一个网站，也可以用逗号分隔。网站后面跟有 clear-history 时（导出就是这样写的），会清除该网站的历史记录。"
   },
   "export": {
     "message": "导出"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "无法移除该网站。"
+  },
+  "keepHistory": {
+    "message": "保留历史记录"
+  },
+  "historyClearedHere": {
+    "message": "此处清除历史记录，$SITE$ 的其他部分保留",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "此处保留历史记录，$SITE$ 的其他部分清除",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "将保留 $SITE$ 的历史记录。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "每次清除时都会删除 $SITE$ 的历史记录。它的 Cookie 和网站数据仍会保留。",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "无法保存更改。"
   },
   "siteKept": {
     "message": "已保留 $SITE$。",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "取消勾选“$LABEL$”的保留网站也会丢失历史记录。",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "你没有选择要保留的网站。每次浏览器启动时，所有数据（$DATA$）都会被删除，你将退出所有网站的登录。",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "保留的网站只会在扩展程序从历史记录、Cookie 和打开的标签页中找到的地址上保留网站数据。保留网站的其他任何子域名或端口（例如几个月未访问的子域名，或其他端口上的本地服务器）都会丢失网站数据，你可能会在那里退出登录。"
+  },
+  "leftoversHistoryCleared": {
+    "message": "取消勾选“$LABEL$”的保留网站不会留下历史记录，因此自上次清除后你未访问过、且没有自己 Cookie 的子域名会丢失网站数据。",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "正在清除… 可能需要几分钟。"

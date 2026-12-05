@@ -9,6 +9,7 @@ Petua: Dalam menu Sambungan Edge, hidupkan «Tunjukkan dalam bar alat» untuk Cl
 CIRI UTAMA
 
 • Senarai tapak yang sejarah dan kukinya tidak pernah dikosongkan, dengan import dan eksport sebagai fail teks
+• Pilih bagi setiap tapak disimpan sama ada sejarahnya turut disimpan; anda kekal log masuk dalam kedua-dua keadaan
 • Mengosongkan sejarah dan kuki semua tapak lain apabila penyemak imbas bermula, selepas anda menghidupkannya
 • Kosongkan pada bila-bila masa dengan "Kosongkan Sekarang", dan kosongkan baki data daripada tapak yang tidak lagi ditemui dengan "Kosongkan Baki"
 • Menyimpan subdomain tapak yang disimpan secara automatik
@@ -33,6 +34,8 @@ Untuk menambah beberapa sekali gus, pisahkan dengan koma.
 Alamat seperti mail.example.com/inbox dipendekkan kepada domainnya, dan www. di permulaan dibuang. localhost dan alamat IPv4 seperti 192.168.1.1 juga diterima.
 
 Menyimpan example.com menyimpan sejarah, kuki dan data tapak example.com serta semua subdomainnya. Menyimpan mail.example.com juga menyimpan kuki example.com, kerana kuki itu sering mengandungi log masuk subdomain.
+
+Nyahtanda "Simpan sejarah" di sebelah tapak disimpan untuk memadamkan sejarahnya pada setiap pengosongan sambil kekal log masuk. Apabila subdomain disimpan seperti mail.example.com membuat pilihan berbeza daripada example.com, yang lebih dekat menentukan. Eksport menulis clear-history selepas setiap tapak yang sejarahnya dikosongkan.
 
 MEMBUKA TETAPAN
 

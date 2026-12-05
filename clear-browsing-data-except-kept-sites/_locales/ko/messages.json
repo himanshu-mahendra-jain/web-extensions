@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "로그인 상태를 유지하면서 삭제할 때마다 사이트의 방문 기록을 삭제하려면 '$LABEL$' 선택을 해제하세요.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "웹사이트 도메인"
   },
@@ -101,7 +109,7 @@
     "message": "가져오기 및 내보내기"
   },
   "transferIntro": {
-    "message": "보관할 사이트를 텍스트 파일로 저장하거나 파일의 사이트로 바꿉니다. 파일에는 한 줄에 사이트 하나씩 쓰거나 쉼표로 구분해 쓸 수 있습니다."
+    "message": "보관할 사이트를 텍스트 파일로 저장하거나 파일의 사이트로 바꿉니다. 파일에는 한 줄에 사이트 하나씩 쓰거나 쉼표로 구분해 쓸 수 있습니다. 내보내기처럼 사이트 뒤에 clear-history가 붙으면 그 사이트의 방문 기록을 삭제합니다."
   },
   "export": {
     "message": "내보내기"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "사이트를 목록에서 삭제할 수 없습니다."
+  },
+  "keepHistory": {
+    "message": "방문 기록 보관"
+  },
+  "historyClearedHere": {
+    "message": "여기서는 방문 기록을 삭제하고 나머지 $SITE$에서는 보관합니다",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "여기서는 방문 기록을 보관하고 나머지 $SITE$에서는 삭제합니다",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$의 방문 기록을 보관합니다.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "$SITE$의 방문 기록은 삭제할 때마다 삭제됩니다. 쿠키와 사이트 데이터는 유지됩니다.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "변경사항을 저장할 수 없습니다."
   },
   "siteKept": {
     "message": "$SITE$을(를) 보관합니다.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "'$LABEL$' 선택을 해제한 보관 사이트도 방문 기록이 삭제됩니다.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "보관할 사이트를 선택하지 않았습니다. 브라우저가 시작될 때마다 모든 데이터($DATA$)가 삭제되고 모든 사이트에서 로그아웃됩니다.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "보관할 사이트는 확장 프로그램이 방문 기록, 쿠키, 열린 탭에서 찾은 주소에서만 사이트 데이터를 유지합니다. 보관할 사이트의 다른 하위 도메인이나 포트(몇 달째 방문하지 않은 하위 도메인이나 다른 포트의 로컬 서버 등)는 사이트 데이터를 잃으며, 해당 위치에서 로그아웃될 수 있습니다."
+  },
+  "leftoversHistoryCleared": {
+    "message": "'$LABEL$' 선택을 해제한 보관 사이트는 방문 기록이 남지 않으므로, 지난 삭제 이후 방문하지 않았고 자체 쿠키도 없는 하위 도메인은 사이트 데이터가 삭제됩니다.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "삭제하는 중… 몇 분 정도 걸릴 수 있습니다."

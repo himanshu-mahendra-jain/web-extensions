@@ -9,6 +9,7 @@ Tip: in Edge's Extensions menu, turn on Show in toolbar for Clear Browsing Data 
 KEY FEATURES
 
 • Keep a list of sites whose history and cookies are never cleared, and import or export it as a text file
+• Choose for each kept site whether its history is kept too; you stay signed in either way
 • Clear history and cookies for all other sites when Edge starts, once you turn it on
 • Clear on demand with Clear Now, and clear the leftover site data of sites no longer found with Clear Leftovers
 • Keep subdomains of a kept site automatically
@@ -33,6 +34,8 @@ Export saves the list as a text file, one domain per line. Import replaces the l
 An address such as mail.example.com/inbox is reduced to its domain, and a leading www. is dropped. localhost and IPv4 addresses such as 192.168.1.1 are also accepted.
 
 Keeping example.com keeps the history, cookies, and site data of example.com and all its subdomains. Keeping mail.example.com also keeps the cookies of example.com, because they often hold the subdomain's sign-in.
+
+Uncheck Keep history next to a kept site to delete its history at each clear while you stay signed in. When a kept subdomain such as mail.example.com makes a different choice from example.com, the closer one decides. Export writes clear-history after each site whose history is cleared.
 
 OPEN THE SETTINGS PAGE
 

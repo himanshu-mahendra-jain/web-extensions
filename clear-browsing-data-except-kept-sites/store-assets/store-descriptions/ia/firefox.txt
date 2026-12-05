@@ -9,6 +9,7 @@ In le parametros, adde le sitos ubi tu vole remaner authenticate e que debe reme
 FUNCTIONES PRINCIPAL
 
 • Un lista de sitos cuje chronologia e cookies nunquam es delite, con importation e exportation como file de texto
+• Selige pro cata sito guardate si su chronologia es etiam guardate; tu resta connectite in omne caso
 • Dele le chronologia e le cookies de tote le altere sitos al initio del navigator, post que tu lo activa
 • Deletion a omne momento con “Deler ora” in le parametros
 • Guarda automaticamente le subdominios de un sito guardate
@@ -33,6 +34,8 @@ Pro adder plure al vice, separa los con commas.
 Un adresse como mail.example.com/inbox es reducite a su dominio, e un www. initial es removite. localhost e adresses IPv4 como 192.168.1.1 es anque acceptate.
 
 Guardar example.com guarda le chronologia e le cookies de example.com e de tote su subdominios. Guardar mail.example.com guarda anque le cookies de example.com, perque illos sovente contine le authentication del subdominio.
+
+Dismarca “Guardar le chronologia” juxta un sito guardate pro deler su chronologia a cata deletion durante que tu resta connectite. Quando un subdominio guardate como mail.example.com face un selection differente de example.com, le plus proxime decide. Le exportation scribe clear-history post cata sito cuje chronologia es delite.
 
 APERIR LE PARAMETROS
 

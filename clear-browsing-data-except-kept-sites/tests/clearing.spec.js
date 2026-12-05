@@ -174,6 +174,37 @@ test("Clear Now clears the site data of every site that is not kept", async ({ c
 });
 
 
+test("a kept site that clears its history keeps its cookies and site data", async ({ context, serviceWorker, openExtensionPage }) => {
+  await routePages(context, { "http://kept.test/": "<p>Site</p>" });
+
+  const tab = await context.newPage();
+
+  await tab.goto("http://kept.test/");
+  await tab.evaluate(() => localStorage.setItem("saved", "1"));
+  await tab.goto("about:blank");
+
+  await serviceWorker.evaluate((keptSites) => {
+    return chrome.storage.local.set({ keptSites, historyClearedSites: ["kept.test"] });
+  }, KEPT_SITES);
+
+  const options = await openExtensionPage("options/options.html");
+
+  await options.getByRole("button", { name: "Clear Now" }).click();
+
+  // kept.test's two entries, its page visited above, and the four that are not kept.
+  await expect(options.locator("#last-clear")).toHaveText(
+    /^Last cleared .+: 7 history entries and 5 cookies deleted, along with site data and cache\.$/
+  );
+
+  expect(await historyUrls(serviceWorker)).toEqual(["https://mail.parent.test/"]);
+  expect(await cookieNames(context)).toEqual(names(KEPT_COOKIES));
+
+  await tab.goto("http://kept.test/");
+
+  expect(await tab.evaluate(() => localStorage.getItem("saved"))).toBe("1");
+});
+
+
 test("Clear Leftovers clears the site data of sites that nothing names any more", async ({ context, serviceWorker, openExtensionPage }) => {
   const urls = ["http://kept.test/", "http://old.kept.test/", "http://gone.test/"];
 

@@ -9,6 +9,7 @@ Adăugați în setări site-urile pe care vreți să rămâneți conectat și pe
 FUNCȚII PRINCIPALE
 
 • O listă de site-uri al căror istoric și ale căror cookie-uri nu sunt șterse niciodată, cu import și export ca fișier text
+• Alegeți pentru fiecare site păstrat dacă i se păstrează și istoricul; rămâneți conectat în ambele cazuri
 • Șterge istoricul și cookie-urile tuturor celorlalte site-uri la pornirea browserului, după ce o activați
 • Ștergere oricând cu „Ștergeți acum” în setări
 • Păstrează automat subdomeniile unui site păstrat
@@ -33,6 +34,8 @@ Pentru a adăuga mai multe deodată, separați-le prin virgule.
 O adresă precum mail.example.com/inbox este redusă la domeniul ei, iar un www. inițial este eliminat. Sunt acceptate și localhost și adrese IPv4 precum 192.168.1.1.
 
 Păstrarea example.com păstrează istoricul și cookie-urile example.com și ale tuturor subdomeniilor sale. Păstrarea mail.example.com păstrează și cookie-urile example.com, deoarece acestea conțin adesea conectarea subdomeniului.
+
+Debifați „Păstrați istoricul” lângă un site păstrat pentru a-i șterge istoricul la fiecare ștergere, rămânând conectat. Când un subdomeniu păstrat precum mail.example.com are altă alegere decât example.com, decide cel mai apropiat. Exportul scrie clear-history după fiecare site al cărui istoric se șterge.
 
 DESCHIDEREA SETĂRILOR
 

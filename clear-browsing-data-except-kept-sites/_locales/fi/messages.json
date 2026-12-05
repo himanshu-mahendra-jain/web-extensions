@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Poista valinta kohdasta ”$LABEL$”, niin sivuston historia poistetaan jokaisessa tyhjennyksessä ja pysyt silti kirjautuneena.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Verkkosivustojen verkkotunnukset"
   },
@@ -101,7 +109,7 @@
     "message": "Tuonti ja vienti"
   },
   "transferIntro": {
-    "message": "Tallenna säilytetyt sivustosi tekstitiedostoon tai korvaa ne tiedoston sivustoilla. Tiedostossa voi olla yksi sivusto riviä kohden tai sivustot pilkuilla erotettuina."
+    "message": "Tallenna säilytetyt sivustosi tekstitiedostoon tai korvaa ne tiedoston sivustoilla. Tiedostossa voi olla yksi sivusto riviä kohden tai sivustot pilkuilla erotettuina. Sivuston, jonka perässä on clear-history kuten vienti sen kirjoittaa, historia tyhjennetään."
   },
   "export": {
     "message": "Vie"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Sivustoa ei voitu poistaa."
+  },
+  "keepHistory": {
+    "message": "Säilytä historia"
+  },
+  "historyClearedHere": {
+    "message": "Historia tyhjennetään tässä, säilytetään muualla sivustossa $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historia säilytetään tässä, tyhjennetään muualla sivustossa $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Sivuston $SITE$ historia säilytetään.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Sivuston $SITE$ historia poistetaan jokaisessa tyhjennyksessä. Sen evästeet ja sivustotiedot säilyvät.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Muutosta ei voitu tallentaa."
   },
   "siteKept": {
     "message": "$SITE$ säilytetään.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Säilytetyt sivustot, joilla ”$LABEL$” ei ole valittuna, menettävät myös historiansa.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Et ole valinnut säilytettäviä sivustoja. Aina kun selain käynnistyy, kaikki tiedot ($DATA$) poistetaan ja sinut kirjataan ulos kaikilta sivustoilta.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Säilytetty sivusto säilyttää sivustotietonsa vain osoitteissa, jotka laajennus löytää historiasta, evästeistä ja avoimista välilehdistä. Säilytetyn sivuston muut aliverkkotunnukset tai portit, kuten sellainen, jolla et ole käynyt kuukausiin, tai paikallinen palvelin toisessa portissa, menettävät sivustotietonsa, ja sinut voidaan kirjata niistä ulos."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Säilytetty sivusto, jolla ”$LABEL$” ei ole valittuna, ei jätä historiaa, joten sen aliverkkotunnukset, joilla et ole käynyt edellisen tyhjennyksen jälkeen ja joilla ei ole omia evästeitä, menettävät sivustotietonsa.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Tyhjennetään… Tämä voi kestää muutaman minuutin."

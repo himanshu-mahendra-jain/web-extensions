@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Décochez « $LABEL$ » pour supprimer l'historique d'un site à chaque effacement tout en restant connecté.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domaines de sites web"
   },
@@ -101,7 +109,7 @@
     "message": "Importer et exporter"
   },
   "transferIntro": {
-    "message": "Enregistrez vos sites conservés dans un fichier texte, ou remplacez-les par les sites d'un fichier. Un fichier peut lister un site par ligne ou les séparer par des virgules."
+    "message": "Enregistrez vos sites conservés dans un fichier texte, ou remplacez-les par les sites d'un fichier. Un fichier peut lister un site par ligne ou les séparer par des virgules. Un site suivi de clear-history, comme l'écrit l'export, voit son historique effacé."
   },
   "export": {
     "message": "Exporter"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Impossible de retirer le site."
+  },
+  "keepHistory": {
+    "message": "Conserver l'historique"
+  },
+  "historyClearedHere": {
+    "message": "Historique effacé ici, conservé pour le reste de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historique conservé ici, effacé pour le reste de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "L'historique de $SITE$ sera conservé.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "L'historique de $SITE$ sera supprimé à chaque effacement. Ses cookies et données de site restent conservés.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Impossible d'enregistrer la modification."
   },
   "siteKept": {
     "message": "$SITE$ est conservé.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Les sites conservés dont « $LABEL$ » est décoché perdent aussi leur historique.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Vous n'avez choisi aucun site à conserver. À chaque démarrage du navigateur, toutes les données ($DATA$) seront supprimées et vous serez déconnecté de tous les sites.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Un site conservé ne garde ses données de site qu'aux adresses que l'extension trouve dans l'historique, les cookies et les onglets ouverts. Tout autre sous-domaine ou port d'un site conservé, par exemple un sous-domaine que vous n'avez pas visité depuis des mois ou un serveur local sur un autre port, perd ses données de site, et vous pouvez en être déconnecté."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Un site conservé dont « $LABEL$ » est décoché ne laisse pas d'historique : ses sous-domaines que vous n'avez pas visités depuis le dernier effacement et qui n'ont pas leurs propres cookies perdent leurs données de site.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Effacement… Cela peut prendre quelques minutes."

@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Odznacz „$LABEL$”, aby usuwać historię witryny przy każdym czyszczeniu bez wylogowywania z niej.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domeny witryn"
   },
@@ -101,7 +109,7 @@
     "message": "Import i eksport"
   },
   "transferIntro": {
-    "message": "Zapisz zachowane witryny w pliku tekstowym albo zastąp je witrynami z pliku. Plik może zawierać jedną witrynę w wierszu lub witryny oddzielone przecinkami."
+    "message": "Zapisz zachowane witryny w pliku tekstowym albo zastąp je witrynami z pliku. Plik może zawierać jedną witrynę w wierszu lub witryny oddzielone przecinkami. Witryna, po której następuje clear-history, tak jak zapisuje to eksport, ma czyszczoną historię."
   },
   "export": {
     "message": "Eksportuj"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Nie udało się usunąć witryny."
+  },
+  "keepHistory": {
+    "message": "Zachowaj historię"
+  },
+  "historyClearedHere": {
+    "message": "Historia czyszczona tutaj, zachowana dla reszty $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historia zachowana tutaj, czyszczona dla reszty $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Historia witryny $SITE$ zostanie zachowana.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Historia witryny $SITE$ będzie usuwana przy każdym czyszczeniu. Jej pliki cookie i dane witryny zostają zachowane.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Nie udało się zapisać zmiany."
   },
   "siteKept": {
     "message": "Zachowano $SITE$.",
@@ -432,6 +478,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Zachowane witryny z odznaczonym „$LABEL$” również tracą historię.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Nie wybrano żadnych witryn do zachowania. Przy każdym starcie przeglądarki będą usuwane wszystkie dane ($DATA$) i nastąpi wylogowanie ze wszystkich witryn.",
     "placeholders": {
@@ -475,6 +529,14 @@
   },
   "leftoversSubdomains": {
     "message": "Zachowana witryna zachowuje swoje dane tylko pod adresami, które rozszerzenie znajduje w historii, plikach cookie i otwartych kartach. Każda inna subdomena lub port zachowanej witryny, na przykład subdomena nieodwiedzana od miesięcy albo lokalny serwer na innym porcie, traci swoje dane i może nastąpić wylogowanie z niej."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Zachowana witryna z odznaczonym „$LABEL$” nie zostawia historii, więc jej subdomeny, których nie odwiedzono od ostatniego czyszczenia i które nie mają własnych plików cookie, tracą dane witryny.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Czyszczenie… Może to potrwać kilka minut."

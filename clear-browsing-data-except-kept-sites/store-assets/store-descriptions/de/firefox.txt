@@ -9,6 +9,7 @@ Fügen Sie in den Einstellungen die Websites hinzu, bei denen Sie angemeldet ble
 WICHTIGSTE FUNKTIONEN
 
 • Eine Liste von Websites, deren Verlauf und Cookies nie gelöscht werden, als Textdatei importieren oder exportieren
+• Wählen Sie für jede behaltene Website, ob auch ihr Verlauf behalten wird; Sie bleiben in jedem Fall angemeldet
 • Verlauf und Cookies aller anderen Websites beim Browserstart löschen, sobald Sie es einschalten
 • Mit „Jetzt löschen“ in den Einstellungen jederzeit löschen
 • Subdomains einer behaltenen Website automatisch behalten
@@ -33,6 +34,8 @@ Um mehrere auf einmal hinzuzufügen, trennen Sie sie mit Kommas.
 Eine Adresse wie mail.example.com/inbox wird auf ihre Domain gekürzt, ein vorangestelltes www. entfällt. localhost und IPv4-Adressen wie 192.168.1.1 werden ebenfalls akzeptiert.
 
 Wer example.com behält, behält Verlauf und Cookies von example.com und allen Subdomains. Wer mail.example.com behält, behält auch die Cookies von example.com, weil diese oft die Anmeldung der Subdomain enthalten.
+
+Entfernen Sie den Haken bei „Verlauf behalten“ neben einer behaltenen Website, damit ihr Verlauf bei jedem Löschvorgang gelöscht wird, während Sie angemeldet bleiben. Trifft eine behaltene Subdomain wie mail.example.com eine andere Wahl als example.com, entscheidet die nähere. Der Export schreibt clear-history hinter jede Website, deren Verlauf gelöscht wird.
 
 EINSTELLUNGEN ÖFFNEN
 

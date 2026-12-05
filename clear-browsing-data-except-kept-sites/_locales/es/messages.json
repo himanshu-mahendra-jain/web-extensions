@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Desmarca «$LABEL$» para eliminar el historial de un sitio en cada borrado sin cerrar su sesión.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Dominios de sitios web"
   },
@@ -101,7 +109,7 @@
     "message": "Importar y exportar"
   },
   "transferIntro": {
-    "message": "Guarda tus sitios conservados en un archivo de texto o sustitúyelos por los sitios de un archivo. Un archivo puede tener un sitio por línea o separarlos con comas."
+    "message": "Guarda tus sitios conservados en un archivo de texto o sustitúyelos por los sitios de un archivo. Un archivo puede tener un sitio por línea o separarlos con comas. Un sitio seguido de clear-history, como lo escribe la exportación, pierde su historial."
   },
   "export": {
     "message": "Exportar"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "No se ha podido quitar el sitio."
+  },
+  "keepHistory": {
+    "message": "Conservar historial"
+  },
+  "historyClearedHere": {
+    "message": "Historial borrado aquí, conservado en el resto de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historial conservado aquí, borrado en el resto de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Se conservará el historial de $SITE$.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "El historial de $SITE$ se eliminará en cada borrado. Sus cookies y datos del sitio se conservan.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "No se ha podido guardar el cambio."
   },
   "siteKept": {
     "message": "$SITE$ conservado.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Los sitios conservados con «$LABEL$» desmarcado también pierden su historial.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "No has elegido ningún sitio para conservar. Cada vez que se inicie el navegador, se eliminarán todos los datos ($DATA$) y se cerrará tu sesión en todos los sitios.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Un sitio conservado solo conserva sus datos en las direcciones que la extensión encuentra en el historial, las cookies y las pestañas abiertas. Cualquier otro subdominio o puerto de un sitio conservado, como uno que no visitas desde hace meses o un servidor local en otro puerto, pierde sus datos, y es posible que se cierre tu sesión en él."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Un sitio conservado con «$LABEL$» desmarcado no deja historial, así que sus subdominios que no has visitado desde el último borrado y que no tienen cookies propias pierden sus datos.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Borrando… Puede tardar unos minutos."

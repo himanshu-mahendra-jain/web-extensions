@@ -9,6 +9,7 @@ Deg yiɣewwaren, rnu ismal anda tebɣiḍ ad teqqimeḍ teqqneḍ, yernu ad k-id
 TIMAḌMIWIN TIGEJDANIN
 
 • Tabdart n yismal ur yettwasfaḍen ara akk umazray d yinagan-nsen n tuqqna, s uktar d usifeḍ d afaylu n uḍris
+• Fren i yal asmel yettwaḥerzen ma yella ad yettwaḥrez daɣen umazray-is; ad teqqimeḍ teqqneḍ deg sin yid-sen
 • Yessfaḍ amazray d yinagan n tuqqna n yismal-nniḍen akk mi ara yekker yiminig, mi t-tremdeḍ
 • Asfaḍ melmi i tebɣiḍ s “Sfeḍ tura” deg yiɣewwaren
 • Yeṭṭef s wudem awurman idaɣer inaddayen n usmel yettwaḥerzen
@@ -33,6 +34,8 @@ Akken ad ternuḍ aṭas ɣef tikkelt, freq-iten s tefrayin.
 Tansa am mail.example.com/inbox tettwasenqes ɣer taɣult-is, ma d www. deg tazwara yettwakkes. Ttwaqeblen daɣen localhost d tansiwin IPv4 am 192.168.1.1.
 
 Aḥraz n example.com yeṭṭef amazray d yinagan n tuqqna n example.com d yidaɣer inaddayen-is akk. Aḥraz n mail.example.com yeṭṭef daɣen inagan n tuqqna n example.com, acku s waṭas gren tuqqna n udaɣer anaddaw.
+
+Kkes acekker ɣef “Ḥrez amazray” ɣer yidis n usmel yettwaḥerzen akken ad yettwakkes umazray-is deg yal asfeḍ, mi ara teqqimeḍ teqqneḍ. Ma yella taɣult tamaddayt yettwaḥerzen am mail.example.com tesɛa afran nniḍen ur nelli d win n example.com, d tin yeqreben ara yefrun. Asifeḍ yettaru clear-history deffir yal asmel ara yettwasfeḍ umazray-is.
 
 ALDI N YIƔEWWAREN
 

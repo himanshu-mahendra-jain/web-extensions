@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Törölje az „$LABEL$” jelölését, hogy egy webhely előzményei minden törléskor törlődjenek, miközben bejelentkezve marad.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Webhelyek domainjei"
   },
@@ -101,7 +109,7 @@
     "message": "Importálás és exportálás"
   },
   "transferIntro": {
-    "message": "Mentse a megtartott webhelyeket szövegfájlba, vagy cserélje le őket egy fájl webhelyeire. A fájl soronként egy webhelyet tartalmazhat, vagy vesszővel választhatja el őket."
+    "message": "Mentse a megtartott webhelyeket szövegfájlba, vagy cserélje le őket egy fájl webhelyeire. A fájl soronként egy webhelyet tartalmazhat, vagy vesszővel választhatja el őket. Annak a webhelynek, amely után clear-history áll, ahogy az exportálás írja, törlődnek az előzményei."
   },
   "export": {
     "message": "Exportálás"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "A webhelyet nem sikerült eltávolítani."
+  },
+  "keepHistory": {
+    "message": "Előzmények megtartása"
+  },
+  "historyClearedHere": {
+    "message": "Az előzmények itt törlődnek, a $SITE$ többi részén megmaradnak",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Az előzmények itt megmaradnak, a $SITE$ többi részén törlődnek",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "$SITE$ előzményei megmaradnak.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "$SITE$ előzményei minden törléskor törlődnek. A sütijei és webhelyadatai megmaradnak.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "A módosítást nem sikerült menteni."
   },
   "siteKept": {
     "message": "$SITE$ megtartva.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Azok a megtartott webhelyek, amelyeknél az „$LABEL$” nincs bejelölve, az előzményeiket is elveszítik.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Nem választott ki megtartandó webhelyet. A böngésző minden indulásakor minden adat ($DATA$) törlődik, és minden webhelyről kijelentkezik.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Egy megtartott webhely csak azokon a címeken tartja meg az adatait, amelyeket a bővítmény az előzményekben, a sütikben és a megnyitott lapokon talál. A megtartott webhely minden más aldomainje vagy portja, például egy hónapok óta nem látogatott aldomain vagy egy másik porton futó helyi szerver, elveszíti az adatait, és onnan kijelentkezhet."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Az a megtartott webhely, amelynél az „$LABEL$” nincs bejelölve, nem hagy előzményeket, ezért azok az aldomainjei, amelyeket a legutóbbi törlés óta nem látogatott meg, és nincsenek saját sütijeik, elveszítik webhelyadataikat.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Törlés… Ez eltarthat néhány percig."

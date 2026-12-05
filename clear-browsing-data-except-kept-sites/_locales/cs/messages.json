@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Zrušením zaškrtnutí „$LABEL$“ se historie webu smaže při každém mazání, a přitom zůstanete přihlášeni.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domény webů"
   },
@@ -101,7 +109,7 @@
     "message": "Import a export"
   },
   "transferIntro": {
-    "message": "Uložte ponechané weby do textového souboru nebo je nahraďte weby ze souboru. Soubor může obsahovat jeden web na řádek nebo weby oddělené čárkami."
+    "message": "Uložte ponechané weby do textového souboru nebo je nahraďte weby ze souboru. Soubor může obsahovat jeden web na řádek nebo weby oddělené čárkami. Webu, za kterým následuje clear-history, jak to zapisuje export, se historie maže."
   },
   "export": {
     "message": "Exportovat"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Web se nepodařilo odebrat."
+  },
+  "keepHistory": {
+    "message": "Ponechat historii"
+  },
+  "historyClearedHere": {
+    "message": "Historie se zde maže, pro zbytek $SITE$ zůstává",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historie zde zůstává, pro zbytek $SITE$ se maže",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Historie webu $SITE$ bude ponechána.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Historie webu $SITE$ se smaže při každém mazání. Jeho soubory cookie a data webu zůstanou.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Změnu se nepodařilo uložit."
   },
   "siteKept": {
     "message": "$SITE$ ponechán.",
@@ -386,6 +432,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Ponechané weby bez zaškrtnutí „$LABEL$“ přicházejí i o historii.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Nevybrali jste žádné weby k ponechání. Při každém spuštění prohlížeče se smažou všechna data ($DATA$) a budete odhlášeni ze všech webů.",
     "placeholders": {
@@ -429,6 +483,14 @@
   },
   "leftoversSubdomains": {
     "message": "Ponechaný web si svá data ponechá jen na adresách, které rozšíření najde v historii, souborech cookie a otevřených kartách. Jakákoli jiná subdoména nebo port ponechaného webu, například subdoména, kterou jste měsíce nenavštívili, nebo místní server na jiném portu, svá data ztratí a můžete z ní být odhlášeni."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Ponechaný web bez zaškrtnutí „$LABEL$“ nezanechává historii, takže jeho subdomény, které jste od posledního mazání nenavštívili a které nemají vlastní soubory cookie, přijdou o data webu.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Mazání… Může to trvat několik minut."

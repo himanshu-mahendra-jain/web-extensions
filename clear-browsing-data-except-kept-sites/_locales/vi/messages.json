@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Bỏ chọn \"$LABEL$\" để xóa lịch sử của một trang web trong mỗi lần xóa mà vẫn giữ trạng thái đăng nhập.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Miền trang web"
   },
@@ -101,7 +109,7 @@
     "message": "Nhập và xuất"
   },
   "transferIntro": {
-    "message": "Lưu các trang web được giữ lại vào tệp văn bản, hoặc thay chúng bằng các trang web trong một tệp. Tệp có thể liệt kê mỗi dòng một trang web hoặc phân tách bằng dấu phẩy."
+    "message": "Lưu các trang web được giữ lại vào tệp văn bản, hoặc thay chúng bằng các trang web trong một tệp. Tệp có thể liệt kê mỗi dòng một trang web hoặc phân tách bằng dấu phẩy. Trang web có clear-history phía sau, như cách tính năng xuất ghi, sẽ bị xóa lịch sử."
   },
   "export": {
     "message": "Xuất"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Không thể gỡ trang web."
+  },
+  "keepHistory": {
+    "message": "Giữ lại lịch sử"
+  },
+  "historyClearedHere": {
+    "message": "Lịch sử bị xóa ở đây, được giữ lại cho phần còn lại của $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Lịch sử được giữ lại ở đây, bị xóa cho phần còn lại của $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Lịch sử của $SITE$ sẽ được giữ lại.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Lịch sử của $SITE$ sẽ bị xóa trong mỗi lần xóa. Cookie và dữ liệu trang web của trang vẫn được giữ lại.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Không thể lưu thay đổi."
   },
   "siteKept": {
     "message": "Đã giữ lại $SITE$.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Các trang web được giữ lại đã bỏ chọn \"$LABEL$\" cũng mất lịch sử.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Bạn chưa chọn trang web nào để giữ lại. Mỗi khi trình duyệt khởi động, mọi dữ liệu ($DATA$) sẽ bị xóa và bạn sẽ bị đăng xuất khỏi mọi trang web.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Một trang web được giữ lại chỉ giữ dữ liệu của nó ở những địa chỉ mà tiện ích tìm thấy trong lịch sử, cookie và các thẻ đang mở. Mọi miền con hoặc cổng khác của trang web được giữ lại, chẳng hạn một miền con bạn đã không truy cập nhiều tháng hoặc một máy chủ cục bộ ở cổng khác, sẽ mất dữ liệu và bạn có thể bị đăng xuất khỏi đó."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Trang web được giữ lại đã bỏ chọn \"$LABEL$\" không để lại lịch sử, nên các miền con của trang mà bạn chưa truy cập kể từ lần xóa trước và không có cookie riêng sẽ mất dữ liệu trang web.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Đang xóa… Việc này có thể mất vài phút."

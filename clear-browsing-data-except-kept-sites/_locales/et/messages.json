@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Eemalda märge valikult „$LABEL$“, et saidi ajalugu kustutataks igal kustutamisel, kuid jääksid sisselogituks.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Veebisaitide domeenid"
   },
@@ -101,7 +109,7 @@
     "message": "Import ja eksport"
   },
   "transferIntro": {
-    "message": "Salvestage allesjäetud saidid tekstifaili või asendage need failis olevate saitidega. Failis võib olla üks sait rea kohta või saidid komadega eraldatud."
+    "message": "Salvestage allesjäetud saidid tekstifaili või asendage need failis olevate saitidega. Failis võib olla üks sait rea kohta või saidid komadega eraldatud. Saidi ajalugu kustutatakse, kui selle järel on clear-history, nagu eksport selle kirjutab."
   },
   "export": {
     "message": "Ekspordi"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Saiti ei õnnestunud eemaldada."
+  },
+  "keepHistory": {
+    "message": "Jäta ajalugu alles"
+  },
+  "historyClearedHere": {
+    "message": "Ajalugu kustutatakse siin, ülejäänud $SITE$ jaoks jäetakse alles",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Ajalugu jäetakse siin alles, ülejäänud $SITE$ jaoks kustutatakse",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Saidi $SITE$ ajalugu jäetakse alles.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Saidi $SITE$ ajalugu kustutatakse igal kustutamisel. Selle küpsised ja saidiandmed jäävad alles.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Muudatust ei õnnestunud salvestada."
   },
   "siteKept": {
     "message": "$SITE$ jäeti alles.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Allesjäetud saidid, mille valik „$LABEL$“ pole märgitud, kaotavad ka oma ajaloo.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Te pole valinud ühtegi saiti alles jätmiseks. Iga kord brauseri käivitumisel kustutatakse kõik andmed ($DATA$) ja teid logitakse kõigilt saitidelt välja.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Allesjäetud sait säilitab oma andmed ainult aadressidel, mille laiendus leiab ajaloost, küpsistest ja avatud vahelehtedelt. Iga muu allesjäetud saidi alamdomeen või port, näiteks selline, mida te pole kuude kaupa külastanud, või kohalik server teisel pordil, kaotab oma andmed ja teid võidakse sealt välja logida."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Allesjäetud sait, mille valik „$LABEL$“ pole märgitud, ei jäta ajalugu, nii et selle alamdomeenid, mida pole pärast viimast kustutamist külastatud ja millel pole oma küpsiseid, kaotavad oma saidiandmed.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Kustutamine… See võib võtta mõne minuti."

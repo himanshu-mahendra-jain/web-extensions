@@ -9,6 +9,7 @@ Pśidajśo w nastajenjach sedła, na kótarychž cośo pśizjawjony wóstaś a k
 HŁOWNE FUNKCIJE
 
 • Lisćina sedłow, kótarychž historija a cookieje se nigdy njewulašuju, z importom a eksportom ako tekstowa dataja
+• Wubjeŕśo za kužde wobchowane sedło, lěc se teke jogo historija wobchowa; pśizjawjone wóstanjośo w kuždem paźe
 • Wulašujo historiju a cookieje wšych drugich sedłow pśi startowanju wobglědowaka, za tym až sćo to zmóžnił
 • Wulašowanje kuždy cas z „Něnto wulašowaś“ w nastajenjach
 • Wobchowujo awtomatiski poddomeny wobchowanego sedła
@@ -33,6 +34,8 @@ Aby někotare naraz pśidał, źělśo je z komami.
 Adresa ako mail.example.com/inbox se na swóju domenu skrotšyjo, a zachopny www. se wótwónoźijo. localhost a adrese IPv4 ako 192.168.1.1 se teke akceptěruju.
 
 Wobchowanje example.com historiju a cookieje example.com a wšych jogo poddomenow wobchowujo. Wobchowanje mail.example.com teke cookieje example.com wobchowujo, dokulaž cesto pśizjawjenje poddomeny wopśimuju.
+
+Wótwónośo markěrowanje „Historiju wobchowaś“ pódla wobchowanego sedła, aby se jogo historija pśi kuždem wulašowanju wulašowała, mjaztym až wóstanjośo pśizjawjone. Gaž wobchowana poddomena ako mail.example.com ma hynakšu wólbu ako example.com, rozsuźijo ta bližša. Eksport pišo clear-history za kužde sedło, kótaregož historija se wulašujo.
 
 NASTAJENJA WÓCYNIŚ
 

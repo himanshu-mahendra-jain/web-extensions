@@ -9,6 +9,7 @@ Kidokezo: Bandika kiendelezi kwenye menyu ya Viendelezi ya Chrome (ikoni ya kipa
 VIPENGELE VIKUU
 
 • Orodha ya tovuti ambazo historia na vidakuzi vyake havifutwi kamwe, pamoja na kuingiza na kuhamisha kama faili ya maandishi
+• Chagua kwa kila tovuti iliyohifadhiwa kama historia yake pia ihifadhiwe; unabaki umeingia kwa vyovyote vile
 • Hufuta historia na vidakuzi vya tovuti nyingine zote kivinjari kinapoanza, baada ya kukiwasha
 • Futa wakati wowote kwa "Futa Sasa", na futa data iliyobaki ya tovuti ambazo hazipatikani tena kwa "Futa Mabaki"
 • Huhifadhi kiotomatiki vikoa vidogo vya tovuti iliyohifadhiwa
@@ -33,6 +34,8 @@ Ili kuongeza kadhaa kwa pamoja, zitenganishe kwa koma.
 Anwani kama mail.example.com/inbox hufupishwa hadi kikoa chake, na www. ya mwanzo huondolewa. localhost na anwani za IPv4 kama 192.168.1.1 pia hukubaliwa.
 
 Kuhifadhi example.com huhifadhi historia, vidakuzi na data ya tovuti ya example.com na vikoa vyake vidogo vyote. Kuhifadhi mail.example.com pia huhifadhi vidakuzi vya example.com, kwa sababu mara nyingi huwa na kuingia kwa kikoa kidogo.
+
+Ondoa tiki kwenye "Hifadhi historia" kando ya tovuti iliyohifadhiwa ili historia yake ifutwe katika kila ufutaji huku ukibaki umeingia. Kikoa kidogo kilichohifadhiwa kama mail.example.com kinapochagua tofauti na example.com, kilicho karibu zaidi ndicho huamua. Hamisha huandika clear-history baada ya kila tovuti ambayo historia yake inafutwa.
 
 KUFUNGUA MIPANGILIO
 

@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Desmarque \"$LABEL$\" para excluir o histórico de um site a cada limpeza sem sair da conta.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domínios de sites"
   },
@@ -101,7 +109,7 @@
     "message": "Importar e exportar"
   },
   "transferIntro": {
-    "message": "Salve seus sites mantidos em um arquivo de texto ou substitua-os pelos sites de um arquivo. Um arquivo pode ter um site por linha ou separá-los com vírgulas."
+    "message": "Salve seus sites mantidos em um arquivo de texto ou substitua-os pelos sites de um arquivo. Um arquivo pode ter um site por linha ou separá-los com vírgulas. Um site seguido de clear-history, como a exportação o escreve, tem o histórico limpo."
   },
   "export": {
     "message": "Exportar"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Não foi possível remover o site."
+  },
+  "keepHistory": {
+    "message": "Manter histórico"
+  },
+  "historyClearedHere": {
+    "message": "Histórico limpo aqui, mantido no restante de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Histórico mantido aqui, limpo no restante de $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "O histórico de $SITE$ será mantido.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "O histórico de $SITE$ será excluído a cada limpeza. Os cookies e dados do site continuam mantidos.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Não foi possível salvar a alteração."
   },
   "siteKept": {
     "message": "$SITE$ mantido.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Sites mantidos com \"$LABEL$\" desmarcado também perdem o histórico.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Você não escolheu nenhum site para manter. Sempre que o navegador iniciar, todos os dados ($DATA$) serão excluídos, e você será desconectado de todos os sites.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Um site mantido só conserva os próprios dados nos endereços que a extensão encontra no histórico, nos cookies e nas guias abertas. Qualquer outro subdomínio ou porta de um site mantido, como um que você não visita há meses ou um servidor local em outra porta, perde os próprios dados, e você pode ser desconectado dele."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Um site mantido com \"$LABEL$\" desmarcado não deixa histórico, então os subdomínios dele que você não visitou desde a última limpeza e que não têm cookies próprios perdem os dados do site.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Limpando… Isso pode levar alguns minutos."

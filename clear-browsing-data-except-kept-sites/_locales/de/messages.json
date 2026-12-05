@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Deaktivieren Sie „$LABEL$“, damit der Verlauf einer Website bei jedem Löschvorgang gelöscht wird, Sie aber angemeldet bleiben.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domains von Websites"
   },
@@ -101,7 +109,7 @@
     "message": "Import und Export"
   },
   "transferIntro": {
-    "message": "Speichern Sie Ihre behaltenen Websites in einer Textdatei oder ersetzen Sie sie durch die Websites aus einer Datei. Eine Datei kann eine Website pro Zeile auflisten oder sie mit Kommas trennen."
+    "message": "Speichern Sie Ihre behaltenen Websites in einer Textdatei oder ersetzen Sie sie durch die Websites aus einer Datei. Eine Datei kann eine Website pro Zeile auflisten oder sie mit Kommas trennen. Bei einer Website mit nachfolgendem clear-history, wie der Export es schreibt, wird der Verlauf gelöscht."
   },
   "export": {
     "message": "Exportieren"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Die Website konnte nicht entfernt werden."
+  },
+  "keepHistory": {
+    "message": "Verlauf behalten"
+  },
+  "historyClearedHere": {
+    "message": "Verlauf wird hier gelöscht, für den Rest von $SITE$ behalten",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Verlauf wird hier behalten, für den Rest von $SITE$ gelöscht",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Der Verlauf von $SITE$ wird behalten.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Der Verlauf von $SITE$ wird bei jedem Löschvorgang gelöscht. Cookies und Websitedaten dieser Website bleiben erhalten.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Die Änderung konnte nicht gespeichert werden."
   },
   "siteKept": {
     "message": "$SITE$ wird behalten.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Behaltene Websites ohne Haken bei „$LABEL$“ verlieren auch ihren Verlauf.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Sie haben keine Websites zum Behalten ausgewählt. Bei jedem Browserstart werden alle Daten ($DATA$) gelöscht, und Sie werden bei allen Websites abgemeldet.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Eine behaltene Website behält ihre Websitedaten nur unter den Adressen, die die Erweiterung in Verlauf, Cookies und offenen Tabs findet. Jede andere Subdomain oder jeder andere Port einer behaltenen Website, etwa eine seit Monaten nicht besuchte Subdomain oder ein lokaler Server auf einem anderen Port, verliert seine Websitedaten, und Sie werden dort möglicherweise abgemeldet."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Eine behaltene Website ohne Haken bei „$LABEL$“ hinterlässt keinen Verlauf. Ihre Subdomains, die Sie seit dem letzten Löschvorgang nicht besucht haben und die keine eigenen Cookies haben, verlieren daher ihre Websitedaten.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Wird gelöscht… Das kann einige Minuten dauern."

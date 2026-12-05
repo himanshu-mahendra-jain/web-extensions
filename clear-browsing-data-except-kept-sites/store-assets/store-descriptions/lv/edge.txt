@@ -9,6 +9,7 @@ Padoms: Edge paplašinājumu izvēlnē ieslēdziet «Rādīt rīkjoslā» papla�
 GALVENĀS FUNKCIJAS
 
 • Saraksts ar vietnēm, kuru vēsture un sīkfaili nekad netiek notīrīti, ar importu un eksportu teksta failā
+• Katrai paturētajai vietnei izvēlieties, vai paturēt arī tās vēsturi; jūs paliekat pierakstījies abos gadījumos
 • Visu pārējo vietņu vēstures un sīkfailu notīrīšana pārlūka palaišanā, kad to ieslēdzat
 • Notīrīšana jebkurā laikā ar pogu “Notīrīt tūlīt” un vairs neatrodamu vietņu atlikušo datu notīrīšana ar pogu “Notīrīt atlikumus”
 • Paturētas vietnes apakšdomēni tiek paturēti automātiski
@@ -33,6 +34,8 @@ Lai pievienotu vairākus uzreiz, atdaliet tos ar komatiem.
 Adrese, piemēram, mail.example.com/inbox, tiek saīsināta līdz domēnam, un sākuma www. tiek izlaists. Tiek pieņemti arī localhost un IPv4 adreses, piemēram, 192.168.1.1.
 
 Paturot example.com, tiek paturēta example.com un visu tā apakšdomēnu vēsture, sīkfaili un vietņu dati. Paturot mail.example.com, tiek paturēti arī example.com sīkfaili, jo tajos bieži ir apakšdomēna pieteikšanās.
+
+Noņemiet atzīmi no „Paturēt vēsturi” blakus paturētai vietnei, lai tās vēsture tiktu dzēsta katrā notīrīšanā, kamēr paliekat pierakstījies. Ja paturēts apakšdomēns, piemēram, mail.example.com, ir izvēlēts citādi nekā example.com, izšķir tuvākais. Eksports raksta clear-history aiz katras vietnes, kuras vēsture tiek notīrīta.
 
 IESTATĪJUMU ATVĒRŠANA
 

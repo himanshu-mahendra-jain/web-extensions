@@ -9,6 +9,7 @@ Lisää asetuksissa sivustot, joille haluat jäädä kirjautuneeksi ja jotka hal
 TÄRKEIMMÄT OMINAISUUDET
 
 • Luettelo sivustoista, joiden historiaa ja evästeitä ei koskaan tyhjennetä, tuonnilla ja viennillä tekstitiedostona
+• Valitse jokaiselle säilytetylle sivustolle, säilytetäänkö myös sen historia; pysyt kirjautuneena kummassakin tapauksessa
 • Kaikkien muiden sivustojen historian ja evästeiden tyhjennys selaimen käynnistyessä, kun otat sen käyttöön
 • Tyhjennys milloin tahansa asetusten painikkeella ”Tyhjennä nyt”
 • Säilytetyn sivuston aliverkkotunnukset säilytetään automaattisesti
@@ -33,6 +34,8 @@ Jos haluat lisätä useita kerralla, erota ne pilkuilla.
 Osoite kuten mail.example.com/inbox lyhennetään verkkotunnukseksi, ja alussa oleva www. jätetään pois. Myös localhost ja IPv4-osoitteet kuten 192.168.1.1 hyväksytään.
 
 example.com-sivuston säilyttäminen säilyttää example.comin ja kaikkien sen aliverkkotunnusten historian ja evästeet. mail.example.com-sivuston säilyttäminen säilyttää myös example.comin evästeet, koska niissä on usein aliverkkotunnuksen kirjautuminen.
+
+Poista valinta kohdasta ”Säilytä historia” säilytetyn sivuston vierestä, niin sen historia poistetaan jokaisessa tyhjennyksessä ja pysyt silti kirjautuneena. Kun säilytetyllä aliverkkotunnuksella, kuten mail.example.com, on eri valinta kuin example.com:lla, lähempi ratkaisee. Vienti kirjoittaa clear-history jokaisen sellaisen sivuston perään, jonka historia tyhjennetään.
 
 ASETUSTEN AVAAMINEN
 

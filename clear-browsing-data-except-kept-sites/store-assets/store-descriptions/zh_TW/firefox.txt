@@ -9,6 +9,7 @@ Clear Browsing Data Except Kept Sites 是一款輕量的開放原始碼擴充功
 主要功能
 
 • 瀏覽記錄和 Cookie 永不清除的網站清單，支援以文字檔匯入和匯出
+• 可為每個保留的網站選擇是否也保留其瀏覽記錄；無論哪種方式都會保持登入
 • 開啟後，在瀏覽器啟動時清除其他所有網站的瀏覽記錄和 Cookie
 • 隨時用設定中的「立即清除」清除
 • 自動保留所保留網站的子網域
@@ -33,6 +34,8 @@ example.com
 像 mail.example.com/inbox 這樣的位址會縮減為其網域，開頭的 www. 會被去掉。也接受 localhost 和 192.168.1.1 這樣的 IPv4 位址。
 
 保留 example.com 會保留 example.com 及其所有子網域的瀏覽記錄和 Cookie。保留 mail.example.com 也會保留 example.com 的 Cookie，因為子網域的登入資訊通常存放在其中。
+
+取消勾選保留網站旁邊的「保留瀏覽記錄」，即可在每次清除時刪除該網站的瀏覽記錄，同時保持登入。當 mail.example.com 這類保留子網域與 example.com 的選擇不同時，以較近的那個為準。匯出會在每個清除瀏覽記錄的網站後面寫上 clear-history。
 
 開啟設定
 

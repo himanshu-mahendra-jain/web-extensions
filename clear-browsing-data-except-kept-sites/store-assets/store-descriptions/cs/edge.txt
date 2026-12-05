@@ -9,6 +9,7 @@ Tip: V nabídce Rozšíření v prohlížeči Edge zapněte volbu «Zobrazit na 
 HLAVNÍ FUNKCE
 
 • Seznam webů, jejichž historie a soubory cookie se nikdy nemažou, s importem a exportem do textového souboru
+• U každého ponechaného webu zvolte, zda se ponechá i jeho historie; přihlášeni zůstanete v obou případech
 • Mazání historie a souborů cookie všech ostatních webů při spuštění prohlížeče, jakmile ho zapnete
 • Mazání kdykoli tlačítkem „Smazat nyní“ a mazání zbylých dat webů, které už nejsou nalezeny, tlačítkem „Smazat zbytky“
 • Automatické ponechání subdomén ponechaného webu
@@ -33,6 +34,8 @@ Chcete-li přidat několik najednou, oddělte je čárkami.
 Adresa jako mail.example.com/inbox se zkrátí na doménu a úvodní www. se vynechá. Přijímají se také localhost a adresy IPv4 jako 192.168.1.1.
 
 Ponechání example.com ponechá historii, soubory cookie a data webu example.com a všech jeho subdomén. Ponechání mail.example.com ponechá i soubory cookie example.com, protože často obsahují přihlášení subdomény.
+
+Zrušením zaškrtnutí „Ponechat historii“ u ponechaného webu se jeho historie smaže při každém mazání, a přitom zůstanete přihlášeni. Když ponechaná subdoména jako mail.example.com má jinou volbu než example.com, rozhoduje ta bližší. Export zapisuje clear-history za každý web, jehož historie se maže.
 
 OTEVŘENÍ NASTAVENÍ
 

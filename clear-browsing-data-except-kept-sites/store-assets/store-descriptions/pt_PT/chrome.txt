@@ -9,6 +9,7 @@ Sugestão: fixe a extensão no menu de Extensões do Chrome (o ícone da peça d
 PRINCIPAIS FUNCIONALIDADES
 
 • Uma lista de sites cujo histórico e cookies nunca são limpos, que pode importar ou exportar como ficheiro de texto
+• Escolha para cada site mantido se o histórico também é mantido; continua com sessão iniciada em ambos os casos
 • Limpa o histórico e os cookies de todos os outros sites quando o navegador inicia, depois de a ativar
 • Limpa quando quiser com "Limpar agora" e limpa os dados restantes dos sites que já não são encontrados com "Limpar restos"
 • Mantém automaticamente os subdomínios de um site mantido
@@ -33,6 +34,8 @@ Para adicionar vários de uma vez, separe-os com vírgulas.
 Um endereço como mail.example.com/inbox é reduzido ao seu domínio, e um www. inicial é retirado. localhost e endereços IPv4 como 192.168.1.1 também são aceites.
 
 Manter example.com mantém o histórico, os cookies e os dados de site de example.com e de todos os seus subdomínios. Manter mail.example.com também mantém os cookies de example.com, porque muitas vezes guardam a sessão do subdomínio.
+
+Desmarque "Manter histórico" junto a um site mantido para eliminar o respetivo histórico em cada limpeza sem terminar a sessão. Quando um subdomínio mantido como mail.example.com tem uma escolha diferente da de example.com, prevalece o mais próximo. A exportação escreve clear-history depois de cada site cujo histórico é limpo.
 
 ABRIR AS DEFINIÇÕES
 

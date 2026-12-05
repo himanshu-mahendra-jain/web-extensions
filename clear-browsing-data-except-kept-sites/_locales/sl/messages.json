@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Počistite potrditveno polje »$LABEL$«, da se zgodovina spletnega mesta izbriše ob vsakem čiščenju, vi pa ostanete prijavljeni.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Domene spletnih mest"
   },
@@ -101,7 +109,7 @@
     "message": "Uvoz in izvoz"
   },
   "transferIntro": {
-    "message": "Shranite obdržana spletna mesta v besedilno datoteko ali jih zamenjajte s spletnimi mesti iz datoteke. Datoteka ima lahko eno spletno mesto na vrstico ali pa jih loči z vejicami."
+    "message": "Shranite obdržana spletna mesta v besedilno datoteko ali jih zamenjajte s spletnimi mesti iz datoteke. Datoteka ima lahko eno spletno mesto na vrstico ali pa jih loči z vejicami. Spletnemu mestu, ki mu sledi clear-history, kot to zapiše izvoz, se zgodovina počisti."
   },
   "export": {
     "message": "Izvozi"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Spletnega mesta ni bilo mogoče odstraniti."
+  },
+  "keepHistory": {
+    "message": "Obdrži zgodovino"
+  },
+  "historyClearedHere": {
+    "message": "Zgodovina se tukaj počisti, za preostali del $SITE$ se obdrži",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Zgodovina se tukaj obdrži, za preostali del $SITE$ se počisti",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Zgodovina za $SITE$ bo obdržana.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Zgodovina za $SITE$ bo izbrisana ob vsakem čiščenju. Njegovi piškotki in podatki spletnega mesta ostanejo.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Spremembe ni bilo mogoče shraniti."
   },
   "siteKept": {
     "message": "$SITE$ je obdržano.",
@@ -432,6 +478,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Obdržana spletna mesta brez potrditve »$LABEL$« izgubijo tudi zgodovino.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Niste izbrali nobenega spletnega mesta za obdržanje. Ob vsakem zagonu brskalnika bodo izbrisani vsi podatki ($DATA$) in odjavljeni boste z vseh spletnih mest.",
     "placeholders": {
@@ -475,6 +529,14 @@
   },
   "leftoversSubdomains": {
     "message": "Obdržano spletno mesto obdrži svoje podatke le na naslovih, ki jih razširitev najde v zgodovini, piškotkih in odprtih zavihkih. Vsaka druga poddomena ali vrata obdržanega spletnega mesta, na primer poddomena, ki je niste obiskali več mesecev, ali lokalni strežnik na drugih vratih, izgubijo svoje podatke in morda boste tam odjavljeni."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Obdržano spletno mesto brez potrditve »$LABEL$« ne pušča zgodovine, zato njegove poddomene, ki jih od zadnjega čiščenja niste obiskali in nimajo lastnih piškotkov, izgubijo podatke spletnega mesta.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Čiščenje… To lahko traja nekaj minut."

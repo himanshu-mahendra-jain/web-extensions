@@ -9,6 +9,7 @@ Patarimas: „Edge“ plėtinių meniu įjunkite „Rodyti įrankių juostoje“
 PAGRINDINĖS FUNKCIJOS
 
 • Svetainių, kurių istorija ir slapukai niekada nevalomi, sąrašas su importavimu ir eksportavimu tekstiniu failu
+• Kiekvienai paliekamai svetainei pasirinkite, ar palikti ir jos istoriją; abiem atvejais liekate prisijungę
 • Visų kitų svetainių istorijos ir slapukų valymas paleidus naršyklę, kai jį įjungiate
 • Valymas bet kada mygtuku „Valyti dabar“ ir likusių nebeaptinkamų svetainių duomenų valymas mygtuku „Valyti likučius“
 • Automatiškai išsaugomi išsaugotos svetainės subdomenai
@@ -33,6 +34,8 @@ Norėdami pridėti kelis iš karto, atskirkite juos kableliais.
 Adresas, pvz., mail.example.com/inbox, sutrumpinamas iki domeno, o pradinis www. praleidžiamas. Priimami ir localhost bei IPv4 adresai, pvz., 192.168.1.1.
 
 Išsaugojus example.com, išsaugoma example.com ir visų jo subdomenų istorija, slapukai ir svetainės duomenys. Išsaugojus mail.example.com, išsaugomi ir example.com slapukai, nes juose dažnai būna subdomeno prisijungimas.
+
+Panaikinkite „Palikti istoriją“ žymėjimą prie paliekamos svetainės, kad jos istorija būtų ištrinta per kiekvieną valymą, o jūs liktumėte prisijungę. Kai paliekamas subdomenas, pvz., mail.example.com, pasirinktas kitaip nei example.com, sprendžia artimesnis. Eksportas rašo clear-history po kiekvienos svetainės, kurios istorija valoma.
 
 NUSTATYMŲ ATIDARYMAS
 

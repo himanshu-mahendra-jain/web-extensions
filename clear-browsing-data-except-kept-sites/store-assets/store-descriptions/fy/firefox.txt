@@ -9,6 +9,7 @@ Foegje yn de ynstellingen de websites ta wêr't jo oanmeld bliuwe wolle en dy't 
 WICHTICHSTE FUNKSJES
 
 • In list mei websites wêrfan't de skiednis en cookies nea wiske wurde, mei ymportearjen en eksportearjen as tekstbestân
+• Kies per bewarre website oft ek de skiednis bewarre wurdt; do bliuwst yn beide gefallen oanmeld
 • Wisket de skiednis en cookies fan alle oare websites as de browser start, neidat jo it ynskeakele hawwe
 • Op elk momint wiskje mei ‘No wiskje’ yn de ynstellingen
 • Bewarret automatysk de subdomeinen fan in bewarre website
@@ -33,6 +34,8 @@ Skied se mei komma's om der ferskate tagelyk ta te foegjen.
 In adres lykas mail.example.com/inbox wurdt ynkoarte ta it domein, en in www. oan it begjin wurdt weilitten. localhost en IPv4-adressen lykas 192.168.1.1 wurde ek akseptearre.
 
 It bewarjen fan example.com bewarret de skiednis en cookies fan example.com en al syn subdomeinen. It bewarjen fan mail.example.com bewarret ek de cookies fan example.com, omdat dy faak de oanmelding fan it subdomein befetsje.
+
+Helje it finkje by ‘Skiednis bewarje’ neist in bewarre website fuort om de skiednis dêrfan by elke wiskbeurt te wiskjen, wylst do oanmeld bliuwst. As in bewarre subdomein lykas mail.example.com in oare kar hat as example.com, beslist it tichtstbye. De eksport skriuwt clear-history efter elke website wêrfan't de skiednis wiske wurdt.
 
 DE YNSTELLINGEN IEPENJE
 

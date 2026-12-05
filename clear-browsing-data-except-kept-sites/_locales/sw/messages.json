@@ -56,6 +56,14 @@
       }
     }
   },
+  "introHistoryChoice": {
+    "message": "Ondoa tiki kwenye \"$LABEL$\" ili historia ya tovuti ifutwe katika kila ufutaji huku ukibaki umeingia.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "siteInputLabel": {
     "message": "Vikoa vya tovuti"
   },
@@ -101,7 +109,7 @@
     "message": "Kuingiza na Kuhamisha"
   },
   "transferIntro": {
-    "message": "Hifadhi tovuti zako zilizohifadhiwa kwenye faili ya maandishi, au uzibadilishe kwa tovuti zilizo kwenye faili. Faili inaweza kuorodhesha tovuti moja kwa kila mstari au kuzitenganisha kwa koma."
+    "message": "Hifadhi tovuti zako zilizohifadhiwa kwenye faili ya maandishi, au uzibadilishe kwa tovuti zilizo kwenye faili. Faili inaweza kuorodhesha tovuti moja kwa kila mstari au kuzitenganisha kwa koma. Tovuti inayofuatwa na clear-history, kama Hamisha inavyoiandika, hufutiwa historia yake."
   },
   "export": {
     "message": "Hamisha"
@@ -148,6 +156,44 @@
   },
   "removeFailed": {
     "message": "Imeshindwa kuondoa tovuti."
+  },
+  "keepHistory": {
+    "message": "Hifadhi historia"
+  },
+  "historyClearedHere": {
+    "message": "Historia inafutwa hapa, inahifadhiwa kwa sehemu nyingine ya $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyKeptHere": {
+    "message": "Historia inahifadhiwa hapa, inafutwa kwa sehemu nyingine ya $SITE$",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeKept": {
+    "message": "Historia ya $SITE$ itahifadhiwa.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyWillBeCleared": {
+    "message": "Historia ya $SITE$ itafutwa katika kila ufutaji. Vidakuzi na data ya tovuti yake vitabaki.",
+    "placeholders": {
+      "site": {
+        "content": "$1"
+      }
+    }
+  },
+  "historyChangeFailed": {
+    "message": "Imeshindwa kuhifadhi badiliko."
   },
   "siteKept": {
     "message": "$SITE$ imehifadhiwa.",
@@ -340,6 +386,14 @@
       }
     }
   },
+  "turnOnHistoryCleared": {
+    "message": "Tovuti zilizohifadhiwa ambazo \"$LABEL$\" haijatikiwa pia hupoteza historia yake.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
+  },
   "turnOnNone": {
     "message": "Hujachagua tovuti yoyote ya kuhifadhi. Kila kivinjari kinapoanza, data yote ($DATA$) itafutwa, na utaondolewa kwenye kila tovuti.",
     "placeholders": {
@@ -383,6 +437,14 @@
   },
   "leftoversSubdomains": {
     "message": "Tovuti iliyohifadhiwa huhifadhi data yake tu kwenye anwani ambazo kiendelezi hupata katika historia, vidakuzi na vichupo vilivyo wazi. Kikoa kidogo au mlango mwingine wowote wa tovuti iliyohifadhiwa, kama ule ambao hujautembelea kwa miezi au seva ya ndani kwenye mlango mwingine, hupoteza data yake, na unaweza kuondolewa humo."
+  },
+  "leftoversHistoryCleared": {
+    "message": "Tovuti iliyohifadhiwa ambayo \"$LABEL$\" haijatikiwa haiachi historia, kwa hivyo vikoa vyake vidogo ambavyo hujavitembelea tangu ufutaji uliopita na visivyo na vidakuzi vyake hupoteza data ya tovuti.",
+    "placeholders": {
+      "label": {
+        "content": "$1"
+      }
+    }
   },
   "clearing": {
     "message": "Inafuta… Inaweza kuchukua dakika chache."

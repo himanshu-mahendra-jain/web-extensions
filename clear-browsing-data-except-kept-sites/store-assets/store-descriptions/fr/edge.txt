@@ -9,6 +9,7 @@ Astuce : dans le menu Extensions d'Edge, activez « Afficher dans la barre d'out
 FONCTIONNALITÉS PRINCIPALES
 
 • Une liste de sites dont l'historique et les cookies ne sont jamais effacés, à importer ou exporter sous forme de fichier texte
+• Choisissez pour chaque site conservé si son historique est aussi conservé ; vous restez connecté dans les deux cas
 • Effacement de l'historique et des cookies de tous les autres sites au démarrage du navigateur, une fois activé
 • Effacement à la demande avec « Effacer maintenant », et effacement des données restantes des sites qui ne sont plus trouvés avec « Effacer les restes »
 • Conservation automatique des sous-domaines d'un site conservé
@@ -33,6 +34,8 @@ Pour en ajouter plusieurs à la fois, séparez-les par des virgules.
 Une adresse comme mail.example.com/inbox est réduite à son domaine, et un www. initial est retiré. localhost et les adresses IPv4 comme 192.168.1.1 sont aussi acceptés.
 
 Conserver example.com conserve l'historique, les cookies et les données de site d'example.com et de tous ses sous-domaines. Conserver mail.example.com conserve aussi les cookies d'example.com, car ils contiennent souvent la connexion du sous-domaine.
+
+Décochez « Conserver l'historique » à côté d'un site conservé pour supprimer son historique à chaque effacement tout en restant connecté. Quand un sous-domaine conservé comme mail.example.com fait un autre choix qu'example.com, c'est le plus proche qui décide. L'export écrit clear-history après chaque site dont l'historique est effacé.
 
 OUVRIR LES PARAMÈTRES
 

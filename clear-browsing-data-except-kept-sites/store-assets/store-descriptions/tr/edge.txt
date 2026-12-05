@@ -9,6 +9,7 @@ Ayarlarda oturumunuzun açık kalmasını ve hatırlanmayı istediğiniz siteler
 TEMEL ÖZELLİKLER
 
 • Geçmişi ve çerezleri hiç temizlenmeyen sitelerin listesi; metin dosyası olarak içe ve dışa aktarma
+• Tutulan her site için geçmişinin de tutulup tutulmayacağını seçin; her iki durumda da oturumunuz açık kalır
 • Açtıktan sonra, tarayıcı açılırken diğer tüm sitelerin geçmişini ve çerezlerini temizler
 • "Şimdi temizle" düğmesiyle istediğiniz zaman temizleme ve "Kalanları temizle" düğmesiyle artık bulunamayan sitelerden kalan verileri temizleme
 • Saklanan bir sitenin alt alan adlarını otomatik olarak saklar
@@ -33,6 +34,8 @@ Birkaçını birden eklemek için virgülle ayırın.
 mail.example.com/inbox gibi bir adres alan adına kısaltılır ve baştaki www. atılır. localhost ve 192.168.1.1 gibi IPv4 adresleri de kabul edilir.
 
 example.com'u saklamak, example.com'un ve tüm alt alan adlarının geçmişini, çerezlerini ve site verilerini saklar. mail.example.com'u saklamak example.com'un çerezlerini de saklar, çünkü bunlar genellikle alt alan adının oturum bilgisini içerir.
+
+Oturumunuz açık kalırken tutulan bir sitenin geçmişinin her temizlemede silinmesi için yanındaki "Geçmişi tut" işaretini kaldırın. mail.example.com gibi tutulan bir alt alan adı example.com'dan farklı bir seçim yaptığında, daha yakın olan karar verir. Dışa aktarma, geçmişi temizlenen her sitenin ardından clear-history yazar.
 
 AYARLARI AÇMA
 

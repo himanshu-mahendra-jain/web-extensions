@@ -51,14 +51,24 @@ function isIpv4Address(site) {
 }
 
 
+// How an exported file marks a kept site whose history is cleared.
+export const CLEAR_HISTORY_FLAG = "clear-history";
+
+const FLAGGED_SITE =
+  new RegExp(`^(\\S+)\\s+${CLEAR_HISTORY_FLAG}$`, "i");
+
+
 /*
  * Reads the sites in text separated by commas, semicolons or
  * new lines, as typed in the field or read from an imported
  * file. Spaces do not separate sites, so a typo such as
  * "exa mple.com" is reported instead of keeping "mple.com".
+ * With historyFlags, as for a file, a site may be followed by
+ * CLEAR_HISTORY_FLAG; those sites are listed in historyCleared too.
  */
-export function parseSites(text) {
+export function parseSites(text, { historyFlags = false } = {}) {
   const sites = [];
+  const historyCleared = [];
   const invalid = [];
 
   for (const entry of text.split(/[,;\r\n]+/)) {
@@ -68,16 +78,29 @@ export function parseSites(text) {
       continue;
     }
 
-    const site = normalizeSite(trimmed);
+    const flagged = historyFlags
+      ? trimmed.match(FLAGGED_SITE)
+      : null;
+
+    const site = normalizeSite(
+      flagged ? flagged[1] : trimmed
+    );
 
     if (!site) {
       invalid.push(trimmed);
-    } else if (!sites.includes(site)) {
+      continue;
+    }
+
+    if (!sites.includes(site)) {
       sites.push(site);
+    }
+
+    if (flagged && !historyCleared.includes(site)) {
+      historyCleared.push(site);
     }
   }
 
-  return { sites, invalid };
+  return { sites, historyCleared, invalid };
 }
 
 
@@ -142,6 +165,19 @@ export function sanitizeSites(value) {
 }
 
 
+/*
+ * The kept sites whose history is cleared, as stored. A site that is
+ * no longer kept is dropped, so adding it again keeps its history.
+ */
+export function sanitizeHistoryClearedSites(value, sites) {
+  const kept = new Set(sites);
+
+  return sanitizeSites(value).filter(
+    (site) => kept.has(site)
+  );
+}
+
+
 export function normalizeHost(host) {
   return host
     .toLowerCase()
@@ -170,11 +206,15 @@ function* hostAndParents(hostname) {
 export class KeptSites {
   #sites;
 
+  // The kept sites whose history is cleared all the same.
+  #historyCleared;
+
   // Every domain a kept site is under, as example.com for mail.example.com.
   #parents = new Set();
 
-  constructor(sites) {
+  constructor(sites, historyClearedSites = []) {
     this.#sites = new Set(sites);
+    this.#historyCleared = new Set(historyClearedSites);
 
     for (const site of sites) {
       for (const domain of hostAndParents(site)) {
@@ -185,15 +225,32 @@ export class KeptSites {
     }
   }
 
-  // A host is kept when it is a kept site or one of its subdomains.
-  hasHost(hostname) {
+  // The kept site closest to a host: the host itself, or the nearest domain it is under.
+  #closestSite(hostname) {
     for (const domain of hostAndParents(hostname)) {
       if (this.#sites.has(domain)) {
-        return true;
+        return domain;
       }
     }
 
-    return false;
+    return null;
+  }
+
+  // A host is kept when it is a kept site or one of its subdomains.
+  hasHost(hostname) {
+    return this.#closestSite(hostname) !== null;
+  }
+
+  /*
+   * A kept host keeps its history unless the kept site closest to it
+   * clears history. So mail.example.com can clear its history while the
+   * rest of a kept example.com keeps theirs, and the other way around.
+   */
+  keepsHistoryOf(hostname) {
+    const site =
+      this.#closestSite(normalizeHost(hostname));
+
+    return site !== null && !this.#historyCleared.has(site);
   }
 
   // Whether a kept site is a subdomain of host, as mail.example.com is of example.com.
@@ -202,8 +259,8 @@ export class KeptSites {
   }
 
   /*
-   * A history entry, and a site's local storage, IndexedDB and
-   * cache, are kept when their host is a kept host.
+   * A site's local storage, IndexedDB and cache are kept when its
+   * host is a kept host. A history entry also needs keepsHistoryOf().
    */
   hasUrl(url) {
     let hostname;
